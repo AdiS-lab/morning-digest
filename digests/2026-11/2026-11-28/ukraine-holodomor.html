@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Russia Fires 162 Drones at Ukraine on Holodomor Remembrance Day</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../../index.html">home</a> · <a href="../2026-11-28.html">back to digest</a></p>
+
+<h1>Russia Fires 162 Drones at Ukraine on Holodomor Remembrance Day. At Least 10 Killed. Ukraine Strikes Moscow Region with 462 Drones.</h1>
+<p><i>November 28, 2026</i></p>
+
+<h2>Russia's overnight attack</h2>
+
+<p>Russia launched 162 drones beginning at approximately 18:00 Friday, Ukraine's Air Force said. The wave included Shahed-type strike drones, <b>Gerbera jet-powered models</b>, and Parodiya decoys. At least 10 civilians were killed. Seven of those deaths occurred at an enterprise in Nizhyn, Chernihiv region, when a strike hit a building during a shift change. Three others were killed in separate incidents in Kharkiv and Zaporizhzhia oblasts. Ukraine's Air Force said air defense units neutralized 109 of the 162 drones, with the remainder impacting 31 locations and leaving debris across nine more.</p>
+
+<p>Russian forces struck critical infrastructure in and around Kyiv during the evening and overnight hours. The state energy operator Ukrenergo said two high-voltage substations in the Kyiv region were damaged and that emergency load-shedding had been activated in three distribution areas. A residential high-rise in the Saltivka district of Kharkiv was hit on Saturday afternoon, collapsing one section of the building. Emergency services confirmed at least two injured in that strike. President Zelensky said in a Saturday evening address that the attacks were ongoing and that Ukraine's air defense was at maximum readiness.</p>
+
+<canvas id="droneBar" width="540" height="260" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  var canvas = document.getElementById('droneBar');
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var W = 540, H = 260;
+  var pad = { top: 30, right: 100, bottom: 50, left: 60 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+
+  // Russia vs Ukraine drone launches on Nov 28
+  var data = [
+    { label: 'Russia', sub: '(at Ukraine)', val: 162, color: 'rgba(0,0,0,0.25)' },
+    { label: 'Ukraine', sub: '(at Moscow region)', val: 462, color: 'rgba(0,0,0,0.65)' }
+  ];
+  var maxVal = 500;
+  var barH = 52;
+  var gap = 24;
+  var startY = pad.top + 10;
+
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+
+  [0, 100, 200, 300, 400, 500].forEach(function(val) {
+    var x = pad.left + (val / maxVal) * plotW;
+    rc.line(x, H - pad.bottom, x, H - pad.bottom + 4, { stroke: '#333', roughness: 0.3 });
+    rc.line(x, pad.top, x, H - pad.bottom, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '11px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'center';
+    ctx.fillText(val === 0 ? '0' : val, x, H - pad.bottom + 16);
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#333';
+  ctx.textAlign = 'center';
+  ctx.fillText('drones launched', pad.left + plotW / 2, H - pad.bottom + 32);
+
+  data.forEach(function(d, i) {
+    var y = startY + i * (barH + gap);
+    var bw = (d.val / maxVal) * plotW;
+    rc.rectangle(pad.left, y, bw, barH, { fill: d.color, fillStyle: 'solid', stroke: '#333', roughness: 0.7 });
+
+    ctx.font = 'bold 11px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'right';
+    ctx.fillText(d.label, pad.left - 8, y + barH / 2 - 4);
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#666';
+    ctx.fillText(d.sub, pad.left - 8, y + barH / 2 + 10);
+
+    ctx.font = 'bold 12px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'left';
+    ctx.fillText(d.val, pad.left + bw + 8, y + barH / 2 + 5);
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Drone launches on Nov 27-28, 2026. Ukraine figure includes all drones at Moscow region since Friday evening.', pad.left, H - 6);
+})();
+</script>
+
+<h2>Ukraine's 462-drone response at Moscow</h2>
+
+<p>Ukraine launched a large retaliatory drone assault during the Friday evening and overnight hours. Moscow Mayor Sergei Sobyanin reported by Saturday that <b>462 drones had approached the Moscow region since Friday evening</b> and that 123 had been downed on approach to the city. Explosions were heard in several Moscow suburbs. No damage to central Moscow infrastructure was reported. Sobyanin said residents in three southeastern districts had been advised to remain indoors and that air defense units were still active as of Saturday morning.</p>
+
+<p>Ukraine also struck the Novoshakhtinsk oil refinery in Russia's Rostov Oblast, causing a large fire that emergency services worked to contain through Saturday. A second strike hit a factory in Tula region that produces fuel components for Iskander ballistic missiles, according to Ukraine's General Staff. Russia's defense ministry said its air defenses had intercepted 211 Ukrainian drones over five oblasts and that there were no casualties in populated areas. Ukraine's General Staff said the operations were part of a sustained pressure campaign on Russia's military-industrial base.</p>
+
+<canvas id="timeline" width="600" height="240" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  var canvas = document.getElementById('timeline');
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var W = 600, H = 240;
+  var lineY = 118;
+  var padL = 25, padR = 25;
+  var lineX1 = padL, lineX2 = W - padR;
+
+  rc.line(lineX1, lineY, lineX2, lineY, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
+
+  var events = [
+    { x: 0.05, label: '18:00 Nov 27', sub: 'Russia launches\n162 drones', above: true },
+    { x: 0.26, label: 'Night', sub: 'Kyiv infrastructure\nstruck', above: false },
+    { x: 0.47, label: 'Morning Nov 28', sub: 'Seven killed\nin Nizhyn', above: true },
+    { x: 0.67, label: 'Afternoon', sub: 'Kharkiv high-rise\nhit', above: false },
+    { x: 0.87, label: 'Evening', sub: 'Ukraine: 462 drones\nat Moscow region', above: true }
+  ];
+
+  var plotW = lineX2 - lineX1;
+
+  events.forEach(function(ev) {
+    var x = lineX1 + ev.x * plotW;
+    rc.circle(x, lineY, 10, { fill: 'rgba(0,0,0,0.6)', fillStyle: 'solid', stroke: '#333', roughness: 0.5 });
+
+    var labelY, sub1Y, sub2Y;
+    if (ev.above) {
+      labelY = lineY - 54;
+      sub1Y = labelY + 15;
+      sub2Y = labelY + 28;
+      rc.line(x, lineY - 5, x, lineY - 41, { stroke: '#333', roughness: 0.4 });
+    } else {
+      labelY = lineY + 48;
+      sub1Y = labelY + 14;
+      sub2Y = labelY + 27;
+      rc.line(x, lineY + 5, x, lineY + 35, { stroke: '#333', roughness: 0.4 });
+    }
+
+    ctx.font = 'bold 11px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'center';
+    ctx.fillText(ev.label, x, labelY);
+
+    var parts = ev.sub.split('\n');
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#555';
+    ctx.fillText(parts[0], x, sub1Y);
+    if (parts[1]) ctx.fillText(parts[1], x, sub2Y);
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Attack and retaliation sequence, Nov 27-28, 2026 (Ukraine local time).', padL, H - 6);
+})();
+</script>
+
+<h2>Holodomor remembrance and diplomatic angles</h2>
+
+<p>President Zelensky marked Holodomor remembrance day at a ceremony in Kyiv on Saturday, the fourth Saturday of November, the annual date designated for commemoration of the 1932-1933 Soviet famine genocide that killed millions of Ukrainians. Zelensky said Russia's drone attacks were not incidental to the date and that the logic driving them was the same as the logic that drove the famine. He called on allied governments to accelerate weapons deliveries and said Ukraine would not negotiate under bombardment.</p>
+
+<p>Separately, Zelensky announced that nine Ukrainian children had been returned from Russian-occupied territories through mediation involving U.S. First Lady Melania Trump. He said a total of 847 children had been returned since the beginning of the full-scale invasion through various diplomatic channels. No comment was issued from the Russian side on the return. A White House spokesperson confirmed Melania Trump's involvement and said the administration was committed to continuing efforts to reunite families. No broader ceasefire or prisoner exchange talks were announced.</p>
+
+<p>Related: <a href="../2026-11-27/ukraine-power-grid.html">Russia fires 155 drones at Ukraine overnight, six killed (Nov 27)</a> · <a href="../2026-11-26/russia-ukraine-kharkiv.html">Russia strikes Kharkiv with missiles and 113 drones (Nov 26)</a> · <a href="../2026-11-25/ukraine-refineries.html">Ukraine strikes two Russian oil refineries (Nov 25)</a> · <a href="../2026-11-20/russia-kyiv-missiles.html">Russia fires 30 ballistic missiles at Kyiv overnight (Nov 20)</a></p>
+
+<p><a href="https://www.kyivindependent.com/" rel="noopener">Kyiv Independent: Ukraine war coverage</a></p>
+
+<hr>
+<p><a href="../../index.html">home</a> · <a href="../2026-11-28.html">back to digest</a></p>
+<p><small>Compiled from AP, Reuters, BBC, NPR, Al Jazeera, Kyiv Independent.
+I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

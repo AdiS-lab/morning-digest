@@ -702,6 +702,38 @@
       ]
     },
     {
+      "date": "2026-11-28",
+      "file": "2026-11/2026-11-28.html",
+      "summary": "Iran's Hormuz blockade enters Day 7 as Tehran vows to break the U.S. naval cordon and oil eases to $95 on diplomacy hopes. Russia fires 162 drones at Ukraine on Holodomor remembrance day, killing at least 10. Spain observes a day of reflection before Sunday's snap general election. Nvidia investors watch ahead of Jensen Huang's Senate hearing as S&P considers a credit cut. Estonia announces closure of all five road border crossings with Russia.",
+      "stories": [
+        {
+          "headline": "Iran's Hormuz blockade enters Day 7. Tehran vows to break the U.S. naval cordon. Oil falls on diplomacy hopes.",
+          "file": "2026-11/2026-11-28/hormuz-day7.html",
+          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "diplomacy", "economy"]
+        },
+        {
+          "headline": "Russia fires 162 drones at Ukraine on Holodomor remembrance day. At least 10 killed. Ukraine strikes Moscow region with 462 drones.",
+          "file": "2026-11/2026-11-28/ukraine-holodomor.html",
+          "tags": ["russia", "ukraine", "war", "military", "infrastructure", "energy", "ceasefire"]
+        },
+        {
+          "headline": "Spain observes day of reflection before Sunday's snap general election. Sanchez and Feijoo in a tight race for 350 seats.",
+          "file": "2026-11/2026-11-28/spain-election.html",
+          "tags": ["spain", "europe", "elections", "politics"]
+        },
+        {
+          "headline": "Nvidia investors track what to watch at Jensen Huang's Senate hearing. S&P considers a credit cut on key-man risk.",
+          "file": "2026-11/2026-11-28/huang-senate.html",
+          "tags": ["tech", "nvidia", "us-politics", "markets", "china", "espionage", "congress"]
+        },
+        {
+          "headline": "Estonia to close all five road border crossings with Russia, citing security concerns.",
+          "file": "2026-11/2026-11-28/estonia-russia-border.html",
+          "tags": ["russia", "nato", "estonia", "baltic", "military", "diplomacy"]
+        }
+      ]
+    },
+    {
       "date": "2026-11-27",
       "file": "2026-11/2026-11-27.html",
       "summary": "U.S. Navy disables sixth vessel defying Gulf blockade as Iran's Hormuz closure enters Day 6. Russia fires 155 drones at Ukraine overnight, six killed. Jensen Huang set to face House and Senate committees. Some Republicans signal doubts about Section 301 tariffs. Turkey extends Iran gas deal to 2032.",
