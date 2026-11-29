@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tens of Thousands March in Tbilisi: 730 Days of Protest</title>
+</head>
+<body>
+
+<p><a href="../2026-11-29.html">back to November 29</a> · <a href="../../index.html">home</a></p>
+
+<h1>Tens of Thousands March in Tbilisi: 730 Days of Protest</h1>
+<p>The two-year anniversary of Georgia's EU suspension brought the largest rally yet. Demonstrators demanded accession talks resume, early elections, and the release of detainees.</p>
+
+<h2>Sunday's march</h2>
+
+<p>Tens of thousands of opposition supporters marched through central Tbilisi on Sunday, converging at Freedom Square in three separate columns. Demonstrators carried Georgian and EU flags. The rally marks two years since Prime Minister Irakli Kobakhidze announced the suspension of Georgia's EU integration process, and 730 consecutive days of protest since the first demonstrations broke out.</p>
+
+<p>Organizers called on the government to resume EU accession negotiations immediately, hold early parliamentary elections, and release all individuals detained during previous demonstrations. No major incidents were reported during Sunday's march. Police maintained a visible presence along the route but made no arrests.</p>
+
+<h2>The standoff: two years</h2>
+
+<p>Kobakhidze announced on November 28, 2024, that his government was suspending EU accession negotiations until 2028. Georgia had held EU candidate status since December 2023. Surveys conducted throughout 2025 and 2026 have consistently shown around <b>80 percent</b> of Georgian citizens supporting EU membership. The ruling Georgian Dream party has not reversed its position.</p>
+
+<canvas id="georgia-timeline" style="display:block; margin:20px 0;"></canvas>
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('georgia-timeline');
+  canvas.width = 620; canvas.height = 338;
+  var W = 620, H = 338;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var lineX = 160;
+  var events = [
+    { y: 40,  date: 'Nov 28, 2024', desc: 'Kobakhidze suspends EU accession to 2028' },
+    { y: 88,  date: 'Nov 29, 2024', desc: 'First major protests gather at Freedom Square, Tbilisi' },
+    { y: 136, date: 'Jan 2025',     desc: 'Protests surpass 60 consecutive days with no sign of stopping' },
+    { y: 184, date: 'Nov 28, 2025', desc: 'One-year anniversary; largest rally to that point' },
+    { y: 232, date: 'Jun 2026',     desc: 'Parliament rejects early elections; protests intensify' },
+    { y: 280, date: 'Nov 29, 2026', desc: 'Day 730. Three columns converge on Freedom Square' }
+  ];
+  rc.line(lineX, 40, lineX, 280, { stroke: '#333', roughness: 0.6 });
+  events.forEach(function(ev, i){
+    var isFinal = (i === events.length - 1);
+    rc.circle(lineX, ev.y, 10, {
+      fill: isFinal ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.25)',
+      fillStyle: 'solid', roughness: 0.5
+    });
+    ctx.font = 'bold 11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'right';
+    ctx.fillText(ev.date, lineX - 10, ev.y + 4);
+    ctx.font = '11px serif'; ctx.fillStyle = isFinal ? '#000' : '#444'; ctx.textAlign = 'left';
+    ctx.fillText(ev.desc, lineX + 15, ev.y + 4);
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Georgia EU protest milestones, November 2024 to November 2026.', 10, H - 8);
+})();
+</script>
+
+<h2>EU candidate countries: public support for membership</h2>
+
+<p>The European Union has repeatedly called on the Georgian government to reverse the suspension. The EU has not formally suspended Georgia's candidate status, but accession negotiations remain halted. Georgia's protest movement draws comparisons to Ukraine's Maidan of 2013-2014, though the two situations differ in significant ways.</p>
+
+<canvas id="eu-support" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function(){
+  var canvas = document.getElementById('eu-support');
+  canvas.width = 580; canvas.height = 240;
+  var W = 580, H = 240;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var pad = { top: 25, right: 70, bottom: 35, left: 170 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+  var data = [
+    { country: 'Ukraine',      pct: 92 },
+    { country: 'Georgia',      pct: 80 },
+    { country: 'Albania',      pct: 75 },
+    { country: 'Bosnia-Herz.', pct: 71 },
+    { country: 'Moldova',      pct: 68 },
+    { country: 'Serbia',       pct: 46 }
+  ];
+  var barH = 20, gap = 10, maxV = 100;
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  [0, 25, 50, 75, 100].forEach(function(v){
+    var x = pad.left + (v / maxV) * plotW;
+    rc.line(x, pad.top, x, H - pad.bottom, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'center';
+    ctx.fillText(v + '%', x, H - pad.bottom + 16);
+  });
+  data.forEach(function(d, i){
+    var y = pad.top + i * (barH + gap);
+    var bw = (d.pct / maxV) * plotW;
+    var isHL = (d.country === 'Georgia');
+    rc.rectangle(pad.left, y, bw, barH, {
+      fill: isHL ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.25)',
+      fillStyle: 'solid', roughness: 0.7
+    });
+    ctx.font = isHL ? 'bold 11px serif' : '11px serif';
+    ctx.fillStyle = '#333'; ctx.textAlign = 'right';
+    ctx.fillText(d.country, pad.left - 8, y + barH * 0.72);
+    ctx.font = '11px serif'; ctx.textAlign = 'left';
+    ctx.fillText(d.pct + '%', pad.left + bw + 5, y + barH * 0.72);
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('EU membership support in selected candidate and neighboring countries, 2026 surveys.', pad.left, H - 5);
+})();
+</script>
+
+<p>Georgia's governing party has argued that EU membership is a long-term goal compatible with its current foreign policy orientation, but that the pace and conditions of accession must be determined by Georgia, not Brussels. The opposition rejects this framing and says the suspension represents a deliberate pivot away from Europe.</p>
+
+<p>Related: <a href="../2026-11-21/uk-eu-reset.html">UK and EU sign post-Brexit reset deal (Nov 21)</a></p>
+
+<p><small>Source: <a href="https://www.euronews.com">Euronews</a></small></p>
+
+<p><a href="../2026-11-29.html">back to November 29</a> · <a href="../../index.html">home</a></p>
+
+</body>
+</html>

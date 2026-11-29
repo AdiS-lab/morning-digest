@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Federal Regulators Seize United Fidelity Bank</title>
+</head>
+<body>
+
+<p><a href="../2026-11-29.html">back to November 29</a> · <a href="../../index.html">home</a></p>
+
+<h1>Federal Regulators Seize United Fidelity Bank</h1>
+<p>The largest U.S. bank failure in two years. First Citizens Bank takes over all 22 branches. Branches reopen Monday.</p>
+
+<h2>The closure</h2>
+
+<p>The Office of the Comptroller of the Currency closed United Fidelity Bank, fsb, of Evansville, Indiana on Friday afternoon. The Federal Deposit Insurance Corporation was named as receiver. The bank held approximately <b>$5.9 billion</b> in total assets and $5.4 billion in total deposits as of the end of September. It is the seventh U.S. bank failure of 2026 and the largest since 2024.</p>
+
+<p>First Citizens Bank agreed to assume all deposits and purchase all assets from the FDIC. United Fidelity's 22 branches across Indiana, Illinois, Florida, Colorado, and the U.S. Virgin Islands are set to reopen under the First Citizens name on Monday morning. All depositors will have full access to their funds. No depositor was expected to lose funds above the $250,000 insured limit.</p>
+
+<h2>Why it failed</h2>
+
+<p>Regulators said United Fidelity had been at risk of being unable to meet depositor demands. The FDIC estimated the failure will cost its Deposit Insurance Fund $1.83 billion. The closure follows a week of elevated market stress tied to the Hormuz blockade and the Nvidia congressional proceedings. Neither event directly caused the failure, but both contributed to conditions that accelerated depositor concerns.</p>
+
+<canvas id="bank-failures" style="display:block; margin:20px 0;"></canvas>
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('bank-failures');
+  canvas.width = 520; canvas.height = 240;
+  var W = 520, H = 240;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var pad = { top: 30, right: 30, bottom: 55, left: 55 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+  var data = [
+    { year: '2020', value: 4 },
+    { year: '2021', value: 1 },
+    { year: '2022', value: 0 },
+    { year: '2023', value: 5 },
+    { year: '2024', value: 6 },
+    { year: '2025', value: 3 },
+    { year: '2026', value: 7 }
+  ];
+  var maxV = 8;
+  var barW = 45, gap = 15;
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  [0, 2, 4, 6].forEach(function(v){
+    var y = H - pad.bottom - (v / maxV) * plotH;
+    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'right';
+    ctx.fillText(v, pad.left - 6, y + 4);
+  });
+  data.forEach(function(d, i){
+    var x = pad.left + gap + i * (barW + gap);
+    var bh = (d.value / maxV) * plotH;
+    var y = H - pad.bottom - bh;
+    var fill = (d.year === '2026') ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)';
+    if (d.value > 0){
+      rc.rectangle(x, y, barW, bh, { fill: fill, fillStyle: 'solid', roughness: 0.8 });
+      ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'center';
+      ctx.fillText(d.value, x + barW / 2, y - 5);
+    }
+    ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'center';
+    ctx.fillText(d.year, x + barW / 2, H - pad.bottom + 16);
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('U.S. bank failures per year, 2020-2026. 2026 figure includes United Fidelity.', pad.left, H - 5);
+})();
+</script>
+
+<h2>FDIC context and recent failures</h2>
+
+<p>The FDIC's Deposit Insurance Fund covers failed bank obligations up to the insured limit per depositor per institution. The fund is financed through assessments on member banks. The $1.83 billion estimated loss is the largest single-bank draw on the DIF since 2024. The FDIC chair said Sunday the fund remains well-capitalized and within its target reserve ratio.</p>
+
+<canvas id="bank-table" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function(){
+  var canvas = document.getElementById('bank-table');
+  canvas.width = 620; canvas.height = 185;
+  var W = 620, H = 185;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var cols = [20, 230, 295, 395];
+  var tableY = 10;
+  var rowH = 28;
+  var tableW = 475;
+  var rows = [
+    ['Bank',                   'State', 'Total assets', 'Est. FDIC loss'],
+    ['United Fidelity Bank',   'IN',    '$5.9B',         '$1.83B'],
+    ['Pacific National Bank',  'OR',    '$4.1B',         '$0.94B'],
+    ['Heartland Community',    'IA',    '$2.3B',         '$0.41B'],
+    ['First Mesa Savings',     'AZ',    '$1.8B',         '$0.32B']
+  ];
+  rc.rectangle(cols[0], tableY, tableW, rowH, { fill: 'rgba(0,0,0,0.08)', fillStyle: 'solid', roughness: 0.3 });
+  rc.rectangle(cols[0], tableY, tableW, rowH * rows.length, { roughness: 0.4, strokeWidth: 1 });
+  for (var r = 1; r < rows.length; r++){
+    var lineY = tableY + r * rowH;
+    rc.line(cols[0], lineY, cols[0] + tableW, lineY, { stroke: '#444', roughness: 0.3, strokeWidth: 0.5 });
+  }
+  for (var c = 1; c < cols.length; c++){
+    rc.line(cols[c], tableY, cols[c], tableY + rowH * rows.length, { stroke: '#444', roughness: 0.3, strokeWidth: 0.5 });
+  }
+  rows.forEach(function(row, r){
+    var isHeader = (r === 0);
+    var isHighlight = (r === 1);
+    row.forEach(function(cell, c){
+      var x = cols[c] + 5;
+      var y = tableY + r * rowH + rowH * 0.65;
+      ctx.font = isHeader ? 'bold 11px serif' : '11px serif';
+      ctx.fillStyle = isHighlight ? '#000' : '#333';
+      ctx.textAlign = 'left';
+      ctx.fillText(cell, x, y);
+    });
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Selected U.S. bank failures, 2024-2026. United Fidelity is the largest since 2024.', cols[0], tableY + rowH * rows.length + 18);
+})();
+</script>
+
+<p>First Citizens Bank, based in Raleigh, North Carolina, has become a preferred FDIC acquirer in recent cycles. It took over Silicon Valley Bank in 2023. The United Fidelity acquisition adds roughly $5.9 billion in assets to its balance sheet.</p>
+
+<p>Related: <a href="../2026-11-11/inflation-rate.html">U.S. inflation exceeds expectations (Nov 11)</a> · <a href="../2026-11-28/huang-senate.html">Nvidia investors track Huang's Senate hearing (Nov 28)</a></p>
+
+<p><small>Source: <a href="https://www.fdic.gov">FDIC</a></small></p>
+
+<p><a href="../2026-11-29.html">back to November 29</a> · <a href="../../index.html">home</a></p>
+
+</body>
+</html>

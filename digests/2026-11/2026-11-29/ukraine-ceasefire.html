@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zelensky Offers Front-Line Ceasefire. Russia Fires 140 Drones.</title>
+</head>
+<body>
+
+<p><a href="../2026-11-29.html">back to November 29</a> · <a href="../../index.html">home</a></p>
+
+<h1>Zelensky Offers Front-Line Ceasefire. Russia Fires 140 Drones.</h1>
+<p>Kyiv's most direct public offer to freeze the conflict. Russia struck energy infrastructure overnight. Ukraine hit an elite Russian drone unit in occupied Zaporizhzhia.</p>
+
+<h2>Zelensky's offer</h2>
+
+<p>President Volodymyr Zelensky said in an interview with Al Jazeera on Sunday that Ukraine was ready to accept a ceasefire along the current front line as a first step toward diplomatic negotiations. He ruled out any formal recognition of Russian sovereignty over occupied Ukrainian territory. The statement is the most direct public offer Kyiv has made to freeze the front in place since the full-scale invasion began.</p>
+
+<p>Zelensky framed the offer as an opening position for talks, not a final settlement. He said any ceasefire would need international guarantees and monitoring. Russia's Defense Ministry did not issue an immediate response. The Kremlin has previously conditioned any ceasefire on Ukrainian withdrawal from territory Russia has claimed to annex.</p>
+
+<h2>Overnight attacks and Ukraine's counterstrike</h2>
+
+<p>Russia launched 140 Shahed-type drones at Ukraine overnight Saturday into Sunday, killing at least three people and wounding more than 20. Russian forces struck energy infrastructure and a residential building in Kharkiv. Moscow also claimed to have captured the village of Kolomiytsi in Dnipropetrovsk region. That claim could not be independently confirmed.</p>
+
+<p>Ukraine struck back during the night. Its forces hit a deployment facility of Russia's elite Rubicon drone unit in occupied Zaporizhzhia Oblast, near Berdiansk. Preliminary Ukrainian reports indicated more than 30 Russian military personnel were killed and up to 70 wounded. Russia's Defense Ministry said it had downed over 1,000 Ukrainian drones for the second consecutive night. That figure also could not be independently verified.</p>
+
+<canvas id="drone-chart" style="display:block; margin:20px 0;"></canvas>
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('drone-chart');
+  canvas.width = 480; canvas.height = 240;
+  var W = 480, H = 240;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var pad = { top: 30, right: 30, bottom: 55, left: 55 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+  var data = [
+    { label: 'Nov 25', value: 155 },
+    { label: 'Nov 26', value: 113 },
+    { label: 'Nov 27', value: 162 },
+    { label: 'Nov 28', value: 140 }
+  ];
+  var maxV = 180;
+  var barW = 65;
+  var gap = (plotW - data.length * barW) / (data.length + 1);
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  [0, 50, 100, 150].forEach(function(v){
+    var y = H - pad.bottom - (v / maxV) * plotH;
+    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'right';
+    ctx.fillText(v, pad.left - 6, y + 4);
+  });
+  data.forEach(function(d, i){
+    var x = pad.left + gap + i * (barW + gap);
+    var bh = (d.value / maxV) * plotH;
+    var y = H - pad.bottom - bh;
+    rc.rectangle(x, y, barW, bh, { fill: 'rgba(0,0,0,0.5)', fillStyle: 'solid', roughness: 0.8 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'center';
+    ctx.fillText(d.value, x + barW / 2, y - 5);
+    ctx.fillText(d.label, x + barW / 2, H - pad.bottom + 16);
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Russian Shahed-type drones launched per night, Nov 25-28.', pad.left, H - 5);
+})();
+</script>
+
+<h2>Ceasefire diplomacy: a timeline</h2>
+
+<p>Zelensky's offer comes after months of failed diplomatic efforts. The Abu Dhabi talks in November produced a prisoner exchange but no progress on a ceasefire. Putin ruled out ceasefire talks on November 20. Trump said on November 26 that Putin wants a deal, though no framework has been announced. Ukraine's offer on Sunday is the clearest signal yet that Kyiv is willing to hold its current positions in exchange for a halt to fighting.</p>
+
+<canvas id="ceasefire-timeline" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function(){
+  var canvas = document.getElementById('ceasefire-timeline');
+  canvas.width = 620; canvas.height = 365;
+  var W = 620, H = 365;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var lineX = 155;
+  var events = [
+    { y: 40,  date: 'Nov 8',  desc: 'U.S. mediators arrange Russia-Ukraine talks in Abu Dhabi' },
+    { y: 85,  date: 'Nov 10', desc: 'Abu Dhabi talks begin; prisoner exchange agreed Nov 12' },
+    { y: 130, date: 'Nov 14', desc: 'Ukraine: Russia refused to discuss ceasefire at talks' },
+    { y: 175, date: 'Nov 18', desc: 'Western intelligence: Putin plans to fight through winter' },
+    { y: 220, date: 'Nov 20', desc: 'Putin rules out ceasefire after Kyiv ballistic missile strikes' },
+    { y: 265, date: 'Nov 26', desc: 'Trump says Putin wants a deal; Kushner: exchange coming soon' },
+    { y: 310, date: 'Nov 29', desc: 'Zelensky: Ukraine ready for front-line ceasefire as first step' }
+  ];
+  rc.line(lineX, 40, lineX, 310, { stroke: '#333', roughness: 0.6 });
+  events.forEach(function(ev, i){
+    var isFinal = (i === events.length - 1);
+    rc.circle(lineX, ev.y, 10, {
+      fill: isFinal ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.25)',
+      fillStyle: 'solid', roughness: 0.5
+    });
+    ctx.font = 'bold 11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'right';
+    ctx.fillText(ev.date, lineX - 10, ev.y + 4);
+    ctx.font = '11px serif'; ctx.fillStyle = isFinal ? '#000' : '#444'; ctx.textAlign = 'left';
+    ctx.fillText(ev.desc, lineX + 15, ev.y + 4);
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Ceasefire diplomatic track, Ukraine-Russia, November 2026.', 10, H - 8);
+})();
+</script>
+
+<p>Related: <a href="../2026-11-28/ukraine-holodomor.html">Russia fires 162 drones on Holodomor day (Nov 28)</a> · <a href="../2026-11-27/ukraine-power-grid.html">Russia fires 155 drones, six killed (Nov 27)</a> · <a href="../2026-11-14/ukraine-stalled.html">Ukraine says Russia refused ceasefire at Abu Dhabi (Nov 14)</a></p>
+
+<p><small>Source: <a href="https://kyivindependent.com">Kyiv Independent</a></small></p>
+
+<p><a href="../2026-11-29.html">back to November 29</a> · <a href="../../index.html">home</a></p>
+
+</body>
+</html>

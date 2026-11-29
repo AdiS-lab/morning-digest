@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spain Snap Election: Results</title>
+</head>
+<body>
+
+<p><a href="../2026-11-29.html">back to November 29</a> · <a href="../../index.html">home</a></p>
+
+<h1>Spain Snap Election: Results</h1>
+<p>Spaniards voted Sunday in the first snap general election in three years. Turnout tracked toward a 20-year high. Exit polls projected the PP short of a majority.</p>
+
+<h2>Voting day</h2>
+
+<p>All 350 seats of the Congress of Deputies were on the ballot. Polls closed at 20:00 local time. Turnout at 2 p.m. reached 45.74 percent, the highest figure recorded at that point in the day since at least 2003. By 6 p.m., participation had climbed to 68 percent, up 15 percentage points from the equivalent moment in the 2023 election. Final turnout was not available at time of publication.</p>
+
+<p>Voting proceeded without major incident. Some polling stations in Catalonia reported longer lines than usual in the morning hours. The Central Electoral Commission confirmed no systemic irregularities.</p>
+
+<canvas id="turnout-chart" style="display:block; margin:20px 0;"></canvas>
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('turnout-chart');
+  canvas.width = 560; canvas.height = 240;
+  var W = 560, H = 240;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var pad = { top: 30, right: 30, bottom: 55, left: 55 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+  var data = [
+    { label: '2015',    value: 43 },
+    { label: '2016',    value: 43 },
+    { label: "Apr '19", value: 44 },
+    { label: "Nov '19", value: 37 },
+    { label: '2023',    value: 53 },
+    { label: '2026',    value: 68 }
+  ];
+  var maxV = 80;
+  var barW = 55;
+  var gap = (plotW - data.length * barW) / (data.length + 1);
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  [0, 20, 40, 60, 80].forEach(function(v){
+    var y = H - pad.bottom - (v / maxV) * plotH;
+    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'right';
+    ctx.fillText(v + '%', pad.left - 6, y + 4);
+  });
+  data.forEach(function(d, i){
+    var x = pad.left + gap + i * (barW + gap);
+    var bh = (d.value / maxV) * plotH;
+    var y = H - pad.bottom - bh;
+    var fill = (d.label === '2026') ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)';
+    rc.rectangle(x, y, barW, bh, { fill: fill, fillStyle: 'solid', roughness: 0.8 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'center';
+    ctx.fillText(d.value + '%', x + barW / 2, y - 5);
+    ctx.fillText(d.label, x + barW / 2, H - pad.bottom + 16);
+  });
+  ctx.save();
+  ctx.translate(13, (pad.top + H - pad.bottom) / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'center';
+  ctx.fillText('Turnout at 6pm (%)', 0, 0);
+  ctx.restore();
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Voter turnout at 6 p.m. local time, Spanish general elections 2015-2026.', pad.left, H - 5);
+})();
+</script>
+
+<h2>Exit poll projections</h2>
+
+<p>The first exit poll broadcast at 20:00 showed the <b>Partido Popular</b> as the largest party, projected at approximately 148 seats, well short of the 176 needed for a majority. The PSOE was placed second at around 131 seats. Vox came third with roughly 37 seats. Sumar, the left coalition led by Deputy Prime Minister Yolanda Diaz, was projected at 19 seats. Two new parties, Se Acabo La Fiesta and the left-wing Frente Amplio bloc, were projected to win 7 and 5 seats respectively. Preliminary counts were expected from 22:00.</p>
+
+<canvas id="seats-chart" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function(){
+  var canvas = document.getElementById('seats-chart');
+  canvas.width = 600; canvas.height = 265;
+  var W = 600, H = 265;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var pad = { top: 30, right: 90, bottom: 35, left: 160 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+  var maxSeats = 190;
+  var parties = [
+    { name: 'PP',             seats: 148, color: '#2255aa' },
+    { name: 'PSOE',           seats: 131, color: '#c33' },
+    { name: 'Vox',            seats: 37,  color: '#2a8c46' },
+    { name: 'Sumar',          seats: 19,  color: '#7c4f99' },
+    { name: 'Se Acabo',       seats: 7,   color: '#cc7722' },
+    { name: 'Frente Amplio',  seats: 5,   color: '#1a8080' },
+    { name: 'Others',         seats: 3,   color: 'rgba(0,0,0,0.3)' }
+  ];
+  var barH = 20, gap = 9;
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  [0, 50, 100, 150].forEach(function(v){
+    var x = pad.left + (v / maxSeats) * plotW;
+    rc.line(x, pad.top, x, H - pad.bottom, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'center';
+    ctx.fillText(v, x, H - pad.bottom + 15);
+  });
+  var majorityX = pad.left + (176 / maxSeats) * plotW;
+  rc.line(majorityX, pad.top - 2, majorityX, H - pad.bottom, { stroke: '#c33', roughness: 0.5, strokeWidth: 1.5 });
+  ctx.font = '10px serif'; ctx.fillStyle = '#c33'; ctx.textAlign = 'center';
+  ctx.fillText('176', majorityX, 13);
+  ctx.fillText('maj.', majorityX, 24);
+  parties.forEach(function(p, i){
+    var y = pad.top + i * (barH + gap);
+    var bw = (p.seats / maxSeats) * plotW;
+    rc.rectangle(pad.left, y, bw, barH, { fill: p.color, fillStyle: 'solid', roughness: 0.7 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'right';
+    ctx.fillText(p.name, pad.left - 8, y + barH * 0.72);
+    ctx.textAlign = 'left';
+    ctx.fillText(p.seats, pad.left + bw + 5, y + barH * 0.72);
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Exit poll seat projections, Congress of Deputies (350 total). Nov 29, 2026.', pad.left, H - 5);
+})();
+</script>
+
+<h2>Path to government</h2>
+
+<p>If the exit poll holds, neither major bloc would have a clear path to 176. The PP and Vox together would project to 185, above the threshold. A PP-Vox coalition would mirror the arrangement formed after the 2024 regional elections in several communities. PSOE, Sumar, and Frente Amplio together would project to 155, requiring further support from regional parties.</p>
+
+<p>Under Spain's constitution, the king consults party leaders after final results are confirmed and nominates a candidate to attempt to form a government. That candidate then has up to two rounds of confidence votes before new elections are called. The process typically takes several weeks.</p>
+
+<p>Prime Minister Sanchez has not conceded. His party's internal projections had suggested a tighter race. Official partial results were expected from midnight onward.</p>
+
+<p>Related: <a href="../2026-11-28/spain-election.html">Spain observes day of reflection before the vote (Nov 28)</a></p>
+
+<p><small>Source: <a href="https://elpais.com">El Pais</a></small></p>
+
+<p><a href="../2026-11-29.html">back to November 29</a> · <a href="../../index.html">home</a></p>
+
+</body>
+</html>

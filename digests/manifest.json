@@ -734,6 +734,38 @@
       ]
     },
     {
+      "date": "2026-11-29",
+      "file": "2026-11/2026-11-29.html",
+      "summary": "Iran's Hormuz blockade enters Day 8 with fresh mine strikes and an IRGC claim it shot down a U.S. drone. Spain votes in a snap general election with the highest turnout in decades. Zelensky says Ukraine is ready for a ceasefire along the current front line; Russia fires 140 drones overnight; Ukraine strikes Russia's elite Rubicon drone unit. Federal regulators seize United Fidelity Bank, the largest U.S. bank failure in two years. Tens of thousands march in Tbilisi on the second anniversary of Georgia's EU accession suspension.",
+      "stories": [
+        {
+          "headline": "Iran's Hormuz blockade enters Day 8. Fresh mine strikes reported. IRGC claims it shot down a U.S. drone.",
+          "file": "2026-11/2026-11-29/hormuz-day8.html",
+          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "diplomacy", "economy"]
+        },
+        {
+          "headline": "Spain votes in snap general election. Turnout on pace for a 20-year high.",
+          "file": "2026-11/2026-11-29/spain-results.html",
+          "tags": ["spain", "europe", "elections", "politics"]
+        },
+        {
+          "headline": "Zelensky says Ukraine is ready for a ceasefire along the front line. Russia fires 140 drones overnight. Ukraine strikes Russia's elite Rubicon drone unit.",
+          "file": "2026-11/2026-11-29/ukraine-ceasefire.html",
+          "tags": ["russia", "ukraine", "war", "military", "ceasefire", "diplomacy", "infrastructure", "energy"]
+        },
+        {
+          "headline": "Federal regulators seize United Fidelity Bank. Largest U.S. bank failure in two years. First Citizens takes over.",
+          "file": "2026-11/2026-11-29/united-fidelity.html",
+          "tags": ["us-economy", "banking", "fdic", "markets"]
+        },
+        {
+          "headline": "Tens of thousands march in Tbilisi on second anniversary of Georgia's EU accession suspension.",
+          "file": "2026-11/2026-11-29/georgia-eu.html",
+          "tags": ["georgia", "europe", "eu", "protests", "diplomacy"]
+        }
+      ]
+    },
+    {
       "date": "2026-11-27",
       "file": "2026-11/2026-11-27.html",
       "summary": "U.S. Navy disables sixth vessel defying Gulf blockade as Iran's Hormuz closure enters Day 6. Russia fires 155 drones at Ukraine overnight, six killed. Jensen Huang set to face House and Senate committees. Some Republicans signal doubts about Section 301 tariffs. Turkey extends Iran gas deal to 2032.",
