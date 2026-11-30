@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kim Jong Un Travels to Beijing</title>
+</head>
+<body>
+
+<p><a href="../2026-11-30.html">back to November 30</a> · <a href="../../index.html">home</a></p>
+
+<h1>Kim Jong Un Travels to Beijing</h1>
+<p>North Korean state media confirmed Monday that Kim Jong Un had departed for Beijing at Xi Jinping's invitation. It is Kim's first confirmed foreign trip since October 2025. The visit is expected to cover economic cooperation, arms trade, and coordination on the U.S.-led Hormuz coalition.</p>
+
+<h2>The visit</h2>
+
+<p>North Korean state media, KCNA, confirmed the departure in a brief dispatch published Monday, describing the visit as an opportunity to "deepen the comprehensive strategic partnership" between North Korea and China. The two governments do not announce Kim's trips in advance. China's foreign ministry confirmed the visit and said both leaders would discuss "matters of common concern." No joint press conference or communique has been announced in advance.</p>
+
+<p>South Korea's National Intelligence Service said the visit was expected to cover three areas: economic cooperation between Pyongyang and Beijing, the status of North Korea's arms trade with Russia, and North Korea's posture regarding the United States-led Hormuz maritime coalition. South Korea also noted that Kim was accompanied by senior officials from the Workers' Party, the military, and the foreign ministry, suggesting a broad agenda rather than a focused bilateral discussion.</p>
+
+<canvas id="visits-chart" style="display:block; margin:20px 0;"></canvas>
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('visits-chart');
+  canvas.width = 560; canvas.height = 230;
+  var W = 560, H = 230;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var pad = { top: 30, right: 30, bottom: 50, left: 60 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+  var data = [
+    { label: '2018', n: 3 },
+    { label: '2019', n: 2 },
+    { label: '2020', n: 0 },
+    { label: '2021', n: 0 },
+    { label: '2022', n: 1 },
+    { label: '2023', n: 1 },
+    { label: '2024', n: 0 },
+    { label: '2025', n: 1 },
+    { label: '2026', n: 1 }
+  ];
+  var maxV = 4;
+  var barW = Math.floor(plotW / (data.length * 1.5));
+  var totalBarsW = data.length * barW;
+  var totalGap = plotW - totalBarsW;
+  var gap = totalGap / (data.length + 1);
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  [1, 2, 3].forEach(function(v){
+    var y = H - pad.bottom - (v / maxV) * plotH;
+    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'right';
+    ctx.fillText(v, pad.left - 6, y + 4);
+  });
+  data.forEach(function(d, i){
+    var x = pad.left + gap + i * (barW + gap);
+    var bh = d.n > 0 ? (d.n / maxV) * plotH : 0;
+    var y = H - pad.bottom - bh;
+    var isCurrent = (d.label === '2026');
+    if(d.n > 0){
+      rc.rectangle(x, y, barW, bh, {
+        fill: isCurrent ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)',
+        fillStyle: 'solid', roughness: 0.8
+      });
+      ctx.font = '11px serif'; ctx.fillStyle = isCurrent ? '#000' : '#333'; ctx.textAlign = 'center';
+      ctx.fillText(d.n, x + barW / 2, y - 5);
+    }
+    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'center';
+    ctx.fillText(d.label, x + barW / 2, H - pad.bottom + 15);
+  });
+  ctx.save();
+  ctx.translate(13, (pad.top + H - pad.bottom) / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'center';
+  ctx.fillText('Foreign trips', 0, 0);
+  ctx.restore();
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Kim Jong Un confirmed foreign trips per year, 2018-2026. 2026 trip is this visit to Beijing.', pad.left, H - 4);
+})();
+</script>
+
+<h2>The arms trade and sanctions backdrop</h2>
+
+<p>North Korea has supplied Russia with large quantities of <b>152mm and 155mm artillery shells</b>, as well as short-range ballistic missiles, throughout the Ukraine conflict. The United States and the European Union imposed new sanctions on Pyongyang in response, targeting arms brokers, shipping firms, and North Korean military entities. China has not joined those sanctions and has publicly denied that any arms transfers are taking place, citing a lack of evidence. South Korea and Japan estimate the total transfer at over three million artillery rounds since mid-2023.</p>
+
+<p>Beijing's interest in the relationship is primarily strategic. China does not want a collapsed North Korea on its border, and it values Pyongyang as a buffer against U.S. forces in South Korea and Japan. The relationship has cooled at times when North Korea conducted missile tests without warning, but it has warmed again under the pressure of U.S.-China trade tensions and the Ukraine conflict.</p>
+
+<canvas id="agenda-table" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function(){
+  var canvas = document.getElementById('agenda-table');
+  canvas.width = 580; canvas.height = 210;
+  var W = 580, H = 210;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var colW = [170, 200, 190];
+  var rowH = 34;
+  var rows = [
+    ['Topic', 'NK interest', 'China interest'],
+    ['Economic cooperation', 'Food, fuel, hard currency', 'Stability, buffer state'],
+    ['Arms trade with Russia', 'Weapons tech in return', 'Plausible deniability'],
+    ['Hormuz coalition stance', 'Avoid direct confrontation', 'Counter U.S. naval presence'],
+    ['Sanctions relief', 'Reduce U.S./EU pressure', 'Leverage with Washington'],
+    ['Nuclear program', 'No concessions expected', 'Stability, no escalation']
+  ];
+  var startX = 10, startY = 10;
+  rows.forEach(function(row, ri){
+    var x = startX;
+    row.forEach(function(cell, ci){
+      var y = startY + ri * rowH;
+      rc.rectangle(x, y, colW[ci], rowH, {
+        fill: ri === 0 ? 'rgba(0,0,0,0.08)' : (ri % 2 === 0 ? 'rgba(0,0,0,0.03)' : 'rgba(0,0,0,0)'),
+        fillStyle: 'solid', roughness: 0.4, stroke: '#aaa', strokeWidth: 0.8
+      });
+      ctx.font = ri === 0 ? 'bold 10px serif' : '10px serif';
+      ctx.fillStyle = '#333'; ctx.textAlign = 'left';
+      var maxW = colW[ci] - 10;
+      var words = cell.split(' ');
+      var line = '';
+      var lines = [];
+      words.forEach(function(w){
+        var test = line ? line + ' ' + w : w;
+        if(ctx.measureText(test).width > maxW && line){
+          lines.push(line); line = w;
+        } else { line = test; }
+      });
+      if(line) lines.push(line);
+      var lineH = 11;
+      var totalH = lines.length * lineH;
+      var ty = y + rowH / 2 - totalH / 2 + lineH - 2;
+      lines.forEach(function(l, li){ ctx.fillText(l, x + 6, ty + li * lineH); });
+      x += colW[ci];
+    });
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Estimated Kim-Xi agenda items and each side\'s interest. Based on South Korean intelligence assessment.', startX, H - 4);
+})();
+</script>
+
+<h2>Regional implications</h2>
+
+<p>Japan's foreign minister said Tokyo was monitoring the visit closely and called for transparency. The visit comes as the United States has pressed China to use its influence with Pyongyang to slow the arms pipeline to Russia. Beijing has consistently declined. For Kim, the Beijing trip also signals that North Korea remains diplomatically active despite its deepening isolation from most of the world.</p>
+
+<p>South Korea's government said it had raised the military alert level slightly for the duration of the visit as a precaution. Historical visits of this kind have occasionally been followed by North Korean weapons tests or missile launches, though that pattern has not held in every case. The visit is expected to last two to three days.</p>
+
+<p><small>Source: <a href="https://www.bbc.com">BBC</a></small></p>
+
+<p><a href="../2026-11-30.html">back to November 30</a> · <a href="../../index.html">home</a></p>
+
+</body>
+</html>

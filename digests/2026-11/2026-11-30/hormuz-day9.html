@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iran's Hormuz Blockade: Day 9</title>
+</head>
+<body>
+
+<p><a href="../2026-11-30.html">back to November 30</a> · <a href="../../index.html">home</a></p>
+
+<h1>Iran's Hormuz Blockade: Day 9</h1>
+<p>Talks produced no new progress overnight. Tehran repeated its five conditions. Two more tankers struck mines. Brent crude held near $96. Qatar's prime minister left Washington without a deal.</p>
+
+<h2>Talks stalled, conditions repeated</h2>
+
+<p>Iran's foreign minister said indirect talks with Washington had made no new progress overnight Sunday into Monday. Tehran repeated its five conditions for reopening the strait: lift the naval blockade of Iranian ports, repeal sanctions imposed since November 5, guarantee an end to U.S. and Israeli strikes on Iranian territory, secure a regional ceasefire, and recognize Iranian rights in the strait. The United States has not publicly accepted any of the five conditions.</p>
+
+<p>Qatar's prime minister flew to Washington on Sunday and held a two-hour meeting at the State Department, emerging without announcing a breakthrough. Pakistan said its warships had joined the U.S.-led maritime task force in the southern Gulf, adding another flag to the coalition enforcing freedom of navigation. The U.S. Fifth Fleet said no commercial vessel flying a U.S. or allied flag had been struck in four days.</p>
+
+<canvas id="crude-chart" style="display:block; margin:20px 0;"></canvas>
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('crude-chart');
+  canvas.width = 620; canvas.height = 230;
+  var W = 620, H = 230;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var pad = { top: 30, right: 30, bottom: 50, left: 70 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+  var data = [141, 143, 145, 146, 147, 147, 95, 95, 96];
+  var labels = ['D1','D2','D3','D4','D5','D6','D7','D8','D9'];
+  var minV = 80, maxV = 160;
+  function toX(i){ return pad.left + (i / (data.length - 1)) * plotW; }
+  function toY(v){ return pad.top + plotH - ((v - minV) / (maxV - minV)) * plotH; }
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  [80, 100, 120, 140].forEach(function(v){
+    var y = toY(v);
+    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'right';
+    ctx.fillText('$' + v, pad.left - 6, y + 4);
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'center';
+  labels.forEach(function(l, i){ ctx.fillText(l, toX(i), H - pad.bottom + 15); });
+  ctx.font = '10px serif'; ctx.fillStyle = '#888'; ctx.textAlign = 'center';
+  labels.forEach(function(l, i){
+    var dates = ['Nov 22','Nov 23','Nov 24','Nov 25','Nov 26','Nov 27','Nov 28','Nov 29','Nov 30'];
+    ctx.fillText(dates[i], toX(i), H - pad.bottom + 27);
+  });
+  for (var i = 0; i < data.length - 1; i++){
+    var isFall = (i === 5);
+    rc.line(toX(i), toY(data[i]), toX(i+1), toY(data[i+1]), {
+      stroke: isFall ? '#c33' : 'rgba(0,0,0,0.6)',
+      roughness: 0.8,
+      strokeWidth: isFall ? 2.5 : 1.5
+    });
+  }
+  data.forEach(function(v, i){
+    var isCurrent = (i === data.length - 1);
+    rc.circle(toX(i), toY(v), 7, { fill: isCurrent ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.35)', fillStyle: 'solid', roughness: 0.5 });
+  });
+  ctx.font = '11px serif'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#333'; ctx.fillText('$141', toX(0), toY(141) - 8);
+  ctx.fillStyle = '#333'; ctx.fillText('$147', toX(5), toY(147) - 8);
+  ctx.fillStyle = '#c33'; ctx.fillText('$95', toX(6), toY(95) - 8);
+  ctx.fillStyle = '#333'; ctx.fillText('$96', toX(8), toY(96) - 8);
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Brent crude (USD/barrel), estimated, blockade Day 1 through Day 9.', pad.left, H - 4);
+})();
+</script>
+
+<h2>Mine strikes and naval activity</h2>
+
+<p>Iran's IRGC Navy reported two more tankers struck mines in the strait on Sunday, bringing the November total to 17 vessels hit. Neither incident could be independently verified. Shipping data firms said oil flows through Hormuz in the first two weeks of November ran roughly 20 to 25 percent below October levels, with the reduction steepening after the blockade began on Day 1. No major explosion or fire was reported aboard either vessel. Both ships were said to be anchored awaiting escort.</p>
+
+<p>The U.S. Fifth Fleet said enforcement patrols continued in the southern Gulf. It said no allied-flag commercial vessel had been targeted in four days. Pakistan's naval vessels joining the task force represent the first Muslim-majority nation to formally align with the U.S.-led coalition. Saudi Arabia and the United Arab Emirates have not publicly joined. Kuwait and Bahrain have allowed U.S. basing but have not sent ships.</p>
+
+<canvas id="strikes-chart" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function(){
+  var canvas = document.getElementById('strikes-chart');
+  canvas.width = 580; canvas.height = 220;
+  var W = 580, H = 220;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var pad = { top: 30, right: 30, bottom: 50, left: 60 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+  var data = [
+    { day: 'D1', n: 2 },
+    { day: 'D2', n: 2 },
+    { day: 'D3', n: 1 },
+    { day: 'D4', n: 2 },
+    { day: 'D5', n: 2 },
+    { day: 'D6', n: 2 },
+    { day: 'D7', n: 2 },
+    { day: 'D8', n: 2 },
+    { day: 'D9', n: 2 }
+  ];
+  var maxV = 4;
+  var barW = Math.floor(plotW / (data.length * 1.5));
+  var gap = Math.floor((plotW - data.length * barW) / (data.length + 1));
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  [1, 2, 3].forEach(function(v){
+    var y = H - pad.bottom - (v / maxV) * plotH;
+    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'right';
+    ctx.fillText(v, pad.left - 6, y + 4);
+  });
+  data.forEach(function(d, i){
+    var x = pad.left + gap + i * (barW + gap);
+    var bh = (d.n / maxV) * plotH;
+    var y = H - pad.bottom - bh;
+    var isCurrent = (i === data.length - 1);
+    rc.rectangle(x, y, barW, bh, {
+      fill: isCurrent ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)',
+      fillStyle: 'solid', roughness: 0.8
+    });
+    ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'center';
+    ctx.fillText(d.n, x + barW / 2, y - 5);
+    ctx.fillText(d.day, x + barW / 2, H - pad.bottom + 15);
+  });
+  ctx.save();
+  ctx.translate(13, (pad.top + H - pad.bottom) / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'center';
+  ctx.fillText('Vessels struck', 0, 0);
+  ctx.restore();
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Tankers reported struck by mines per day, blockade Day 1 through Day 9. Unconfirmed.', pad.left, H - 4);
+})();
+</script>
+
+<h2>What comes next</h2>
+
+<p>Iran has not signaled any conditions under which it would reopen the strait unilaterally. All five of Tehran's stated conditions require action from Washington or Israel before any discussion of the strait reopening can begin. The United States has formally rejected the demand to end U.S. naval operations in the Gulf and has not addressed the demand to recognize Iranian rights in the strait.</p>
+
+<p>Qatar's foreign minister is expected to return to Tehran this week. Pakistan's prime minister has called for a United Nations Security Council session on the blockade. The Council has not yet agreed to hold one. Brent crude near $96 reflects trader expectations of a negotiated settlement, though no timeline is in sight.</p>
+
+<p>Related: <a href="../2026-11-29/hormuz-day8.html">Day 8 of the blockade (Nov 29)</a> · <a href="../2026-11-28/hormuz-day7.html">Day 7 of the blockade (Nov 28)</a> · <a href="../2026-11-22/iran-hormuz-closure.html">Iran announces Hormuz closure (Nov 22)</a></p>
+
+<p><small>Source: <a href="https://www.reuters.com">Reuters</a></small></p>
+
+<p><a href="../2026-11-30.html">back to November 30</a> · <a href="../../index.html">home</a></p>
+
+</body>
+</html>

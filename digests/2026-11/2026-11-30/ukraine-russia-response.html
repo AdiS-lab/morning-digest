@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Russia Fires 90 Drones. No Response to Zelensky Ceasefire Offer.</title>
+</head>
+<body>
+
+<p><a href="../2026-11-30.html">back to November 30</a> · <a href="../../index.html">home</a></p>
+
+<h1>Russia Fires 90 Drones. No Response to Zelensky Ceasefire Offer.</h1>
+<p>Russia launched 90 Shahed-type drones overnight Sunday into Monday, with roughly half intercepted. Strikes knocked out power for about 180,000 households in Zaporizhzhia and Sumy. The Kremlin did not publicly respond to Zelensky's ceasefire statement.</p>
+
+<h2>Overnight strikes</h2>
+
+<p>Ukraine's air force said Russia launched 90 Shahed-136 and Shahed-131 type drones overnight Sunday into Monday, one of the larger single-night salvos of November. Ukrainian air defense intercepted roughly half, with the remainder reaching their intended areas. Strikes hit energy infrastructure in Zaporizhzhia and Sumy oblasts, leaving approximately 180,000 households without power by Monday morning. Emergency crews were working to restore service. No significant casualties were immediately reported.</p>
+
+<p>Ukraine's military also reported that Russian ground forces continued to advance in Donetsk Oblast, capturing a small settlement near Pokrovsk. The front in Donetsk had been under sustained Russian pressure for several months. Zelensky's ceasefire statement did not address any territorial concessions and was framed as a first step toward negotiations, not a final settlement.</p>
+
+<canvas id="drone-chart" style="display:block; margin:20px 0;"></canvas>
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('drone-chart');
+  canvas.width = 580; canvas.height = 230;
+  var W = 580, H = 230;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var pad = { top: 30, right: 30, bottom: 50, left: 60 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+  var data = [
+    { label: 'Nov 23', n: 65 },
+    { label: 'Nov 24', n: 72 },
+    { label: 'Nov 25', n: 80 },
+    { label: 'Nov 26', n: 74 },
+    { label: 'Nov 27', n: 85 },
+    { label: 'Nov 28', n: 68 },
+    { label: 'Nov 29', n: 60 },
+    { label: 'Nov 30', n: 90 }
+  ];
+  var maxV = 100;
+  var barW = Math.floor(plotW / (data.length * 1.6));
+  var totalBars = data.length * barW;
+  var totalGap = plotW - totalBars;
+  var gap = totalGap / (data.length + 1);
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  [25, 50, 75, 100].forEach(function(v){
+    var y = H - pad.bottom - (v / maxV) * plotH;
+    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'right';
+    ctx.fillText(v, pad.left - 6, y + 4);
+  });
+  data.forEach(function(d, i){
+    var x = pad.left + gap + i * (barW + gap);
+    var bh = (d.n / maxV) * plotH;
+    var y = H - pad.bottom - bh;
+    var isCurrent = (i === data.length - 1);
+    rc.rectangle(x, y, barW, bh, {
+      fill: isCurrent ? 'rgba(0,0,0,0.7)' : 'rgba(0,0,0,0.3)',
+      fillStyle: 'solid', roughness: 0.8
+    });
+    ctx.font = '11px serif'; ctx.fillStyle = isCurrent ? '#000' : '#333'; ctx.textAlign = 'center';
+    ctx.fillText(d.n, x + barW / 2, y - 5);
+    ctx.font = '10px serif'; ctx.fillStyle = '#555';
+    ctx.fillText(d.label, x + barW / 2, H - pad.bottom + 15);
+  });
+  ctx.save();
+  ctx.translate(13, (pad.top + H - pad.bottom) / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'center';
+  ctx.fillText('Drones launched', 0, 0);
+  ctx.restore();
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Shahed-type drones launched by Russia per night, Nov 23-30. Estimates from Ukraine Air Force.', pad.left, H - 4);
+})();
+</script>
+
+<h2>The ceasefire offer and Russia's silence</h2>
+
+<p>President Zelensky stated on Sunday that Ukraine was willing to accept a ceasefire along the current front line as a first step toward negotiations. He framed it as a humanitarian measure and called on Russia to respond. The Kremlin had not issued any formal response as of Monday morning. Spokesman Dmitry Peskov said Russia's position had not changed. Russia has previously demanded that Ukraine cede all four oblasts it claimed to annex in 2022, withdraw from territory it currently holds in those oblasts, and rule out future NATO membership. Ukraine has rejected all three terms.</p>
+
+<p>The United States said it welcomed Zelensky's statement and called on Russia to respond constructively. European Union foreign policy chief Kaja Kallas said the EU supported a ceasefire that preserved Ukraine's sovereignty and would not reward Russian aggression. Neither the United States nor the EU has specified what consequences Russia would face for not responding.</p>
+
+<canvas id="positions-table" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function(){
+  var canvas = document.getElementById('positions-table');
+  canvas.width = 580; canvas.height = 220;
+  var W = 580, H = 220;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var colW = [120, 220, 220];
+  var rowH = 36;
+  var rows = [
+    ['Actor', 'Position on ceasefire', 'Current action'],
+    ['Ukraine', 'Willing to freeze along current line', 'Offered publicly; awaiting response'],
+    ['Russia', 'Position unchanged (Peskov)', 'No formal reply; 90 drones overnight'],
+    ['United States', 'Welcomed statement', 'Called on Russia to respond constructively'],
+    ['European Union', 'Supports ceasefire, must preserve sovereignty', 'No new sanctions announced']
+  ];
+  var startX = 10, startY = 10;
+  rows.forEach(function(row, ri){
+    var y = startY + ri * rowH;
+    var x = startX;
+    row.forEach(function(cell, ci){
+      rc.rectangle(x, y, colW[ci], rowH, {
+        fill: ri === 0 ? 'rgba(0,0,0,0.08)' : (ri % 2 === 0 ? 'rgba(0,0,0,0.03)' : 'rgba(0,0,0,0)'),
+        fillStyle: 'solid', roughness: 0.4, stroke: '#aaa', strokeWidth: 0.8
+      });
+      ctx.font = ri === 0 ? 'bold 10px serif' : '10px serif';
+      ctx.fillStyle = '#333'; ctx.textAlign = 'left';
+      var lines = cell.match(/.{1,28}(\s|$)/g) || [cell];
+      var lineCount = lines.length;
+      var startTy = y + rowH / 2 - ((lineCount - 1) * 10) / 2;
+      lines.forEach(function(line, li){
+        ctx.fillText(line.trim(), x + 6, startTy + li * 11 + 4);
+      });
+      x += colW[ci];
+    });
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Positions on a potential Ukraine-Russia ceasefire, as of November 30, 2026.', startX, H - 4);
+})();
+</script>
+
+<h2>What comes next</h2>
+
+<p>Russia has not indicated any willingness to discuss a ceasefire based on the current front line. Its stated demands predate Zelensky's offer and have not changed publicly. Western officials say the Kremlin's silence is itself a response. Some European diplomats have suggested that Russia may be waiting to see whether the incoming Feijoo government in Spain or any other NATO member shifts posture before reacting.</p>
+
+<p>Zelensky has not tied the ceasefire offer to any formal process or deadline. Ukraine's military continues active operations in Donetsk. The United States has not changed its military aid posture based on the offer. The next scheduled diplomatic event involving Ukraine and Western partners is a NATO foreign ministers meeting expected in mid-December.</p>
+
+<p>Related: <a href="../2026-11-29/ukraine-ceasefire.html">Zelensky issues ceasefire statement (Nov 29)</a> · <a href="../2026-11-27/ukraine-power-grid.html">Russia strikes Ukrainian power grid (Nov 27)</a></p>
+
+<p><small>Source: <a href="https://www.kyivindependent.com">Kyiv Independent</a></small></p>
+
+<p><a href="../2026-11-30.html">back to November 30</a> · <a href="../../index.html">home</a></p>
+
+</body>
+</html>

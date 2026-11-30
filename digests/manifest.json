@@ -6,6 +6,38 @@
   ],
   "digests": [
     {
+      "date": "2026-11-30",
+      "file": "2026-11/2026-11-30.html",
+      "summary": "Iran's Hormuz blockade enters Day 9 with talks stalled. Feijoo opens coalition talks with Vox after Spain's PP-Vox bloc wins a parliamentary majority. Russia does not respond to Zelensky's ceasefire offer and fires 90 drones overnight. Jensen Huang arrives in Washington ahead of Tuesday's closed-door House sessions. Kim Jong Un travels to Beijing at Xi Jinping's invitation.",
+      "stories": [
+        {
+          "headline": "Iran's Hormuz blockade enters Day 9. Talks stalled. Tehran keeps conditional offer on the table.",
+          "file": "2026-11/2026-11-30/hormuz-day9.html",
+          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "diplomacy", "economy"]
+        },
+        {
+          "headline": "Spain: Feijoo begins coalition talks with Vox. Sanchez concedes defeat.",
+          "file": "2026-11/2026-11-30/spain-coalition.html",
+          "tags": ["spain", "europe", "elections", "politics", "coalition"]
+        },
+        {
+          "headline": "Russia fires 90 drones overnight. No public response to Zelensky's ceasefire offer.",
+          "file": "2026-11/2026-11-30/ukraine-russia-response.html",
+          "tags": ["russia", "ukraine", "war", "military", "ceasefire", "diplomacy", "infrastructure", "energy"]
+        },
+        {
+          "headline": "Jensen Huang arrives in Washington. Closed-door House sessions begin Tuesday.",
+          "file": "2026-11/2026-11-30/huang-washington.html",
+          "tags": ["tech", "nvidia", "us-politics", "markets", "china", "espionage", "congress"]
+        },
+        {
+          "headline": "Kim Jong Un travels to Beijing at Xi Jinping's invitation.",
+          "file": "2026-11/2026-11-30/kim-beijing.html",
+          "tags": ["north-korea", "china", "diplomacy", "asia", "nuclear", "military"]
+        }
+      ]
+    },
+    {
       "date": "2026-11-05",
       "file": "2026-11/2026-11-05.html",
       "summary": "Election day and its immediate aftermath.",

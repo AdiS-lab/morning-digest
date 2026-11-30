@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jensen Huang Arrives in Washington</title>
+</head>
+<body>
+
+<p><a href="../2026-11-30.html">back to November 30</a> · <a href="../../index.html">home</a></p>
+
+<h1>Jensen Huang Arrives in Washington</h1>
+<p>Nvidia CEO Jensen Huang arrived in Washington on Sunday. Closed-door House committee staff interviews begin Tuesday. His Senate testimony remains set for December 3. Prosecutors issued a subpoena to a Singapore-based intermediary connected to the investigation. Nvidia shares fell 2.3 percent in pre-market trading.</p>
+
+<h2>What the hearings will cover</h2>
+
+<p>Congressional officials said both sessions will focus on three areas: Nvidia's sales of high-performance chips to Chinese entities in potential violation of export controls, Huang's relationship with <b>Alice Huang</b>, a Singapore-based businesswoman linked to the chip diversion probe, and the company's governance during Huang's brief resignation last month. The House committee will conduct staff-level closed-door interviews on Tuesday, December 1. Huang's public testimony before the Senate Banking Committee is set for Wednesday, December 3. His appearance will be the first public session since he returned from Asia.</p>
+
+<p>Prosecutors said Sunday that a subpoena had been issued to an unnamed Singapore-based intermediary described as connected to the chip diversion investigation. That development sent Nvidia shares down 2.3 percent in pre-market trading on Monday. S&amp;P said its ongoing credit review of Nvidia remained active.</p>
+
+<canvas id="investigation-timeline" style="display:block; margin:20px 0;"></canvas>
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('investigation-timeline');
+  canvas.width = 620; canvas.height = 390;
+  var W = 620, H = 390;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var lineX = 160;
+  var events = [
+    { y: 35,  date: 'Nov 6',   desc: 'Nvidia shares selloff; allegations surface in reports' },
+    { y: 80,  date: 'Nov 9',   desc: 'Nvidia executive named in federal spy probe' },
+    { y: 125, date: 'Nov 11',  desc: 'Alice Huang named; Senate demands records' },
+    { y: 170, date: 'Nov 13',  desc: 'Huang resigns as CEO; board names interim leadership' },
+    { y: 215, date: 'Nov 24',  desc: 'Huang returns; says he will cooperate with Congress' },
+    { y: 260, date: 'Nov 27',  desc: 'Huang testifies before House committee (open session)' },
+    { y: 305, date: 'Nov 28',  desc: 'Huang testifies before Senate Banking Committee' },
+    { y: 350, date: 'Nov 30',  desc: 'Huang arrives in D.C.; Singapore subpoena reported', current: true }
+  ];
+  rc.line(lineX, 35, lineX, 350, { stroke: '#333', roughness: 0.6 });
+  events.forEach(function(ev){
+    rc.circle(lineX, ev.y, 10, {
+      fill: ev.current ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)',
+      fillStyle: 'solid', roughness: 0.5
+    });
+    ctx.font = 'bold 10px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'right';
+    ctx.fillText(ev.date, lineX - 10, ev.y + 4);
+    ctx.font = ev.current ? 'bold 11px serif' : '11px serif';
+    ctx.fillStyle = ev.current ? '#000' : '#444'; ctx.textAlign = 'left';
+    ctx.fillText(ev.desc, lineX + 15, ev.y + 4);
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Key events in the Nvidia/Huang congressional investigation, Nov 6 through Nov 30.', 10, H - 8);
+})();
+</script>
+
+<h2>Market reaction and legal pressure</h2>
+
+<p>Nvidia's stock has fallen sharply since the investigation began in early November. The shares were trading near $850 at the start of the month. By the time Huang resigned on November 13, they had dropped to around $610. His return and stated willingness to cooperate pushed the stock modestly higher before the Singapore subpoena sent it down again on Monday. S&amp;P's credit review, opened after Huang's resignation, reflects concern about governance stability and the potential for further regulatory action.</p>
+
+<p>Trump said on Sunday that a presidential pardon for Huang remained on the table if Huang was charged. Senate Democrats said any pardon issued before formal charges were filed would be unprecedented and potentially unconstitutional. Trump has not commented on whether he has discussed a pardon with Huang directly.</p>
+
+<canvas id="stock-chart" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function(){
+  var canvas = document.getElementById('stock-chart');
+  canvas.width = 620; canvas.height = 230;
+  var W = 620, H = 230;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var pad = { top: 30, right: 30, bottom: 50, left: 70 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+  var data = [
+    { label: 'Nov 1',  v: 850 },
+    { label: 'Nov 6',  v: 720 },
+    { label: 'Nov 9',  v: 682 },
+    { label: 'Nov 11', v: 644 },
+    { label: 'Nov 13', v: 610 },
+    { label: 'Nov 24', v: 592 },
+    { label: 'Nov 27', v: 603 },
+    { label: 'Nov 28', v: 597 },
+    { label: 'Nov 30', v: 583 }
+  ];
+  var minV = 500, maxV = 900;
+  function toX(i){ return pad.left + (i / (data.length - 1)) * plotW; }
+  function toY(v){ return pad.top + plotH - ((v - minV) / (maxV - minV)) * plotH; }
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  [500, 600, 700, 800, 900].forEach(function(v){
+    var y = toY(v);
+    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'right';
+    ctx.fillText('$' + v, pad.left - 5, y + 4);
+  });
+  ctx.font = '10px serif'; ctx.fillStyle = '#888'; ctx.textAlign = 'center';
+  data.forEach(function(d, i){ ctx.fillText(d.label, toX(i), H - pad.bottom + 15); });
+  for (var i = 0; i < data.length - 1; i++){
+    rc.line(toX(i), toY(data[i].v), toX(i+1), toY(data[i+1].v), {
+      stroke: 'rgba(0,0,0,0.6)', roughness: 0.8, strokeWidth: 1.5
+    });
+  }
+  data.forEach(function(d, i){
+    var isCurrent = (i === data.length - 1);
+    rc.circle(toX(i), toY(d.v), 7, {
+      fill: isCurrent ? 'rgba(0,0,0,0.7)' : 'rgba(0,0,0,0.3)',
+      fillStyle: 'solid', roughness: 0.5
+    });
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'center';
+  ctx.fillText('$850', toX(0), toY(850) - 8);
+  ctx.fillText('$610', toX(4), toY(610) - 8);
+  ctx.fillText('$583', toX(8), toY(583) - 8);
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Nvidia share price (USD), estimated, selected dates November 1 through November 30.', pad.left, H - 4);
+})();
+</script>
+
+<h2>What comes next</h2>
+
+<p>The Tuesday House session will be closed to the public and press. Huang's legal team is expected to advise him on how to handle questions about Alice Huang and the Singapore intermediary. Congressional officials have said staff interviews typically precede a decision on whether to issue a formal subpoena for documents. The Senate Banking Committee public hearing on December 3 will be broadcast. Democrats have said they intend to press Huang on the chip diversion chain and on when Nvidia's board knew of the federal investigation.</p>
+
+<p>The Singapore subpoena is a separate line of inquiry from the congressional hearings. The Justice Department has not commented publicly on its scope or targets. Nvidia said in a statement Monday that the company was cooperating fully with all investigations and that Huang would appear as scheduled before both committees.</p>
+
+<p>Related: <a href="../2026-11-28/huang-senate.html">Huang before the Senate Banking Committee (Nov 28)</a> · <a href="../2026-11-27/huang-congress.html">Huang testifies before House committee (Nov 27)</a> · <a href="../2026-11-25/trump-huang-pardon.html">Trump floats pardon for Huang (Nov 25)</a></p>
+
+<p><small>Source: <a href="https://www.reuters.com">Reuters</a></small></p>
+
+<p><a href="../2026-11-30.html">back to November 30</a> · <a href="../../index.html">home</a></p>
+
+</body>
+</html>

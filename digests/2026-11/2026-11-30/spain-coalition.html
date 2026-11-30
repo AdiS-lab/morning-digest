@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spain: Feijoo Opens Coalition Talks with Vox</title>
+</head>
+<body>
+
+<p><a href="../2026-11-30.html">back to November 30</a> · <a href="../../index.html">home</a></p>
+
+<h1>Spain: Feijoo Opens Coalition Talks with Vox</h1>
+<p>Alberto Feijoo called Vox leader Santiago Abascal on Monday morning to begin formal coalition talks. The PP-Vox bloc won 186 seats in Sunday's election, ten above the majority threshold. Pedro Sanchez conceded defeat and said the PSOE would lead the opposition.</p>
+
+<h2>The election result</h2>
+
+<p>The snap election, called after Prime Minister Pedro Sanchez lost a budget vote in September, produced the second-highest voter turnout since Spain's return to democracy, with <b>79.5 percent</b> of eligible voters casting ballots. The People's Party and Vox together won 186 seats in the 350-seat Congress of Deputies, ten above the absolute majority threshold of 176. The left-wing bloc, led by Sanchez's PSOE, won 116 seats. Sumar fell to 14 seats. Two new parties crossed the five-seat threshold: Se Acabó La Fiesta won 11 seats, and the left-wing Frente Amplio bloc led by Ada Colau won 14. Regional parties accounted for the remainder.</p>
+
+<canvas id="seats-chart" style="display:block; margin:20px 0;"></canvas>
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('seats-chart');
+  canvas.width = 600; canvas.height = 130;
+  var W = 600, H = 130;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var padL = 20, padR = 20, padT = 40, padB = 30;
+  var barY = padT;
+  var barH = 36;
+  var barW = W - padL - padR;
+  var total = 350;
+  var parties = [
+    { name: 'PP',    seats: 134, color: '#2255aa' },
+    { name: 'Vox',   seats: 52,  color: '#2a8c46' },
+    { name: 'PSOE',  seats: 116, color: '#c33' },
+    { name: 'Sumar', seats: 14,  color: '#7c4f99' },
+    { name: 'SALF',  seats: 11,  color: '#cc7722' },
+    { name: 'FA',    seats: 14,  color: '#1a8080' },
+    { name: 'Other', seats: 9,   color: 'rgba(0,0,0,0.25)' }
+  ];
+  var x = padL;
+  parties.forEach(function(p){
+    var w = (p.seats / total) * barW;
+    rc.rectangle(x, barY, w, barH, { fill: p.color, fillStyle: 'solid', roughness: 0.6 });
+    x += w;
+  });
+  var majX = padL + (176 / total) * barW;
+  rc.line(majX, barY - 8, majX, barY + barH + 4, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
+  ctx.font = 'bold 10px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'center';
+  ctx.fillText('176', majX, barY - 11);
+  var legendY = barY + barH + 18;
+  var lx = padL;
+  parties.forEach(function(p){
+    ctx.fillStyle = p.color;
+    ctx.fillRect(lx, legendY - 8, 10, 10);
+    ctx.font = '10px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'left';
+    ctx.fillText(p.name + ' ' + p.seats, lx + 13, legendY);
+    lx += ctx.measureText(p.name + ' ' + p.seats).width + 28;
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Congress of Deputies seat distribution, 350 total. PP+Vox = 186 (majority threshold: 176).', padL, H - 4);
+})();
+</script>
+
+<p>Sanchez called Feijoo to concede defeat and said the PSOE would remain in opposition under his leadership. King Felipe VI is expected to begin formal consultations with party leaders this week before nominating a prime ministerial candidate.</p>
+
+<h2>Coalition talks and what they involve</h2>
+
+<p>Feijoo said he had spoken with Vox leader Santiago Abascal on Monday morning and that formal coalition talks were underway. With 134 PP seats and 52 Vox seats, the bloc holds 186, ten above the majority needed to pass legislation and to win an investiture vote. Feijoo does not need any other partner. A formal coalition would give Vox ministerial posts for the first time in Spain's post-Franco democratic history. Abascal expressed willingness to enter government.</p>
+
+<p>The key contested policy areas include immigration, the government's response to the Iran conflict and the question of Spanish base access for U.S. forces, regional language policy in Catalonia and the Basque Country, and rollback of social legislation passed under Sanchez. Feijoo said during the campaign that he would review the outgoing government's refusal to allow U.S. use of Spanish bases during the Hormuz crisis.</p>
+
+<canvas id="formation-timeline" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function(){
+  var canvas = document.getElementById('formation-timeline');
+  canvas.width = 600; canvas.height = 310;
+  var W = 600, H = 310;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var lineX = 170;
+  var events = [
+    { y: 40,  date: 'Nov 29',        desc: 'Election day: PP-Vox wins 186 seats; Sanchez concedes' },
+    { y: 90,  date: 'Nov 30',        desc: 'Feijoo opens formal coalition talks with Vox', current: true },
+    { y: 140, date: 'This week',     desc: 'King Felipe VI consults party leaders' },
+    { y: 190, date: 'Weeks ahead',   desc: 'King nominates prime ministerial candidate' },
+    { y: 240, date: 'First round',   desc: 'Investiture vote: absolute majority required' },
+    { y: 290, date: '+48 hours',     desc: 'Second round if needed: simple majority sufficient' }
+  ];
+  rc.line(lineX, 40, lineX, 290, { stroke: '#333', roughness: 0.6 });
+  events.forEach(function(ev){
+    rc.circle(lineX, ev.y, 10, {
+      fill: ev.current ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)',
+      fillStyle: 'solid', roughness: 0.5
+    });
+    ctx.font = 'bold 10px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'right';
+    ctx.fillText(ev.date, lineX - 10, ev.y + 4);
+    ctx.font = ev.current ? 'bold 11px serif' : '11px serif';
+    ctx.fillStyle = ev.current ? '#000' : '#444'; ctx.textAlign = 'left';
+    ctx.fillText(ev.desc, lineX + 15, ev.y + 4);
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Spain government formation steps. Highlighted entry is today.', 10, H - 4);
+})();
+</script>
+
+<h2>Broader context</h2>
+
+<p>The election took place amid Spain's highest strategic profile in years. The outgoing Sanchez government had refused U.S. requests to use the Rota and Moron air bases for operations linked to the Hormuz crisis, citing Spain's status as a non-belligerent. Feijoo called that decision wrong during the campaign and said a PP-led government would review base access policy in coordination with NATO. That position put him at odds with Vox, whose platform calls for reducing U.S. military presence in Spain. How the two parties resolve the question is expected to be a central point in coalition negotiations.</p>
+
+<p>The two new parties, Se Acabó La Fiesta and Frente Amplio, together won 25 seats. Their entry into Congress signals continued fragmentation of the Spanish political space outside the two main blocs. Regional parties from Catalonia, the Basque Country, and Galicia retained their seats.</p>
+
+<p>Related: <a href="../2026-11-29/spain-results.html">Spain election results (Nov 29)</a> · <a href="../2026-11-28/spain-election.html">Spain observes day of reflection before the vote (Nov 28)</a></p>
+
+<p><small>Source: <a href="https://elpais.com">El Pais</a></small></p>
+
+<p><a href="../2026-11-30.html">back to November 30</a> · <a href="../../index.html">home</a></p>
+
+</body>
+</html>
