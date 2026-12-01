@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kim Jong Un Meets Xi Jinping in Beijing</title>
+</head>
+<body>
+
+<p><a href="../2026-12-01.html">back to December 1</a> · <a href="../../index.html">home</a></p>
+
+<h1>Kim Jong Un Meets Xi Jinping in Beijing</h1>
+<p>North Korean leader Kim Jong Un met Chinese President Xi Jinping at the Great Hall of the People in Beijing on Tuesday. It is the first North Korean leader visit to China designated as a full state visit. The two leaders spoke for about two hours. Kim is expected to stay in Beijing for two days.</p>
+
+<h2>The summit</h2>
+
+<p>Xi told Kim that China attached great importance to its traditional friendship with North Korea and that this would not change. He said the two countries should unlock the potential for practical cooperation, including cross-border infrastructure projects and the movement of goods and people. Kim's delegation included Foreign Minister Choe Son-hui, senior Workers' Party officials, and military representatives. The breadth of the delegation suggested a wide agenda rather than a focused bilateral meeting on a single topic.</p>
+
+<p>China's foreign ministry said the two leaders discussed "matters of common concern" but did not elaborate. No joint communique or press conference was announced. North Korean state media reported the visit was aimed at deepening the "comprehensive strategic partnership" between the two countries. South Korea's National Intelligence Service said the summit was expected to cover economic cooperation, the arms trade with Russia, and coordination on the U.S.-led Hormuz maritime coalition.</p>
+
+<canvas id="timeline-chart" style="display:block; margin:20px 0;"></canvas>
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('timeline-chart');
+  canvas.width = 640; canvas.height = 250;
+  var W = 640, H = 250;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var lineY = 125;
+  var startX = 50;
+  var endX = W - 30;
+  rc.line(startX, lineY, endX, lineY, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
+  var events = [
+    { label: 'Mar 2018\nFirst Kim-Xi\nmeeting', above: true, x: 0.0 },
+    { label: 'Feb 2019\nHanoi\nsummit fails', above: false, x: 0.17 },
+    { label: 'Jan 2020\nCOVID border\nclosures', above: true, x: 0.35 },
+    { label: 'Nov 2022\nXi re-elected\ngeneral sec.', above: false, x: 0.55 },
+    { label: 'Sep 2025\nXi visits\nPyongyang', above: true, x: 0.75 },
+    { label: 'Nov 30\nKim departs\nfor Beijing', above: false, x: 0.88 },
+    { label: 'Dec 1\nKim-Xi\nsummit', above: true, x: 1.0 }
+  ];
+  events.forEach(function(ev){
+    var x = startX + ev.x * (endX - startX);
+    var isCurrent = ev.x === 1.0;
+    rc.circle(x, lineY, 10, {
+      fill: isCurrent ? 'rgba(0,0,0,0.7)' : 'rgba(0,0,0,0.3)',
+      fillStyle: 'solid', roughness: 0.5
+    });
+    var lines = ev.label.split('\n');
+    ctx.font = isCurrent ? 'bold 10px serif' : '10px serif';
+    ctx.fillStyle = '#333'; ctx.textAlign = 'center';
+    if(ev.above){
+      lines.forEach(function(l, li){ ctx.fillText(l, x, lineY - 22 - (lines.length - 1 - li) * 13); });
+    } else {
+      lines.forEach(function(l, li){ ctx.fillText(l, x, lineY + 24 + li * 13); });
+    }
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Key moments in the Kim-Xi relationship, 2018 to 2026.', 30, H - 8);
+})();
+</script>
+
+<h2>Economic stakes</h2>
+
+<p>North Korea's economy has been under severe pressure since the COVID-era border closures. Cross-border trade with China, which accounts for the vast majority of North Korean external trade, dropped sharply in 2020 and has not fully recovered. South Korean analysts estimate the North Korean economy contracted by 6 to 8 percent between 2020 and 2023. <b>North Korea's food imports from China fell by roughly half during the border closure period.</b> China has gradually allowed more trade to resume since 2022 but has not restored the volume of pre-pandemic flows.</p>
+
+<p>The push for infrastructure cooperation, mentioned by Xi in his public remarks, could include rail links and special economic zones along the shared border in Jilin Province. China has proposed a free trade zone in Rason, North Korea, multiple times since 2010. No agreement has ever been signed. South Korean officials said any economic opening would depend on North Korea halting further weapons development, a condition Pyongyang has rejected in every previous round of talks.</p>
+
+<canvas id="trade-chart" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function(){
+  var canvas = document.getElementById('trade-chart');
+  canvas.width = 580; canvas.height = 220;
+  var W = 580, H = 220;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var pad = { top: 30, right: 30, bottom: 50, left: 60 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+  var data = [
+    { year: '2018', val: 2.4 },
+    { year: '2019', val: 2.7 },
+    { year: '2020', val: 0.5 },
+    { year: '2021', val: 0.6 },
+    { year: '2022', val: 1.2 },
+    { year: '2023', val: 1.8 },
+    { year: '2024', val: 2.0 },
+    { year: '2025', val: 2.1 },
+    { year: '2026', val: 2.2 }
+  ];
+  var maxV = 3.0;
+  var barW = Math.floor(plotW / (data.length * 1.5));
+  var totalGap = plotW - data.length * barW;
+  var gap = totalGap / (data.length + 1);
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  [0.5, 1.0, 1.5, 2.0, 2.5].forEach(function(v){
+    var y = H - pad.bottom - (v / maxV) * plotH;
+    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'right';
+    ctx.fillText('$' + v.toFixed(1) + 'B', pad.left - 6, y + 4);
+  });
+  data.forEach(function(d, i){
+    var x = pad.left + gap + i * (barW + gap);
+    var bh = (d.val / maxV) * plotH;
+    var y = H - pad.bottom - bh;
+    var isCovid = d.year === '2020' || d.year === '2021';
+    var isCurrent = d.year === '2026';
+    rc.rectangle(x, y, barW, bh, {
+      fill: isCovid ? 'rgba(180,40,40,0.25)' : (isCurrent ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)'),
+      fillStyle: 'solid', roughness: 0.8
+    });
+    ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'center';
+    ctx.fillText(d.year, x + barW / 2, H - pad.bottom + 15);
+  });
+  ctx.save();
+  ctx.translate(13, (pad.top + H - pad.bottom) / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'center';
+  ctx.fillText('Trade (USD)', 0, 0);
+  ctx.restore();
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Estimated NK-China bilateral trade, 2018-2026 (USD billions). COVID years shown in red.', pad.left, H - 4);
+})();
+</script>
+
+<h2>Regional context and Hormuz</h2>
+
+<p>Japan's foreign minister said Tokyo was monitoring the visit closely and called for transparency on what was agreed. The United States has pressed China in multiple diplomatic channels to use its influence with North Korea to slow or stop the arms pipeline to Russia. China has consistently declined. The Hormuz angle is unusual: North Korea has not publicly commented on the U.S. naval blockade, but its arms relationship with Iran's patron Russia and its dependence on Chinese economic goodwill give Beijing a reason to coordinate Pyongyang's posture.</p>
+
+<p>South Korea raised its military alert level slightly for the duration of the visit. Historical summits of this kind have occasionally been followed by North Korean weapons tests or missile launches. That pattern has not held in every case. Kim's seventh visit to China suggests the relationship has stabilized enough to support regular high-level contact, even as Pyongyang pursues a foreign policy that China does not entirely endorse.</p>
+
+<p>Related: <a href="../../2026-11/2026-11-30/kim-beijing.html">Kim departs for Beijing (Nov 30)</a></p>
+
+<p><small>Source: <a href="https://www.bbc.com">BBC</a></small></p>
+
+<p><a href="../2026-12-01.html">back to December 1</a> · <a href="../../index.html">home</a></p>
+
+</body>
+</html>

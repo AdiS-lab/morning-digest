@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Russia Strikes Kyiv in Daytime Attack</title>
+</head>
+<body>
+
+<p><a href="../2026-12-01.html">back to December 1</a> · <a href="../../index.html">home</a></p>
+
+<h1>Russia Strikes Kyiv in Daytime Attack</h1>
+<p>Russia launched a combined ballistic missile, cruise missile, and drone attack on Kyiv during daylight hours on Tuesday, killing at least five people and wounding 58. The daytime timing was unusual. Most Russian strikes this year have come overnight. Ukraine intercepted roughly half the drones but could not stop the ballistic missiles.</p>
+
+<h2>The strike</h2>
+
+<p>Russia fired four ballistic missiles, 36 cruise missiles, and nearly 100 drones at Ukraine on Tuesday morning, with the main weight of the attack falling on Kyiv and Zaporizhzhia Oblast. City officials said five people were killed and 58 wounded in Kyiv. Residential buildings and energy infrastructure were hit in both areas. Zelensky warned residents of an imminent attack shortly before the strikes began, saying he had just met with a top NATO commander, though he did not name the commander or the subject of their meeting.</p>
+
+<p>Ukraine's air force said it intercepted roughly half the drones but was unable to stop the four ballistic missiles. The ballistic missile trajectory and speed made interception with current Ukrainian systems nearly impossible. The Kremlin had still not publicly responded to Zelensky's ceasefire offer from Sunday. Moscow has also not commented on the timing of the attack or on the civilian casualties.</p>
+
+<canvas id="attack-chart" style="display:block; margin:20px 0;"></canvas>
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('attack-chart');
+  canvas.width = 580; canvas.height = 220;
+  var W = 580, H = 220;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var pad = { top: 20, right: 160, bottom: 40, left: 150 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+  var items = [
+    { label: 'Drones (est.)', value: 100, fill: 'rgba(0,0,0,0.3)' },
+    { label: 'Cruise missiles', value: 36, fill: 'rgba(0,0,0,0.5)' },
+    { label: 'Ballistic missiles', value: 4, fill: 'rgba(0,0,0,0.65)' }
+  ];
+  var maxV = 110;
+  var barH = Math.floor(plotH / (items.length * 1.8));
+  var gap = Math.floor((plotH - items.length * barH) / (items.length + 1));
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  [25, 50, 75, 100].forEach(function(v){
+    var x = pad.left + (v / maxV) * plotW;
+    rc.line(x, pad.top, x, H - pad.bottom, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'center';
+    ctx.fillText(v, x, H - pad.bottom + 15);
+  });
+  items.forEach(function(d, i){
+    var y = pad.top + gap + i * (barH + gap);
+    var bw = (d.value / maxV) * plotW;
+    rc.rectangle(pad.left, y, bw, barH, {
+      fill: d.fill, fillStyle: 'solid', roughness: 0.8
+    });
+    ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'right';
+    ctx.fillText(d.label, pad.left - 8, y + barH / 2 + 4);
+    ctx.textAlign = 'left';
+    ctx.fillText(d.value === 100 ? '~100' : d.value, pad.left + bw + 6, y + barH / 2 + 4);
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Weapons used in the December 1 strike on Kyiv and Zaporizhzhia Oblast.', pad.left, H - 4);
+})();
+</script>
+
+<h2>Air defense and damage</h2>
+
+<p>Ukraine's air defense claimed to have downed about 50 of the drones. The other roughly 50 drones and all four ballistic missiles reached their targets. The cruise missile intercept rate was not separately disclosed. A residential building in the Shevchenkivskyi district of Kyiv took a direct hit, collapsing one stairwell. Emergency crews searched the rubble through the afternoon. An energy substation was struck in Zaporizhzhia city, cutting power to roughly 80,000 households.</p>
+
+<p>The daytime timing is notable. <b>Ukraine's civil alert systems and air defense radar are optimized for overnight attacks</b>, and many urban residents had been asleep when previous strikes began. Tuesday's attack came as commuters were on the streets and children were traveling to school. Ukrainian officials said this reflected deliberate Russian targeting of civilian routines. The Kremlin did not comment.</p>
+
+<canvas id="timeline-chart" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function(){
+  var canvas = document.getElementById('timeline-chart');
+  canvas.width = 620; canvas.height = 240;
+  var W = 620, H = 240;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var pad = { top: 20, right: 20, bottom: 20, left: 20 };
+  var lineY = H / 2;
+  var startX = pad.left + 60;
+  var endX = W - pad.right - 20;
+  rc.line(startX, lineY, endX, lineY, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
+  var events = [
+    { label: 'Nov 7\nIran strikes', above: true, x: 0.0 },
+    { label: 'Nov 17\nKyiv bridges\nhit', above: false, x: 0.22 },
+    { label: 'Nov 20\nKyiv missiles\n(overnight)', above: true, x: 0.42 },
+    { label: 'Nov 29\nCeasefire\noffer', above: false, x: 0.65 },
+    { label: 'Dec 1\nDaytime\nstrike', above: true, x: 1.0 }
+  ];
+  events.forEach(function(ev){
+    var x = startX + ev.x * (endX - startX);
+    rc.circle(x, lineY, 10, { fill: ev.x === 1.0 ? 'rgba(0,0,0,0.7)' : 'rgba(0,0,0,0.3)', fillStyle: 'solid', roughness: 0.5 });
+    var lines = ev.label.split('\n');
+    ctx.font = '10px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'center';
+    if(ev.above){
+      lines.forEach(function(l, li){ ctx.fillText(l, x, lineY - 20 - (lines.length - 1 - li) * 13); });
+    } else {
+      lines.forEach(function(l, li){ ctx.fillText(l, x, lineY + 22 + li * 13); });
+    }
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Selected Russian missile and drone attacks on Kyiv, Nov-Dec 2026.', pad.left, H - 4);
+})();
+</script>
+
+<h2>Diplomatic context</h2>
+
+<p>The attack came two days after Zelensky publicly proposed a ceasefire and asked Russia to respond before the end of November. Russia did not respond before the deadline and has not responded since. The United States condemned Tuesday's attack and called on Russia to respond constructively to the ceasefire proposal. The EU foreign policy chief said Europe would not accept a peace that rewarded Russian aggression. NATO's secretary general said the attack showed why Western support for Ukraine had to continue.</p>
+
+<p>Ukraine has not formally withdrawn its ceasefire offer. Kyiv officials said the daytime attack would not change Ukraine's position on talks, but they said it demonstrated why any ceasefire framework would need strong verification mechanisms and the credible threat of resumed military support if Russia violated it.</p>
+
+<p>Related: <a href="../../2026-11/2026-11-30/ukraine-russia-response.html">Russia still silent on ceasefire offer (Nov 30)</a> · <a href="../../2026-11/2026-11-29/ukraine-ceasefire.html">Zelensky issues ceasefire proposal (Nov 29)</a></p>
+
+<p><small>Source: <a href="https://www.kyivindependent.com">Kyiv Independent</a></small></p>
+
+<p><a href="../2026-12-01.html">back to December 1</a> · <a href="../../index.html">home</a></p>
+
+</body>
+</html>

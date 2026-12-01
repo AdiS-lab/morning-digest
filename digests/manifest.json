@@ -6,6 +6,38 @@
   ],
   "digests": [
     {
+      "date": "2026-12-01",
+      "file": "2026-12/2026-12-01.html",
+      "summary": "Russia launches a rare daytime missile strike on Kyiv, killing at least five. Iran's security council head says Iran is preparing a military operation to break the Hormuz blockade, now in its tenth day. Jensen Huang testifies in a closed-door House session, saying he did not believe Alice Huang was a Chinese spy. Kim Jong Un meets Xi Jinping in Beijing on North Korea's first formal state visit to China. Estonia closes all five land border crossings with Russia after blaming Moscow for arson attacks on its defense sector.",
+      "stories": [
+        {
+          "headline": "Iran threatens military operation to break Hormuz blockade. Day 10.",
+          "file": "2026-12/2026-12-01/hormuz-day10.html",
+          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "diplomacy", "economy"]
+        },
+        {
+          "headline": "Russia strikes Kyiv in daytime attack. At least five dead, 58 wounded.",
+          "file": "2026-12/2026-12-01/kyiv-daytime.html",
+          "tags": ["russia", "ukraine", "war", "military", "infrastructure", "energy", "ceasefire"]
+        },
+        {
+          "headline": "Huang testifies before House in closed session. Says he did not believe Alice Huang was a spy.",
+          "file": "2026-12/2026-12-01/huang-house.html",
+          "tags": ["nvidia", "china", "technology", "congress", "espionage", "jensen-huang"]
+        },
+        {
+          "headline": "Kim Jong Un meets Xi Jinping in Beijing. First formal state visit to China.",
+          "file": "2026-12/2026-12-01/kim-xi-summit.html",
+          "tags": ["north-korea", "china", "diplomacy", "kim-jong-un", "xi-jinping"]
+        },
+        {
+          "headline": "Estonia closes all border crossings with Russia. Cites GRU-ordered arson on drone factory.",
+          "file": "2026-12/2026-12-01/estonia-russia.html",
+          "tags": ["estonia", "russia", "europe", "nato", "sabotage", "border"]
+        }
+      ]
+    },
+    {
       "date": "2026-11-30",
       "file": "2026-11/2026-11-30.html",
       "summary": "Iran's Hormuz blockade enters Day 9 with talks stalled. Feijoo opens coalition talks with Vox after Spain's PP-Vox bloc wins a parliamentary majority. Russia does not respond to Zelensky's ceasefire offer and fires 90 drones overnight. Jensen Huang arrives in Washington ahead of Tuesday's closed-door House sessions. Kim Jong Un travels to Beijing at Xi Jinping's invitation.",
@@ -34,6 +66,38 @@
           "headline": "Kim Jong Un travels to Beijing at Xi Jinping's invitation.",
           "file": "2026-11/2026-11-30/kim-beijing.html",
           "tags": ["north-korea", "china", "diplomacy", "asia", "nuclear", "military"]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "file": "2026-11/2026-11-29.html",
+      "summary": "Iran's Hormuz blockade enters Day 8. CENTCOM destroys an Iranian vessel attempting to lay mines. Spain votes in a snap election with early results giving the PP-Vox bloc a majority. Zelensky signals Ukraine is ready for a ceasefire along the front line. Federal regulators close United Fidelity Bank, the largest U.S. failure since 2024. Tens of thousands march in Tbilisi on the second anniversary of Georgia's EU accession suspension.",
+      "stories": [
+        {
+          "headline": "Iran's Hormuz blockade enters Day 8. Fresh mine strikes reported. IRGC claims it shot down a U.S. drone.",
+          "file": "2026-11/2026-11-29/hormuz-day8.html",
+          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "diplomacy", "economy"]
+        },
+        {
+          "headline": "Spain votes in snap general election. PP-Vox bloc wins majority.",
+          "file": "2026-11/2026-11-29/spain-results.html",
+          "tags": ["spain", "europe", "elections", "politics", "coalition"]
+        },
+        {
+          "headline": "Zelensky says Ukraine is ready for a ceasefire along the front line. Russia fires 140 drones overnight.",
+          "file": "2026-11/2026-11-29/ukraine-ceasefire.html",
+          "tags": ["russia", "ukraine", "war", "military", "ceasefire", "diplomacy", "infrastructure", "energy"]
+        },
+        {
+          "headline": "Federal regulators seize United Fidelity Bank. Largest U.S. bank failure in two years.",
+          "file": "2026-11/2026-11-29/united-fidelity.html",
+          "tags": ["us-economy", "banking", "finance", "fdic"]
+        },
+        {
+          "headline": "Tens of thousands march in Tbilisi on second anniversary of Georgia's EU accession suspension.",
+          "file": "2026-11/2026-11-29/georgia-eu.html",
+          "tags": ["georgia", "europe", "eu", "protests", "politics"]
         }
       ]
     },

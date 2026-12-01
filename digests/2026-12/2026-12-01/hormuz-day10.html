@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iran's Hormuz Blockade: Day 10</title>
+</head>
+<body>
+
+<p><a href="../2026-12-01.html">back to December 1</a> · <a href="../../index.html">home</a></p>
+
+<h1>Iran's Hormuz Blockade: Day 10</h1>
+<p>Iran's security council head said Iran had prepared a military operation to break the U.S. naval blockade. Three more tankers were struck by mines. Brent crude rose to $98. Qatar's diplomatic effort continued but produced no breakthrough.</p>
+
+<h2>Iran threatens military action</h2>
+
+<p>Mohsen Rezaei, head of Iran's Supreme National Security Council, told CNN on Tuesday that Iran had prepared itself to break the U.S. naval blockade of the Strait of Hormuz. He said retaliation would affect every American financially. Rear Admiral Shahram Irani, commander of the Iranian Navy, said a military operation to end the blockade was "definitely coming." Neither official gave a timeline. Iran's foreign minister repeated Tehran's five conditions for resuming talks: lift the naval blockade, repeal sanctions, guarantee no further strikes on Iranian territory, secure a regional ceasefire, and recognize Iranian rights in the strait.</p>
+
+<p>U.S. Central Command confirmed it had struck an Iranian unmanned surface vessel on Sunday that was attempting to lay sea mines in the strait. The U.S. Fifth Fleet said no allied-flag commercial vessel had been targeted in the previous two days. Qatar's prime minister said Qatar was still working to revive indirect U.S.-Iran talks but had not announced a new meeting.</p>
+
+<canvas id="crude-chart" style="display:block; margin:20px 0;"></canvas>
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('crude-chart');
+  canvas.width = 640; canvas.height = 240;
+  var W = 640, H = 240;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var pad = { top: 30, right: 30, bottom: 55, left: 70 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+  var data = [141, 143, 145, 146, 147, 147, 95, 95, 96, 98];
+  var labels = ['D1','D2','D3','D4','D5','D6','D7','D8','D9','D10'];
+  var dates = ['Nov 22','Nov 23','Nov 24','Nov 25','Nov 26','Nov 27','Nov 28','Nov 29','Nov 30','Dec 1'];
+  var minV = 80, maxV = 160;
+  function toX(i){ return pad.left + (i / (data.length - 1)) * plotW; }
+  function toY(v){ return pad.top + plotH - ((v - minV) / (maxV - minV)) * plotH; }
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  [80, 100, 120, 140].forEach(function(v){
+    var y = toY(v);
+    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'right';
+    ctx.fillText('$' + v, pad.left - 6, y + 4);
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'center';
+  labels.forEach(function(l, i){ ctx.fillText(l, toX(i), H - pad.bottom + 15); });
+  ctx.font = '10px serif'; ctx.fillStyle = '#888'; ctx.textAlign = 'center';
+  dates.forEach(function(d, i){ ctx.fillText(d, toX(i), H - pad.bottom + 27); });
+  for (var i = 0; i < data.length - 1; i++){
+    var isFall = (i === 5);
+    var isRise = (i === 8);
+    rc.line(toX(i), toY(data[i]), toX(i+1), toY(data[i+1]), {
+      stroke: isFall ? '#c33' : (isRise ? '#2255aa' : 'rgba(0,0,0,0.6)'),
+      roughness: 0.8,
+      strokeWidth: (isFall || isRise) ? 2.5 : 1.5
+    });
+  }
+  data.forEach(function(v, i){
+    var isCurrent = (i === data.length - 1);
+    rc.circle(toX(i), toY(v), 7, {
+      fill: isCurrent ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)',
+      fillStyle: 'solid', roughness: 0.5
+    });
+  });
+  ctx.font = '11px serif'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#333'; ctx.fillText('$141', toX(0), toY(141) - 9);
+  ctx.fillStyle = '#333'; ctx.fillText('$147', toX(5), toY(147) - 9);
+  ctx.fillStyle = '#c33'; ctx.fillText('$95', toX(6), toY(95) - 9);
+  ctx.fillStyle = '#2255aa'; ctx.fillText('$98', toX(9), toY(98) - 9);
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Brent crude (USD/barrel), estimated, blockade Day 1 through Day 10.', pad.left, H - 4);
+})();
+</script>
+
+<h2>Mine strikes and tanker totals</h2>
+
+<p>Iran's IRGC Navy reported three more tankers struck mines while attempting to leave the strait north of Oman's Musandam peninsula on Tuesday. That brings the total number of vessels struck since the blockade began to 20. Neither the tankers nor the strikes could be independently verified. Shipping data firms said oil flows through Hormuz were running roughly 20 to 30 percent below October levels. Brent crude rose to $98 a barrel, up $2 from Monday, after Rezaei's comments were broadcast. The rise reflected trader concern that a U.S.-Iran confrontation was now a live possibility rather than a negotiating posture.</p>
+
+<p>Saudi Arabia and the United Arab Emirates have not publicly joined the U.S.-led maritime coalition enforcing freedom of navigation in the southern Gulf. Both countries depend on the strait for their own oil exports. Kuwait and Bahrain have allowed U.S. basing but have not sent ships. Pakistan joined the coalition task force on Day 9. No other Muslim-majority nation has joined.</p>
+
+<canvas id="conditions-table" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function(){
+  var canvas = document.getElementById('conditions-table');
+  canvas.width = 620; canvas.height = 230;
+  var W = 620, H = 230;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var colW = [220, 185, 185];
+  var rowH = 34;
+  var rows = [
+    ['Iran condition', 'Iranian demand', 'U.S. position'],
+    ['End naval blockade', 'U.S. ships leave Gulf', 'Rejected'],
+    ['Repeal sanctions', 'All Nov 5+ sanctions lifted', 'Not addressed'],
+    ['No strikes on Iran', 'Guarantee in writing', 'Not addressed'],
+    ['Regional ceasefire', 'Gaza, Yemen, Lebanon halt', 'Not addressed'],
+    ['Recognize strait rights', 'Iranian jurisdiction in strait', 'Rejected']
+  ];
+  var startX = 10, startY = 10;
+  rows.forEach(function(row, ri){
+    var x = startX;
+    row.forEach(function(cell, ci){
+      var y = startY + ri * rowH;
+      var fillColor = ri === 0 ? 'rgba(0,0,0,0.08)' :
+                      (ci === 2 && ri > 0 ? (cell === 'Rejected' ? 'rgba(180,40,40,0.08)' : 'rgba(0,0,0,0.02)') :
+                      (ri % 2 === 0 ? 'rgba(0,0,0,0.03)' : 'rgba(0,0,0,0)'));
+      rc.rectangle(x, y, colW[ci], rowH, {
+        fill: fillColor, fillStyle: 'solid', roughness: 0.4, stroke: '#aaa', strokeWidth: 0.8
+      });
+      ctx.font = ri === 0 ? 'bold 10px serif' : '10px serif';
+      ctx.fillStyle = (ci === 2 && cell === 'Rejected') ? '#c33' : '#333';
+      ctx.textAlign = 'left';
+      var maxW = colW[ci] - 10;
+      var words = cell.split(' ');
+      var line = '';
+      var lines = [];
+      words.forEach(function(w){
+        var test = line ? line + ' ' + w : w;
+        if(ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; }
+        else { line = test; }
+      });
+      if(line) lines.push(line);
+      var lineH = 11;
+      var totalH = lines.length * lineH;
+      var ty = y + rowH / 2 - totalH / 2 + lineH - 2;
+      lines.forEach(function(l, li){ ctx.fillText(l, x + 6, ty + li * lineH); });
+      x += colW[ci];
+    });
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText("Iran's five conditions for talks and the U.S. position as of Day 10.", startX, H - 4);
+})();
+</script>
+
+<h2>What comes next</h2>
+
+<p>Iran's threat of a military operation to break the blockade is the clearest escalation signal since the blockade began. Previous Iranian statements focused on diplomatic conditions and legal arguments. Tuesday's statements shifted to describing a planned military action. The United States has not publicly responded to Rezaei's or Irani's comments. The U.S. Fifth Fleet has significantly reinforced its presence in the southern Gulf over the past ten days.</p>
+
+<p>Qatar's foreign minister is expected to return to Tehran this week. Pakistan's prime minister has called for a United Nations Security Council session on the blockade. The Council has not agreed to hold one. Iran's five conditions remain unchanged from Day 1. The United States has formally rejected two of them and has not addressed the other three. Brent crude near $98 reflects sharply increased trader concern about a military exchange.</p>
+
+<p>Related: <a href="../../2026-11/2026-11-30/hormuz-day9.html">Day 9 of the blockade (Nov 30)</a> · <a href="../../2026-11/2026-11-29/hormuz-day8.html">Day 8 of the blockade (Nov 29)</a> · <a href="../../2026-11/2026-11-28/hormuz-day7.html">Day 7 of the blockade (Nov 28)</a></p>
+
+<p><small>Source: <a href="https://www.reuters.com">Reuters</a></small></p>
+
+<p><a href="../2026-12-01.html">back to December 1</a> · <a href="../../index.html">home</a></p>
+
+</body>
+</html>

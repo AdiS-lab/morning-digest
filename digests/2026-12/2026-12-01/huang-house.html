@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huang Testifies Before House in Closed Session</title>
+</head>
+<body>
+
+<p><a href="../2026-12-01.html">back to December 1</a> · <a href="../../index.html">home</a></p>
+
+<h1>Huang Testifies Before House in Closed Session</h1>
+<p>Nvidia CEO Jensen Huang appeared Tuesday before the House Foreign Affairs Committee and Select Committee on China in a closed-door session. He said he did not believe Alice Huang was a Chinese intelligence asset and that Nvidia had complied with all U.S. export control laws. The session lasted about three hours. Nvidia shares fell 1.8 percent.</p>
+
+<h2>The testimony</h2>
+
+<p>Huang's opening statement was released publicly after the session. In it, he said he had never provided sensitive or confidential information to Alice Huang and did not believe she was working for Chinese intelligence. He said Nvidia's chip sales to China complied with applicable export control regulations and that the company had cooperated with Commerce Department inquiries. He said he had disclosed his personal relationship with Alice Huang to Nvidia's board before the company's governance review in November.</p>
+
+<p>Congressional officials said members of both committees focused on three areas: Nvidia's sales of advanced chips to Chinese customers, the nature of Huang's personal relationship with Alice Huang, and the company's governance during the period of his brief resignation last month. Huang did not dispute that Alice Huang had attended meetings at which Nvidia's China strategy was discussed, but he said she had no access to proprietary technology or export-controlled materials.</p>
+
+<canvas id="timeline-chart" style="display:block; margin:20px 0;"></canvas>
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('timeline-chart');
+  canvas.width = 640; canvas.height = 260;
+  var W = 640, H = 260;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var lineY = 130;
+  var startX = 50;
+  var endX = W - 30;
+  rc.line(startX, lineY, endX, lineY, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
+  var events = [
+    { label: 'Nov 11\nHuang\nresigns', above: true, x: 0.0 },
+    { label: 'Nov 20\nHuang\nreturns', above: false, x: 0.25 },
+    { label: 'Nov 25\nTrump\npardon talk', above: true, x: 0.46 },
+    { label: 'Nov 28\nSenate\nBanking\n(closed)', above: false, x: 0.65 },
+    { label: 'Dec 1\nHouse\n(closed)', above: true, x: 0.84 },
+    { label: 'Dec 3\nSenate\n(public)', above: false, x: 1.0 }
+  ];
+  events.forEach(function(ev){
+    var x = startX + ev.x * (endX - startX);
+    var isCurrent = ev.x === 0.84;
+    var isFuture = ev.x === 1.0;
+    rc.circle(x, lineY, 10, {
+      fill: isCurrent ? 'rgba(0,0,0,0.7)' : (isFuture ? 'rgba(0,0,0,0.1)' : 'rgba(0,0,0,0.3)'),
+      fillStyle: 'solid', roughness: 0.5,
+      stroke: isFuture ? '#888' : '#333',
+      strokeWidth: isFuture ? 0.8 : 1
+    });
+    var lines = ev.label.split('\n');
+    ctx.font = isFuture ? '10px serif' : (isCurrent ? 'bold 10px serif' : '10px serif');
+    ctx.fillStyle = isFuture ? '#888' : '#333';
+    ctx.textAlign = 'center';
+    if(ev.above){
+      lines.forEach(function(l, li){ ctx.fillText(l, x, lineY - 22 - (lines.length - 1 - li) * 13); });
+    } else {
+      lines.forEach(function(l, li){ ctx.fillText(l, x, lineY + 24 + li * 13); });
+    }
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Jensen Huang congressional inquiry timeline. Dec 3 Senate session is upcoming.', 30, H - 8);
+})();
+</script>
+
+<h2>Key questions from lawmakers</h2>
+
+<p>Members from both parties pressed Huang on the same core question: whether Alice Huang had access to Nvidia technology or strategy that could benefit Chinese military or intelligence programs. Republican members focused on chip sales to Chinese state-linked entities. Democratic members focused on the governance failure that allowed an undisclosed personal relationship to persist while China strategy was being set. Both sides asked whether Nvidia had conducted its own internal investigation and whether it would share the results with Congress.</p>
+
+<p>Huang said Nvidia had hired an outside law firm to review the relationship and that the review found no evidence of improper information sharing. He declined to name the law firm or release the review's findings, citing attorney-client privilege. Congressional officials said members were not satisfied with that answer and planned to press the issue further at the December 3 public session. Nvidia shares fell 1.8 percent Tuesday, extending a decline that began when the espionage allegations were first reported in November.</p>
+
+<canvas id="stock-chart" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function(){
+  var canvas = document.getElementById('stock-chart');
+  canvas.width = 620; canvas.height = 220;
+  var W = 620, H = 220;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var pad = { top: 30, right: 30, bottom: 50, left: 65 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+  var data = [148, 145, 141, 118, 112, 108, 112, 115, 118, 116];
+  var labels = ['Nov 10','Nov 11','Nov 12','Nov 13','Nov 20','Nov 25','Nov 27','Nov 28','Nov 30','Dec 1'];
+  var minV = 100, maxV = 160;
+  function toX(i){ return pad.left + (i / (data.length - 1)) * plotW; }
+  function toY(v){ return pad.top + plotH - ((v - minV) / (maxV - minV)) * plotH; }
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  [100, 110, 120, 130, 140, 150].forEach(function(v){
+    var y = toY(v);
+    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'right';
+    ctx.fillText('$' + v, pad.left - 6, y + 4);
+  });
+  ctx.font = '10px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'center';
+  labels.forEach(function(l, i){
+    var lines = l.split(' ');
+    lines.forEach(function(line, li){ ctx.fillText(line, toX(i), H - pad.bottom + 13 + li * 11); });
+  });
+  for(var i = 0; i < data.length - 1; i++){
+    var isDrop = (i === 0 || i === 1);
+    rc.line(toX(i), toY(data[i]), toX(i+1), toY(data[i+1]), {
+      stroke: isDrop ? '#c33' : 'rgba(0,0,0,0.6)',
+      roughness: 0.8, strokeWidth: isDrop ? 2 : 1.5
+    });
+  }
+  data.forEach(function(v, i){
+    var isCurrent = (i === data.length - 1);
+    rc.circle(toX(i), toY(v), 7, {
+      fill: isCurrent ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)',
+      fillStyle: 'solid', roughness: 0.5
+    });
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'center';
+  ctx.fillText('$148', toX(0), toY(148) - 9);
+  ctx.fillStyle = '#c33'; ctx.fillText('$108', toX(5), toY(108) - 9);
+  ctx.fillStyle = '#333'; ctx.fillText('$116', toX(9), toY(116) - 9);
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Nvidia share price (USD), selected dates Nov 10 through Dec 1, 2026. Estimated.', pad.left, H - 4);
+})();
+</script>
+
+<h2>What comes next</h2>
+
+<p>Huang's public testimony before the Senate Banking Committee remains scheduled for December 3. That session will be open to the press and public. Congressional officials said they planned to ask Huang about the outside law firm review, Nvidia's future China sales strategy, and his communications with the White House about the pardon discussions that were reported in late November. Huang has not been charged with any crime. No law enforcement agency has publicly said it is investigating him.</p>
+
+<p>The Commerce Department has not said whether its own review of Nvidia's export control compliance is ongoing or complete. The White House has not commented on whether a pardon is under consideration. Nvidia's board has not announced whether Huang's return as CEO is permanent or subject to further review. The company's stock is down roughly 22 percent from its pre-scandal high.</p>
+
+<p>Related: <a href="../../2026-11/2026-11-30/huang-washington.html">Huang meets with White House officials (Nov 30)</a> · <a href="../../2026-11/2026-11-28/huang-senate.html">Huang testifies before Senate Banking Committee (Nov 28)</a></p>
+
+<p><small>Source: <a href="https://www.reuters.com">Reuters</a></small></p>
+
+<p><a href="../2026-12-01.html">back to December 1</a> · <a href="../../index.html">home</a></p>
+
+</body>
+</html>
