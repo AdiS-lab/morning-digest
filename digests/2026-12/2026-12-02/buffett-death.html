@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warren Buffett Dies at 96</title>
+</head>
+<body>
+
+<p><a href="../2026-12-02.html">back to December 2</a> · <a href="../../index.html">home</a></p>
+
+<h1>Warren Buffett Dies at 96</h1>
+<p>Warren Buffett, chairman and chief executive of Berkshire Hathaway, died Tuesday. He was 96. He had led Berkshire for more than six decades and donated more than $55 billion to charity over his lifetime.</p>
+
+<h2>A six-decade record</h2>
+
+<p>Buffett took control of Berkshire Hathaway in 1965 when it was a struggling New England textile company. Over the following decades he transformed it into a holding company with businesses spanning insurance, railroads, utilities, consumer goods, and finance. By 2026 Berkshire's market capitalization exceeded $1 trillion, making it one of the largest companies in the United States by value.</p>
+
+<p>Buffett's investment record was built on a few repeated principles: buy businesses with durable competitive advantages, hold them for years or decades, avoid excessive debt, and act when markets are fearful. His letters to Berkshire shareholders, written annually since 1977, became a widely studied body of work in investing and business management. He resisted technology investments for most of his career but made a large bet on Apple in 2016 that became Berkshire's most profitable single position.</p>
+
+<canvas id="brk-chart" style="display:block; margin:20px 0;"></canvas>
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('brk-chart');
+  canvas.width = 580; canvas.height = 240;
+  var W = 580, H = 240;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var pad = { top: 30, right: 30, bottom: 50, left: 70 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+  // Approximate Berkshire book value per share growth, indexed to 1965=100
+  var data = [
+    { year: '1965', v: 100 },
+    { year: '1975', v: 1800 },
+    { year: '1985', v: 22000 },
+    { year: '1995', v: 155000 },
+    { year: '2005', v: 480000 },
+    { year: '2015', v: 1050000 },
+    { year: '2025', v: 2100000 }
+  ];
+  // Use log scale values for display
+  var logData = data.map(function(d){ return Math.log10(d.v); });
+  var minL = 2, maxL = 7;
+  function toX(i){ return pad.left + (i / (data.length - 1)) * plotW; }
+  function toY(v){ return pad.top + plotH - ((v - minL) / (maxL - minL)) * plotH; }
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  [2,3,4,5,6,7].forEach(function(v){
+    var y = toY(v);
+    var labels = { 2:'$100', 3:'$1K', 4:'$10K', 5:'$100K', 6:'$1M', 7:'$10M' };
+    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'right';
+    ctx.fillText(labels[v], pad.left - 5, y + 4);
+  });
+  data.forEach(function(d, i){
+    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'center';
+    ctx.fillText(d.year, toX(i), H - pad.bottom + 15);
+  });
+  for (var i = 0; i < logData.length - 1; i++){
+    rc.line(toX(i), toY(logData[i]), toX(i+1), toY(logData[i+1]), {
+      stroke: 'rgba(0,0,0,0.6)', roughness: 0.8, strokeWidth: 1.8
+    });
+  }
+  logData.forEach(function(v, i){
+    var isCurrent = (i === logData.length - 1);
+    rc.circle(toX(i), toY(v), 7, { fill: isCurrent ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)', fillStyle: 'solid', roughness: 0.5 });
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Berkshire Hathaway book value per share, log scale, 1965-2025. Approximate.', pad.left, H - 6);
+})();
+</script>
+
+<h2>Succession and market reaction</h2>
+
+<p>Buffett had designated Greg Abel, Berkshire's vice chairman for non-insurance operations, as his successor years before his death. Abel had been running day-to-day operations for the company's non-insurance businesses since 2018. Berkshire's board confirmed Abel as chief executive in a statement Tuesday evening. The transition had been anticipated by markets and analysts for several years.</p>
+
+<p>Berkshire Hathaway Class A shares fell 3.1 percent in after-hours trading following the announcement. Analysts said the decline reflected emotional reaction rather than any change in business fundamentals. Abel had been managing most operations already, and the company's investment portfolio is governed by principles Buffett established over decades.</p>
+
+<canvas id="giving-chart" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function(){
+  var canvas = document.getElementById('giving-chart');
+  canvas.width = 580; canvas.height = 220;
+  var W = 580, H = 220;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var pad = { top: 20, right: 20, bottom: 40, left: 200 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+  var bars = [
+    { label: 'Gates Foundation', v: 39.3 },
+    { label: 'Susan Thompson Buffett Fdn', v: 3.5 },
+    { label: 'Sherwood Foundation', v: 2.9 },
+    { label: 'NoVo Foundation', v: 2.8 },
+    { label: 'Howard G. Buffett Fdn', v: 2.4 }
+  ];
+  var maxV = 42;
+  var barH = Math.floor(plotH / (bars.length * 1.6));
+  var gapH = Math.floor((plotH - bars.length * barH) / (bars.length + 1));
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  bars.forEach(function(b, i){
+    var y = pad.top + gapH + i * (barH + gapH);
+    var bw = (b.v / maxV) * plotW;
+    var isFirst = (i === 0);
+    rc.rectangle(pad.left, y, bw, barH, {
+      fill: isFirst ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.25)',
+      fillStyle: 'solid', roughness: 0.8
+    });
+    ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'right';
+    ctx.fillText(b.label, pad.left - 8, y + barH / 2 + 4);
+    ctx.textAlign = 'left';
+    ctx.fillText('$' + b.v + 'B', pad.left + bw + 6, y + barH / 2 + 4);
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Buffett charitable giving by foundation, lifetime total (USD billions). Approximate.', pad.left, H - 6);
+})();
+</script>
+
+<h2>Legacy and tributes</h2>
+
+<p>Leaders across the world offered condolences Tuesday. China's state media ran extended tributes, citing Buffett's long investment in Chinese companies and his public statements in support of open trade. His 2008 pledge to give away more than 99 percent of his wealth, made alongside Bill and Melinda Gates, helped inspire a broader movement among wealthy donors known as the Giving Pledge. By 2026 more than 240 billionaires had signed it.</p>
+
+<p>Buffett had donated more than $55 billion to the Gates Foundation and other charities over his lifetime. The majority went to the Bill and Melinda Gates Foundation, which works in global health and education. He maintained a modest lifestyle throughout his career and lived in the same house in Omaha, Nebraska, he purchased in 1958 for $31,500.</p>
+
+<p><small>Source: <a href="https://www.reuters.com">Reuters</a></small></p>
+
+<p><a href="../2026-12-02.html">back to December 2</a> · <a href="../../index.html">home</a></p>
+
+</body>
+</html>

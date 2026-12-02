@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trump Approves F-35 Sale to Turkey</title>
+</head>
+<body>
+
+<p><a href="../2026-12-02.html">back to December 2</a> · <a href="../../index.html">home</a></p>
+
+<h1>Trump Approves F-35 Sale to Turkey</h1>
+<p>President Trump announced Tuesday he had approved the sale of 40 F-35 fighter jets to Turkey, valued at approximately $23 billion. Turkey agreed to remove and store its Russian S-400 air defense systems in a third country as a condition of the deal.</p>
+
+<h2>Seven years of exclusion ends</h2>
+
+<p>Turkey was removed from the F-35 program in July 2019 after it took delivery of the Russian-made S-400 Triumf surface-to-air missile system, which the United States and NATO said was incompatible with alliance air defense architecture and posed a potential risk to F-35 stealth technology. Turkey argued that the United States had refused to sell it the Patriot air defense system on acceptable terms, leaving the S-400 as its only viable option. The resulting dispute froze Turkey out of the F-35 program for more than seven years.</p>
+
+<p>The resolution came after months of back-channel talks between the two governments. Turkey agreed to remove the S-400 batteries from operational status and transfer them to storage in a third country, understood to be Qatar. The United States agreed to approve the sale of 40 F-35A aircraft with associated weapons packages. The total value of the deal, including maintenance and training, is approximately $23 billion.</p>
+
+<canvas id="timeline-chart" style="display:block; margin:20px 0;"></canvas>
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('timeline-chart');
+  canvas.width = 640; canvas.height = 290;
+  var W = 640, H = 290;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var events = [
+    { date: '2007',    label: 'Turkey joins F-35 program as a Tier 3 partner.' },
+    { date: '2017',    label: 'Turkey signs contract to purchase Russian S-400 system.' },
+    { date: 'Jul 2019', label: 'U.S. removes Turkey from F-35 program over S-400 delivery.' },
+    { date: 'Dec 2020', label: 'U.S. imposes CAATSA sanctions on Turkey\'s defense procurement body.' },
+    { date: '2022',    label: 'Turkey requests F-16 upgrades as a partial substitute. U.S. delays approval.' },
+    { date: 'Feb 2024', label: 'Biden approves F-16 sale to Turkey after Ankara backs Sweden\'s NATO entry.' },
+    { date: 'Dec 2026', label: 'Trump approves F-35 sale. Turkey agrees to remove S-400 to third country.' }
+  ];
+  var lineX = 110;
+  var startY = 25;
+  var stepY = (H - 55) / (events.length - 1);
+  rc.line(lineX, startY, lineX, H - 30, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
+  events.forEach(function(e, i){
+    var y = startY + i * stepY;
+    rc.circle(lineX, y, 10, { fill: i === events.length - 1 ? 'rgba(0,0,0,0.65)' : (i === 2 || i === 3 ? '#c33' : 'rgba(0,0,0,0.25)'), fillStyle: 'solid', roughness: 0.6 });
+    ctx.font = 'bold 11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'right';
+    ctx.fillText(e.date, lineX - 12, y + 4);
+    ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'left';
+    ctx.fillText(e.label, lineX + 14, y + 4);
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Turkey and the F-35 program, 2007 to 2026. Red circles mark exclusion-related events.', 10, H - 8);
+})();
+</script>
+
+<h2>NATO reaction and Greece's concern</h2>
+
+<p>NATO Secretary General Mark Rutte welcomed the announcement, saying it strengthened the alliance's interoperability and ended a dispute that had strained the relationship between NATO and one of its largest armies. Turkey has the second-largest military in NATO by personnel and plays a critical role in the alliance's southern flank, particularly in the context of the ongoing conflict with Iran and instability across the Middle East and Black Sea region.</p>
+
+<p>Greece expressed concern and called for formal consultations with the United States. Greece has long viewed Turkish air power as a potential threat, and successive Greek governments have argued that supplying Turkey with cutting-edge fighters without conditions on their use would shift the balance in the Aegean. The United States said the sale included standard allied-use assurances and was not directed at any NATO member.</p>
+
+<canvas id="nato-chart" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function(){
+  var canvas = document.getElementById('nato-chart');
+  canvas.width = 580; canvas.height = 240;
+  var W = 580, H = 240;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var pad = { top: 20, right: 20, bottom: 40, left: 150 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+  var bars = [
+    { label: 'United States', v: 450 },
+    { label: 'Netherlands', v: 52 },
+    { label: 'United Kingdom', v: 48 },
+    { label: 'Norway', v: 52 },
+    { label: 'Denmark', v: 27 },
+    { label: 'Turkey (approved)', v: 40 }
+  ];
+  var maxV = 460;
+  var barH = Math.floor(plotH / (bars.length * 1.5));
+  var gapH = Math.floor((plotH - bars.length * barH) / (bars.length + 1));
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  bars.forEach(function(b, i){
+    var y = pad.top + gapH + i * (barH + gapH);
+    var bw = (b.v / maxV) * plotW;
+    var isLast = (i === bars.length - 1);
+    rc.rectangle(pad.left, y, bw, barH, {
+      fill: isLast ? '#2255aa' : 'rgba(0,0,0,0.3)',
+      fillStyle: 'solid', roughness: 0.8
+    });
+    ctx.font = isLast ? 'bold 11px serif' : '11px serif';
+    ctx.fillStyle = '#333'; ctx.textAlign = 'right';
+    ctx.fillText(b.label, pad.left - 7, y + barH / 2 + 4);
+    ctx.textAlign = 'left';
+    ctx.fillText(b.v, pad.left + bw + 6, y + barH / 2 + 4);
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('F-35 aircraft in service or on order, selected NATO members. Turkey highlighted.', pad.left, H - 6);
+})();
+</script>
+
+<h2>What comes next</h2>
+
+<p>The sale must still clear a standard 30-day congressional notification period, during which lawmakers can block it by passing a joint resolution of disapproval. No Republican has signaled opposition. Democrats said they had concerns about the S-400 storage arrangement and wanted assurances that the systems could not be returned to service quickly. The administration said the storage deal included verification mechanisms.</p>
+
+<p>Turkey is expected to receive its first F-35s within two to three years, depending on production capacity at Lockheed Martin. Turkey's reintegration into the F-35 program could also revive discussions about restoring some Turkish industrial components that were removed when Ankara was excluded in 2019. Turkish firms had manufactured fuselage sections and other structural components under the original program agreement.</p>
+
+<p>Related: <a href="../../2026-11/2026-11-27/turkey-iran-gas.html">Turkey-Iran gas deal (Nov 27)</a> · <a href="../../2026-11/2026-11-22/nato-poland-summit.html">NATO Poland summit (Nov 22)</a> · <a href="../../2026-11/2026-11-14/turkey-qatar.html">Turkey-Qatar summit (Nov 14)</a></p>
+
+<p><small>Source: <a href="https://www.reuters.com">Reuters</a></small></p>
+
+<p><a href="../2026-12-02.html">back to December 2</a> · <a href="../../index.html">home</a></p>
+
+</body>
+</html>

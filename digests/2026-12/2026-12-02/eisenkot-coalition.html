@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eisenkot Says He Is Close to Forming a Government</title>
+</head>
+<body>
+
+<p><a href="../2026-12-02.html">back to December 2</a> · <a href="../../index.html">home</a></p>
+
+<h1>Eisenkot Says He Is Close to Forming a Government</h1>
+<p>Gadi Eisenkot announced Tuesday that his National Unity faction had reached a coalition agreement with B'Yachad, bringing him to 56 Knesset seats. He needs 61 to replace Benjamin Netanyahu as prime minister.</p>
+
+<h2>Coalition takes shape</h2>
+
+<p>Eisenkot, a former Israeli military chief of staff, announced Tuesday that his National Unity faction had signed a coalition agreement with the center-right B'Yachad party. The combined bloc holds 56 seats in the 120-member Knesset. Eisenkot said the coalition was built around three priorities: ending the conflict with Iran, securing the release of remaining hostages held in Gaza, and restoring judicial oversight that Netanyahu's government had curtailed. He said he was in active talks with two additional parties and expected to reach the 61-seat threshold within days.</p>
+
+<p>President Trump told reporters at the White House that he had spoken with Eisenkot and that they were on the same page about the threat posed by Iran and the need for a credible Israeli government to manage it. Trump's public endorsement of an opposition leader during an active conflict was unusual and drew sharp reactions in Jerusalem. Netanyahu's Likud party accused Eisenkot of colluding with foreign governments to remove a sitting prime minister during wartime.</p>
+
+<canvas id="seats-chart" style="display:block; margin:20px 0;"></canvas>
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('seats-chart');
+  canvas.width = 580; canvas.height = 260;
+  var W = 580, H = 260;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  // Knesset: 120 seats total. Eisenkot bloc: 56. Netanyahu bloc: 52. Undecided/other: 12
+  // Seat grid: 10 columns x 12 rows = 120
+  var cols = 12, rows = 10;
+  var total = 120;
+  var eisenkot = 56, likud = 52, other = 12;
+  var seatW = 32, seatH = 18, gapX = 4, gapY = 6;
+  var startX = (W - cols * (seatW + gapX) + gapX) / 2;
+  var startY = 20;
+  var seatColors = [];
+  for (var i = 0; i < eisenkot; i++) seatColors.push('#2255aa');
+  for (var i = 0; i < likud; i++) seatColors.push('rgba(0,0,0,0.5)');
+  for (var i = 0; i < other; i++) seatColors.push('rgba(0,0,0,0.15)');
+  for (var r = 0; r < rows; r++){
+    for (var c = 0; c < cols; c++){
+      var idx = r * cols + c;
+      if (idx >= total) break;
+      var x = startX + c * (seatW + gapX);
+      var y = startY + r * (seatH + gapY);
+      rc.rectangle(x, y, seatW, seatH, {
+        fill: seatColors[idx],
+        fillStyle: 'solid',
+        roughness: 0.6,
+        strokeWidth: 0.5
+      });
+    }
+  }
+  // Legend
+  var legendY = startY + rows * (seatH + gapY) + 10;
+  rc.rectangle(startX, legendY, 20, 12, { fill: '#2255aa', fillStyle: 'solid', roughness: 0.5 });
+  ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'left';
+  ctx.fillText('Eisenkot bloc (56)', startX + 26, legendY + 10);
+  rc.rectangle(startX + 170, legendY, 20, 12, { fill: 'rgba(0,0,0,0.5)', fillStyle: 'solid', roughness: 0.5 });
+  ctx.fillText('Netanyahu bloc (52)', startX + 196, legendY + 10);
+  rc.rectangle(startX + 360, legendY, 20, 12, { fill: 'rgba(0,0,0,0.15)', fillStyle: 'solid', roughness: 0.5 });
+  ctx.fillText('Undecided (12)', startX + 386, legendY + 10);
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Knesset seat estimate as of Dec 2. 61 seats needed to form a government.', startX, legendY + 32);
+})();
+</script>
+
+<h2>Netanyahu's position and the path forward</h2>
+
+<p>Netanyahu's Likud party holds the largest single bloc in the Knesset with 32 seats. His governing coalition, which includes far-right parties Otzma Yehudit and Religious Zionism, has held together since the Iran conflict began in November despite public pressure and defections in the military. Eisenkot's bloc represents a center and center-right coalition that includes his own National Unity party, the B'Yachad alliance, and Yesh Atid.</p>
+
+<p>The two additional parties Eisenkot is courting are the Masorti faction, which holds four seats, and Raam, an Arab party with four seats. Including both would bring his bloc to 64 seats, three above the threshold. Raam has not publicly committed. Coalition talks in Israel can move quickly once a bloc reaches a majority, but they can also collapse if any single faction pulls out over policy disagreements.</p>
+
+<canvas id="parties-chart" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function(){
+  var canvas = document.getElementById('parties-chart');
+  canvas.width = 580; canvas.height = 250;
+  var W = 580, H = 250;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var pad = { top: 20, right: 20, bottom: 40, left: 160 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+  var bars = [
+    { label: 'Likud (Netanyahu)', v: 32, bloc: 'netanyahu' },
+    { label: 'National Unity (Eisenkot)', v: 24, bloc: 'eisenkot' },
+    { label: 'Otzma Yehudit', v: 14, bloc: 'netanyahu' },
+    { label: 'B\'Yachad', v: 12, bloc: 'eisenkot' },
+    { label: 'Religious Zionism', v: 10, bloc: 'netanyahu' },
+    { label: 'Yesh Atid', v: 10, bloc: 'eisenkot' },
+    { label: 'Masorti', v: 4, bloc: 'other' },
+    { label: 'Raam', v: 4, bloc: 'other' },
+    { label: 'Other', v: 10, bloc: 'other' }
+  ];
+  var maxV = 35;
+  var barH = Math.floor(plotH / (bars.length * 1.5));
+  var gapH = Math.floor((plotH - bars.length * barH) / (bars.length + 1));
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  bars.forEach(function(b, i){
+    var y = pad.top + gapH + i * (barH + gapH);
+    var bw = (b.v / maxV) * plotW;
+    var fill = b.bloc === 'eisenkot' ? '#2255aa' : (b.bloc === 'netanyahu' ? 'rgba(0,0,0,0.55)' : 'rgba(0,0,0,0.18)');
+    rc.rectangle(pad.left, y, bw, barH, { fill: fill, fillStyle: 'solid', roughness: 0.8 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'right';
+    ctx.fillText(b.label, pad.left - 7, y + barH / 2 + 4);
+    ctx.textAlign = 'left';
+    ctx.fillText(b.v, pad.left + bw + 6, y + barH / 2 + 4);
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Knesset seat count by party. Blue: Eisenkot bloc. Dark: Netanyahu bloc. Gray: undecided.', pad.left, H - 6);
+})();
+</script>
+
+<h2>What comes next</h2>
+
+<p>If Eisenkot reaches 61 seats, he would ask Israeli President Isaac Herzog to give him a mandate to form a government. Herzog would have the discretion to grant that mandate or to give Netanyahu additional time to maintain his coalition. The process can take weeks. Netanyahu could also attempt to call early elections, though that would require a Knesset vote and would take months to organize.</p>
+
+<p>Trump's backing gives Eisenkot political cover on the right, particularly on the Iran question. Eisenkot has said he would not end the Iran conflict on terms that left Tehran's nuclear program intact. His position on a possible ceasefire is similar to Netanyahu's on the core security question, though he has been sharply critical of how Netanyahu has managed the conflict and the hostage negotiations.</p>
+
+<p>Related: <a href="hormuz-day11.html">Iran's Hormuz Blockade: Day 11</a> · <a href="../../2026-11/2026-11-16/iran-riffa.html">Iran nuclear summit in Riffa (Nov 16)</a></p>
+
+<p><small>Source: <a href="https://www.reuters.com">Reuters</a></small></p>
+
+<p><a href="../2026-12-02.html">back to December 2</a> · <a href="../../index.html">home</a></p>
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nvidia's General Counsel Testifies Before the House</title>
+</head>
+<body>
+
+<p><a href="../2026-12-02.html">back to December 2</a> · <a href="../../index.html">home</a></p>
+
+<h1>Nvidia's General Counsel Testifies Before the House</h1>
+<p>Tim Teter, Nvidia's general counsel, testified in a closed-door House session on Wednesday. Huang made a surprise appearance at the company's GTC conference in San Jose while the session was under way. Senate Banking testimony remains scheduled for December 3.</p>
+
+<h2>Teter faces lawmakers on export decisions</h2>
+
+<p>The House Foreign Affairs Committee and the House Select Committee on China held a joint closed-door session Wednesday with Tim Teter, Nvidia's general counsel. Lawmakers questioned Teter on decisions to continue selling advanced chips to China after export controls were tightened in 2022 and again in 2024. They also pressed him on Nvidia's internal compliance review process and on how the company determined whether a customer qualified for restricted product categories.</p>
+
+<p>Committee members said they were frustrated that CEO Jensen Huang had pointed to Teter repeatedly during Tuesday's session as the primary decision-maker on export compliance matters. Teter told lawmakers that Nvidia followed U.S. Commerce Department guidance in every transaction and that the company had not knowingly violated export control rules. Members from both parties said they did not find the explanation satisfactory and indicated further hearings were likely.</p>
+
+<canvas id="timeline-chart" style="display:block; margin:20px 0;"></canvas>
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('timeline-chart');
+  canvas.width = 640; canvas.height = 310;
+  var W = 640, H = 310;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var events = [
+    { date: 'Nov 9',  label: 'Alice Huang arrested. Nvidia espionage allegations surface.' },
+    { date: 'Nov 11', label: 'Senate Banking Committee requests Huang testimony.' },
+    { date: 'Nov 13', label: 'Huang resigns as Nvidia CEO temporarily; steps aside pending probe.' },
+    { date: 'Nov 24', label: 'Huang returns as CEO. Trump pardons Huang conditionally.' },
+    { date: 'Nov 28', label: 'Huang testifies before Senate Banking Committee (closed).' },
+    { date: 'Dec 1',  label: 'Huang testifies before House in closed session.' },
+    { date: 'Dec 2',  label: 'Teter testifies before House. Huang appears at GTC.' }
+  ];
+  var lineX = 110;
+  var startY = 28;
+  var stepY = (H - 60) / (events.length - 1);
+  rc.line(lineX, startY, lineX, H - 32, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
+  events.forEach(function(e, i){
+    var y = startY + i * stepY;
+    rc.circle(lineX, y, 10, { fill: i === events.length - 1 ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.25)', fillStyle: 'solid', roughness: 0.6 });
+    ctx.font = 'bold 11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'right';
+    ctx.fillText(e.date, lineX - 12, y + 4);
+    ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'left';
+    ctx.fillText(e.label, lineX + 14, y + 4);
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Nvidia congressional inquiry timeline, Nov 9 through Dec 2.', 10, H - 8);
+})();
+</script>
+
+<h2>Huang at GTC. Senate session remains scheduled.</h2>
+
+<p>While the House session was under way Wednesday morning, Jensen Huang made an unannounced appearance at Nvidia's annual GTC developer conference in San Jose, California. He addressed a room of several hundred engineers and developers. The appearance surprised congressional staff, who noted that Huang had been told to remain available for follow-up questions during the session. Nvidia said the appearance was brief and that Huang remained reachable throughout the day.</p>
+
+<p>Nvidia shares fell 2.4 percent Wednesday, extending a decline that began when the congressional inquiry became public. The company's public testimony before the Senate Banking Committee remains scheduled for December 3. That session, unlike Tuesday's and Wednesday's, is expected to be open to the public and broadcast.</p>
+
+<canvas id="sessions-table" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function(){
+  var canvas = document.getElementById('sessions-table');
+  canvas.width = 620; canvas.height = 220;
+  var W = 620, H = 220;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var rows = [
+    ['Date', 'Witness', 'Committee', 'Format'],
+    ['Nov 28', 'Jensen Huang', 'Senate Banking', 'Closed'],
+    ['Dec 1',  'Jensen Huang', 'House Foreign Affairs / Select China', 'Closed'],
+    ['Dec 2',  'Tim Teter',   'House Foreign Affairs / Select China', 'Closed'],
+    ['Dec 3',  'Jensen Huang', 'Senate Banking', 'Open (scheduled)']
+  ];
+  var colW = [70, 130, 230, 150];
+  var rowH = 34;
+  var startX = 20;
+  var startY = 20;
+  rows.forEach(function(row, ri){
+    var y = startY + ri * rowH;
+    if (ri === 0){
+      rc.rectangle(startX, y, W - 40, rowH, { fill: 'rgba(0,0,0,0.08)', fillStyle: 'solid', roughness: 0.5 });
+    }
+    if (ri === rows.length - 1){
+      rc.rectangle(startX, y, W - 40, rowH, { fill: 'rgba(0,0,0,0.04)', fillStyle: 'solid', roughness: 0.5, strokeLineDash: [4,4] });
+    }
+    var x = startX;
+    row.forEach(function(cell, ci){
+      var isHeader = (ri === 0);
+      ctx.font = isHeader ? 'bold 11px serif' : '11px serif';
+      ctx.fillStyle = '#333';
+      ctx.textAlign = 'left';
+      ctx.fillText(cell, x + 6, y + rowH / 2 + 4);
+      x += colW[ci];
+    });
+    if (ri < rows.length - 1){
+      rc.line(startX, y + rowH, startX + (W - 40), y + rowH, { stroke: 'rgba(0,0,0,0.1)', roughness: 0.3 });
+    }
+  });
+  rc.rectangle(startX, startY, W - 40, rows.length * rowH, { stroke: '#333', roughness: 0.5, fill: 'rgba(0,0,0,0)', fillStyle: 'solid' });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Congressional sessions involving Nvidia witnesses.', startX, startY + rows.length * rowH + 18);
+})();
+</script>
+
+<h2>What comes next</h2>
+
+<p>The December 3 open Senate session is expected to be the most consequential of the series. It will be the first time Huang testifies on the record in a public forum. Democrats on the Senate Banking Committee have said they intend to ask about specific chip sales to Chinese customers between 2022 and 2025. Republicans have signaled they want to focus on export control policy rather than on Nvidia's conduct.</p>
+
+<p>The Commerce Department has not opened a formal enforcement proceeding against Nvidia. Legal analysts said Wednesday's testimony by Teter did not change that picture. Any criminal referral would require a finding by Justice Department prosecutors that Nvidia knowingly violated export rules, a standard that is difficult to meet.</p>
+
+<p>Related: <a href="../2026-12-01/huang-house.html">Huang testifies before House (Dec 1)</a> · <a href="../../2026-11/2026-11-30/huang-washington.html">Huang arrives in Washington (Nov 30)</a> · <a href="../../2026-11/2026-11-28/huang-senate.html">Huang before Senate Banking (Nov 28)</a></p>
+
+<p><small>Source: <a href="https://www.reuters.com">Reuters</a></small></p>
+
+<p><a href="../2026-12-02.html">back to December 2</a> · <a href="../../index.html">home</a></p>
+
+</body>
+</html>

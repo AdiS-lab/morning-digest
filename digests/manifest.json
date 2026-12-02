@@ -6,6 +6,38 @@
   ],
   "digests": [
     {
+      "date": "2026-12-02",
+      "file": "2026-12/2026-12-02.html",
+      "summary": "Trump says he is no longer seeking a deal with Iran as the Hormuz blockade enters day 11 and the strait remains nearly closed. Warren Buffett dies at age 96. Nvidia's general counsel Tim Teter testifies before the House as Jensen Huang makes a surprise appearance at GTC. Gadi Eisenkot says he is close to forming a government to replace Netanyahu, with Trump's backing. Trump approves a sale of F-35s to Turkey after Ankara agrees to remove Russian S-400 systems.",
+      "stories": [
+        {
+          "headline": "Trump says no deal with Iran. Tehran offers two-day window to reopen Hormuz. Day 11.",
+          "file": "2026-12/2026-12-02/hormuz-day11.html",
+          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "diplomacy", "economy"]
+        },
+        {
+          "headline": "Warren Buffett dies at 96.",
+          "file": "2026-12/2026-12-02/buffett-death.html",
+          "tags": ["usa", "economy", "markets", "berkshire-hathaway", "obituary"]
+        },
+        {
+          "headline": "Nvidia's top lawyer testifies before the House. Huang appears at GTC conference.",
+          "file": "2026-12/2026-12-02/nvidia-teter.html",
+          "tags": ["nvidia", "china", "technology", "congress", "espionage", "jensen-huang"]
+        },
+        {
+          "headline": "Eisenkot says he is close to forming a government. Netanyahu could be replaced.",
+          "file": "2026-12/2026-12-02/eisenkot-coalition.html",
+          "tags": ["israel", "middle-east", "politics", "netanyahu", "eisenkot", "iran", "diplomacy"]
+        },
+        {
+          "headline": "Trump approves F-35 sale to Turkey. Ankara removes Russian S-400 systems.",
+          "file": "2026-12/2026-12-02/turkey-f35.html",
+          "tags": ["turkey", "usa", "nato", "russia", "military", "diplomacy", "europe"]
+        }
+      ]
+    },
+    {
       "date": "2026-12-01",
       "file": "2026-12/2026-12-01.html",
       "summary": "Russia launches a rare daytime missile strike on Kyiv, killing at least five. Iran's security council head says Iran is preparing a military operation to break the Hormuz blockade, now in its tenth day. Jensen Huang testifies in a closed-door House session, saying he did not believe Alice Huang was a Chinese spy. Kim Jong Un meets Xi Jinping in Beijing on North Korea's first formal state visit to China. Estonia closes all five land border crossings with Russia after blaming Moscow for arson attacks on its defense sector.",

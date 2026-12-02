@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iran's Hormuz Blockade: Day 11</title>
+</head>
+<body>
+
+<p><a href="../2026-12-02.html">back to December 2</a> · <a href="../../index.html">home</a></p>
+
+<h1>Iran's Hormuz Blockade: Day 11</h1>
+<p>Trump declared negotiations with Iran finished. Tehran offered a two-day window to reopen the strait under seven conditions. Washington did not respond. Commercial traffic through Hormuz remains near zero.</p>
+
+<h2>Trump rules out a deal. Iran sets conditions.</h2>
+
+<p>President Trump said Tuesday he was no longer pursuing a negotiated settlement with Iran. He called the talks a dead end and said the United States would continue its naval enforcement operations in the Gulf. Iran's chief negotiator responded by warning that if the blockade continued, Tehran would take steps affecting Gulf oil exports more broadly. That language was understood in diplomatic circles as a threat to widen the blockade to include Gulf Arab export terminals.</p>
+
+<p>Iran had offered to reopen the Strait of Hormuz within two days if the United States met seven conditions: lift the naval blockade of Iranian ports, repeal sanctions imposed since November 5, guarantee an end to U.S. and Israeli strikes on Iranian territory, secure a regional ceasefire, recognize Iranian rights in the strait, release frozen Iranian funds, and restore Iran's access to SWIFT banking channels. The United States did not formally respond to the offer.</p>
+
+<canvas id="crude-chart" style="display:block; margin:20px 0;"></canvas>
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('crude-chart');
+  canvas.width = 640; canvas.height = 240;
+  var W = 640, H = 240;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var pad = { top: 30, right: 30, bottom: 55, left: 70 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+  // Brent crude: pre-blockade ~75, rising, then spike on closure, holding ~95-98
+  var data = [75, 141, 143, 145, 146, 147, 147, 95, 95, 96, 96, 98];
+  var labels = ['Pre','D1','D2','D3','D4','D5','D6','D7','D8','D9','D10','D11'];
+  var dates = ['Nov 21','Nov 22','Nov 23','Nov 24','Nov 25','Nov 26','Nov 27','Nov 28','Nov 29','Nov 30','Dec 1','Dec 2'];
+  var minV = 60, maxV = 160;
+  function toX(i){ return pad.left + (i / (data.length - 1)) * plotW; }
+  function toY(v){ return pad.top + plotH - ((v - minV) / (maxV - minV)) * plotH; }
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  [60, 80, 100, 120, 140].forEach(function(v){
+    var y = toY(v);
+    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'right';
+    ctx.fillText('$' + v, pad.left - 6, y + 4);
+  });
+  // Day labels (alternating above/below axis)
+  labels.forEach(function(l, i){
+    ctx.font = '10px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'center';
+    ctx.fillText(l, toX(i), H - pad.bottom + 14);
+  });
+  dates.forEach(function(d, i){
+    ctx.font = '9px serif'; ctx.fillStyle = '#888'; ctx.textAlign = 'center';
+    ctx.fillText(d, toX(i), H - pad.bottom + 26);
+  });
+  // Draw line segments
+  for (var i = 0; i < data.length - 1; i++){
+    var isFall = (i === 6);
+    rc.line(toX(i), toY(data[i]), toX(i+1), toY(data[i+1]), {
+      stroke: isFall ? '#c33' : (i === 0 ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.6)'),
+      roughness: 0.8,
+      strokeWidth: isFall ? 2.5 : 1.5
+    });
+  }
+  data.forEach(function(v, i){
+    var isCurrent = (i === data.length - 1);
+    rc.circle(toX(i), toY(v), 6, { fill: isCurrent ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)', fillStyle: 'solid', roughness: 0.5 });
+  });
+  ctx.font = '11px serif'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#333'; ctx.fillText('$75', toX(0) + 4, toY(75) - 6);
+  ctx.fillStyle = '#c33'; ctx.fillText('$141', toX(1) + 4, toY(141) - 6);
+  ctx.fillStyle = '#333'; ctx.fillText('$98', toX(11) + 4, toY(98) - 6);
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Brent crude (USD/barrel), estimated. Pre-blockade through Day 11.', pad.left, H - 6);
+})();
+</script>
+
+<h2>Traffic near zero. Senate Democrats push back.</h2>
+
+<p>IMF PortWatch recorded three commercial transits of the strait on November 29, the most recent date with available data, against a pre-crisis baseline of 85 per day. Shipping brokers said no major tanker had attempted a loaded transit since November 27. The United States Fifth Fleet said enforcement patrols continued without incident over the past 24 hours.</p>
+
+<p>Senate Democrats introduced a measure Tuesday to cut off supplemental funding for the naval blockade and call for a return to diplomacy. The measure was introduced as a rider to a defense appropriations bill and was not expected to pass the full Senate. Republican leadership said the blockade had bipartisan support. Brent crude held above $98 a barrel, its highest level since the first days of the crisis.</p>
+
+<canvas id="timeline-chart" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function(){
+  var canvas = document.getElementById('timeline-chart');
+  canvas.width = 640; canvas.height = 310;
+  var W = 640, H = 310;
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var events = [
+    { day: 'Nov 22', label: 'Iran announces Hormuz closure. Day 1 begins.' },
+    { day: 'Nov 24', label: 'First mine strikes confirmed. 3 tankers hit.' },
+    { day: 'Nov 26', label: 'U.S. Fifth Fleet enforces blockade of Iranian ports.' },
+    { day: 'Nov 28', label: 'Qatar mediates. Iran sets 5 original conditions.' },
+    { day: 'Nov 30', label: 'Commercial transits drop to near zero.' },
+    { day: 'Dec 1',  label: 'Iran threatens military operation to break blockade.' },
+    { day: 'Dec 2',  label: 'Trump rules out deal. Iran issues 7-condition offer.' }
+  ];
+  var lineX = 160;
+  var startY = 30;
+  var stepY = (H - 60) / (events.length - 1);
+  rc.line(lineX, startY, lineX, H - 30, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
+  events.forEach(function(e, i){
+    var y = startY + i * stepY;
+    rc.circle(lineX, y, 10, { fill: i === events.length - 1 ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.25)', fillStyle: 'solid', roughness: 0.6 });
+    ctx.font = 'bold 11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'right';
+    ctx.fillText(e.day, lineX - 12, y + 4);
+    ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'left';
+    // Wrap label if needed
+    ctx.fillText(e.label, lineX + 14, y + 4);
+  });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
+  ctx.fillText('Key milestones in the Hormuz blockade, Nov 22 through Dec 2.', 10, H - 8);
+})();
+</script>
+
+<h2>What comes next</h2>
+
+<p>Iran's seven conditions represent an expansion from its earlier five-condition offer. The addition of SWIFT access and frozen funds signals that Tehran is broadening its demands as negotiations stall rather than narrowing them. The United States has not formally acknowledged the new offer.</p>
+
+<p>Qatar's foreign minister is expected to return to Tehran later this week. Pakistan has called for a UN Security Council session on the blockade. The Council has not agreed to hold one. With Trump ruling out further talks, the standoff appears likely to continue into the second week of December. The energy markets have priced in a prolonged blockade at roughly $95 to $100 per barrel.</p>
+
+<p>Related: <a href="../2026-12-01/hormuz-day10.html">Day 10 (Dec 1)</a> · <a href="../../2026-11/2026-11-30/hormuz-day9.html">Day 9 (Nov 30)</a> · <a href="../../2026-11/2026-11-29/hormuz-day8.html">Day 8 (Nov 29)</a></p>
+
+<p><small>Source: <a href="https://www.reuters.com">Reuters</a></small></p>
+
+<p><a href="../2026-12-02.html">back to December 2</a> · <a href="../../index.html">home</a></p>
+
+</body>
+</html>
