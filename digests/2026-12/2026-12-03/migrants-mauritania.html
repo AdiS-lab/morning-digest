@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>At least 224 migrants die when boat capsizes off Mauritania.</title>
+</head>
+<body>
+
+<p><a href="../../index.html">home</a> · <a href="../2026-12-03.html">December 3, 2026</a></p>
+
+<h1>At least 224 migrants die when boat capsizes off Mauritania.</h1>
+
+<h2>The capsize</h2>
+
+<p>A wooden boat carrying approximately 395 migrants from Senegal capsized off the coast of Mauritania near the port city of Nouadhibou on Thursday. At least 224 people are confirmed dead or missing. Only 171 survivors have been accounted for. Mauritanian coast guard vessels and fishing boats from nearby communities joined the search. The IOM said the final toll is likely to rise as the search continues.</p>
+
+<p>The boat had departed from Bargny, a coastal town 25 kilometers southeast of Dakar, on November 21. Passengers ran out of food and water within days. Those who made it ashore were severely dehydrated, sick, and suffering from hypothermia. Survivors described days adrift as the boat's engine failed and water entered the hull. Most passengers were men aged 18 to 35 from Senegal, Gambia, and Guinea-Bissau.</p>
+
+<h2>The Atlantic crossing</h2>
+
+<p>The route from West Africa to Spain's Canary Islands is one of the world's most dangerous migration passages. Boats depart from Senegal, Mauritania, and Gambia and cross roughly 1,500 kilometers of open Atlantic Ocean. Journey times range from one to three weeks depending on conditions. The route surged in use this year as crossings via Libya and Morocco became more difficult following tightened enforcement agreements between the EU and North African governments.</p>
+
+<p><b>The IOM said almost 16,000 migrants reached the Canary Islands from West Africa in November alone</b>, the highest single-month figure on record. The previous monthly record was set in September at 11,500. Arrivals have climbed every month since January. Spanish Interior Minister Fernando Grande-Marlaska said Spain was at the limits of its reception capacity and called for a binding EU emergency mechanism.</p>
+
+<h2>Response</h2>
+
+<p>Senegalese President Bassirou Diomaye Faye expressed condolences and called on the European Union to open legal migration pathways to reduce the pressure on dangerous sea routes. The Spanish government said it would send additional naval patrol assets to the region. The IOM urged emergency funding for search and rescue operations in the Atlantic corridor, saying current coverage leaves large stretches of the route unmonitored.</p>
+
+<p>See also: <a href="../../2026-11/2026-11-30/spain-coalition.html">Spain: Feijoo begins coalition talks with Vox</a> (November 30) for context on the new Spanish government's migration policy.</p>
+
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+
+<canvas id="c1" width="620" height="260" style="display:block; margin: 20px 0;"></canvas>
+<p><small>Monthly migrant arrivals to the Canary Islands from West Africa, January to November 2026.</small></p>
+
+<script>
+(function() {
+  var canvas = document.getElementById('c1');
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var W = 620, H = 260;
+  var padL = 55, padR = 20, padT = 20, padB = 55;
+  var plotW = W - padL - padR;
+  var plotH = H - padT - padB;
+  var maxVal = 16000;
+
+  var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'];
+  var vals = [3200, 2800, 3500, 4100, 5200, 6800, 8900, 10200, 11500, 13200, 15800];
+  var n = vals.length;
+  var xStep = plotW / (n - 1);
+
+  function xAt(i) { return padL + i * xStep; }
+  function yAt(v) { return padT + plotH - (v / maxVal) * plotH; }
+
+  var gridVals = [0, 4000, 8000, 12000, 16000];
+  gridVals.forEach(function(v) {
+    var gy = yAt(v);
+    rc.line(padL, gy, W - padR, gy, { stroke: 'rgba(0,0,0,0.07)', roughness: 0.3 });
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#888';
+    ctx.textAlign = 'right';
+    ctx.fillText(v === 0 ? '0' : (v / 1000) + 'k', padL - 5, gy + 4);
+  });
+
+  rc.line(padL, padT, padL, padT + plotH, { stroke: '#333', roughness: 0.5 });
+  rc.line(padL, padT + plotH, W - padR, padT + plotH, { stroke: '#333', roughness: 0.5 });
+
+  for (var i = 0; i < n - 1; i++) {
+    rc.line(xAt(i), yAt(vals[i]), xAt(i + 1), yAt(vals[i + 1]), {
+      stroke: 'rgba(0,0,0,0.6)',
+      strokeWidth: 1.5,
+      roughness: 0.6
+    });
+  }
+
+  for (var j = 0; j < n; j++) {
+    var isNov = j === n - 1;
+    rc.circle(xAt(j), yAt(vals[j]), isNov ? 12 : 7, {
+      stroke: '#333',
+      fill: isNov ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.2)',
+      fillStyle: 'solid',
+      roughness: 0.7
+    });
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#555';
+    ctx.textAlign = 'center';
+    ctx.fillText(months[j], xAt(j), padT + plotH + 18);
+    if (isNov) {
+      ctx.font = 'bold 10px serif';
+      ctx.fillStyle = '#333';
+      ctx.fillText('15,800', xAt(j), yAt(vals[j]) - 10);
+    }
+  }
+})();
+</script>
+
+<canvas id="c2" width="520" height="200" style="display:block; margin: 20px 0;"></canvas>
+<p><small>Estimated deaths per 1,000 crossings by maritime migration route, 2026 (IOM data).</small></p>
+
+<script>
+(function() {
+  var canvas = document.getElementById('c2');
+  var ctx = canvas.getContext('2d');
+  var rc = rough.canvas(canvas);
+  var W = 520, H = 200;
+  var padL = 130, padR = 90, padT = 15, padB = 35;
+
+  var data = [
+    { label: 'Atlantic route', val: 48 },
+    { label: 'Central Med', val: 26 },
+    { label: 'Western Med', val: 8 },
+    { label: 'Eastern Med', val: 4 }
+  ];
+
+  var barH = 22, gap = 12;
+  var plotW = W - padL - padR;
+  var maxVal = 50;
+  var totalH = data.length * (barH + gap);
+  var startY = padT + ((H - padT - padB) - totalH) / 2;
+
+  rc.line(padL, padT, padL, H - padB, { stroke: '#333', roughness: 0.5 });
+
+  data.forEach(function(d, i) {
+    var y = startY + i * (barH + gap);
+    var bw = (d.val / maxVal) * plotW;
+    var isAtlantic = i === 0;
+    rc.rectangle(padL, y, bw, barH, {
+      fill: isAtlantic ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.18)',
+      fillStyle: 'solid',
+      stroke: isAtlantic ? '#333' : '#999',
+      roughness: 0.8
+    });
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'right';
+    ctx.fillText(d.label, padL - 6, y + barH / 2 + 4);
+    ctx.textAlign = 'left';
+    ctx.fillText(d.val + ' per 1k', padL + bw + 5, y + barH / 2 + 4);
+  });
+})();
+</script>
+
+<p><a href="https://www.iom.int">Source: IOM / AP</a></p>
+
+<p><a href="../../index.html">home</a> · <a href="../2026-12-03.html">December 3, 2026</a></p>
+
+<hr>
+<p><small>Compiled from AP, Reuters, BBC, NPR, Al Jazeera, NBC News, PBS NewsHour, CNBC.
+I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

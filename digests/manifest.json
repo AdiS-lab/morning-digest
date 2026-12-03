@@ -6,6 +6,33 @@
   ],
   "digests": [
     {
+      "date": "2026-12-03",
+      "file": "2026-12/2026-12-03.html",
+      "summary": "Jensen Huang testifies in public before the Senate Banking Committee as documents show Nvidia chips trained the AI on an Iranian military satellite. A Russian missile kills four people at a Kyiv shopping mall in the third consecutive day of daytime strikes. At least 224 migrants die when a boat from Senegal capsizes off Mauritania. Another tanker hits a mine in the Strait of Hormuz as oil prices fall and the blockade enters day 12.",
+      "stories": [
+        {
+          "headline": "Huang testifies before the Senate. Documents show Nvidia chips trained AI on an Iranian satellite.",
+          "file": "2026-12/2026-12-03/huang-banking.html",
+          "tags": ["nvidia", "china", "technology", "congress", "espionage", "jensen-huang", "iran", "senate"]
+        },
+        {
+          "headline": "Russian missile hits Kyiv shopping mall. Fourth straight day of strikes kills dozens across Ukraine.",
+          "file": "2026-12/2026-12-03/kyiv-mall.html",
+          "tags": ["ukraine", "russia", "kyiv", "military", "civilian-casualties", "missiles"]
+        },
+        {
+          "headline": "At least 224 migrants die when boat capsizes off Mauritania.",
+          "file": "2026-12/2026-12-03/migrants-mauritania.html",
+          "tags": ["migration", "africa", "senegal", "mauritania", "canary-islands", "spain", "humanitarian"]
+        },
+        {
+          "headline": "Another tanker strikes a mine in the Strait of Hormuz. Oil prices fall. Day 12.",
+          "file": "2026-12/2026-12-03/hormuz-day12.html",
+          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy"]
+        }
+      ]
+    },
+    {
       "date": "2026-12-02",
       "file": "2026-12/2026-12-02.html",
       "summary": "Trump says he is no longer seeking a deal with Iran as the Hormuz blockade enters day 11 and the strait remains nearly closed. Warren Buffett dies at age 96. Nvidia's general counsel Tim Teter testifies before the House as Jensen Huang makes a surprise appearance at GTC. Gadi Eisenkot says he is close to forming a government to replace Netanyahu, with Trump's backing. Trump approves a sale of F-35s to Turkey after Ankara agrees to remove Russian S-400 systems.",
@@ -98,38 +125,6 @@
           "headline": "Kim Jong Un travels to Beijing at Xi Jinping's invitation.",
           "file": "2026-11/2026-11-30/kim-beijing.html",
           "tags": ["north-korea", "china", "diplomacy", "asia", "nuclear", "military"]
-        }
-      ]
-    },
-    {
-      "date": "2026-11-29",
-      "file": "2026-11/2026-11-29.html",
-      "summary": "Iran's Hormuz blockade enters Day 8. CENTCOM destroys an Iranian vessel attempting to lay mines. Spain votes in a snap election with early results giving the PP-Vox bloc a majority. Zelensky signals Ukraine is ready for a ceasefire along the front line. Federal regulators close United Fidelity Bank, the largest U.S. failure since 2024. Tens of thousands march in Tbilisi on the second anniversary of Georgia's EU accession suspension.",
-      "stories": [
-        {
-          "headline": "Iran's Hormuz blockade enters Day 8. Fresh mine strikes reported. IRGC claims it shot down a U.S. drone.",
-          "file": "2026-11/2026-11-29/hormuz-day8.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "diplomacy", "economy"]
-        },
-        {
-          "headline": "Spain votes in snap general election. PP-Vox bloc wins majority.",
-          "file": "2026-11/2026-11-29/spain-results.html",
-          "tags": ["spain", "europe", "elections", "politics", "coalition"]
-        },
-        {
-          "headline": "Zelensky says Ukraine is ready for a ceasefire along the front line. Russia fires 140 drones overnight.",
-          "file": "2026-11/2026-11-29/ukraine-ceasefire.html",
-          "tags": ["russia", "ukraine", "war", "military", "ceasefire", "diplomacy", "infrastructure", "energy"]
-        },
-        {
-          "headline": "Federal regulators seize United Fidelity Bank. Largest U.S. bank failure in two years.",
-          "file": "2026-11/2026-11-29/united-fidelity.html",
-          "tags": ["us-economy", "banking", "finance", "fdic"]
-        },
-        {
-          "headline": "Tens of thousands march in Tbilisi on second anniversary of Georgia's EU accession suspension.",
-          "file": "2026-11/2026-11-29/georgia-eu.html",
-          "tags": ["georgia", "europe", "eu", "protests", "politics"]
         }
       ]
     },
