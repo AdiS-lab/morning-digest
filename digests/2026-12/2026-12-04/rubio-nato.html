@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rubio tells NATO allies Russia is not serious about a Ukraine peace deal</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../../index.html">home</a> &middot; <a href="../2026-12-04.html">back to December 4</a></p>
+
+<h1>Rubio tells NATO allies Russia is not serious about a Ukraine peace deal</h1>
+
+<h2>What Rubio said in Brussels</h2>
+
+<p>Secretary of State Marco Rubio traveled to NATO headquarters in Brussels on Thursday and told European foreign ministers that Russia has not shown serious interest in negotiating an end to the war in Ukraine. Four people familiar with the closed-door discussions said Rubio's private assessment was at odds with the public framing coming from President Trump, special envoy Jared Kushner, and negotiator Steve Witkoff, all of whom have said publicly that Moscow wants a deal. European officials described the session as candid and frank.</p>
+
+<p>Rubio had said earlier in the week that Russia's continued aerial strikes on Ukrainian cities risked spreading the conflict beyond Ukraine's borders. That warning, combined with his Brussels remarks, placed him publicly closer to the European position than to the White House's diplomatic messaging. He was scheduled to meet again with European foreign ministers on Friday.</p>
+
+<canvas id="timeline" width="680" height="190" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('timeline');
+  const ctx = canvas.getContext('2d');
+  const rc = rough.canvas(canvas);
+  const W = 680, H = 190;
+  const lineY = 95;
+  const padL = 50, padR = 50;
+  const usableW = W - padL - padR;
+
+  rc.line(padL, lineY, W - padR, lineY, { stroke: '#333', roughness: 0.5 });
+
+  const events = [
+    { label: 'Abu Dhabi talks', sub: 'Nov 10', above: true },
+    { label: 'Trump meets Rutte', sub: 'Nov 26', above: false },
+    { label: 'Zelensky offer', sub: 'Nov 29', above: true },
+    { label: 'Russia strikes Kyiv', sub: 'Dec 1', above: false },
+    { label: 'Rubio assessment', sub: 'Dec 4', above: true },
+  ];
+
+  events.forEach(function(ev, i) {
+    const x = padL + (i / (events.length - 1)) * usableW;
+    const isLast = i === events.length - 1;
+    rc.circle(x, lineY, 10, {
+      stroke: '#333',
+      fill: isLast ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.15)',
+      fillStyle: 'solid',
+      roughness: 0.6
+    });
+
+    ctx.fillStyle = isLast ? '#111' : '#333';
+    ctx.textAlign = 'center';
+
+    if (ev.above) {
+      ctx.font = 'bold 10px serif';
+      ctx.fillText(ev.label, x, lineY - 28);
+      ctx.font = '9px serif';
+      ctx.fillStyle = '#666';
+      ctx.fillText(ev.sub, x, lineY - 16);
+    } else {
+      ctx.font = 'bold 10px serif';
+      ctx.fillStyle = isLast ? '#111' : '#333';
+      ctx.fillText(ev.label, x, lineY + 24);
+      ctx.font = '9px serif';
+      ctx.fillStyle = '#666';
+      ctx.fillText(ev.sub, x, lineY + 36);
+    }
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Ukraine peace diplomacy timeline, Nov to Dec 2026', padL, 14);
+})();
+</script>
+<p><small>Key diplomatic milestones in the Ukraine peace process, November to December 2026.</small></p>
+
+<h2>The gap between Rubio and the White House</h2>
+
+<p>The divergence became visible over several weeks. <a href="../../2026-11/2026-11-26/trump-rutte-thanksgiving.html">Trump met NATO Secretary-General Mark Rutte at Mar-a-Lago on November 26</a>, and Kushner told reporters a large prisoner exchange was imminent. Witkoff has described Moscow as cooperative in private channels. Yet none of these envoys produce public evidence of any formal Russian offer on territorial questions, a ceasefire mechanism, or a timeline for withdrawal.</p>
+
+<p><a href="../../2026-11/2026-11-29/ukraine-ceasefire.html">Zelensky said on November 29 that Ukraine was ready for a ceasefire along the current front line.</a> Russia fired 140 drones at Ukrainian cities that night and issued no formal response to the offer. <a href="../2026-12-01/kyiv-daytime.html">Russia struck Kyiv in a daytime ballistic missile attack on December 1.</a> The White House did not issue any statement contradicting or clarifying Rubio's Brussels assessment.</p>
+
+<canvas id="statetable" width="600" height="195" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('statetable');
+  const ctx = canvas.getContext('2d');
+  const rc = rough.canvas(canvas);
+
+  const rows = [
+    ['Person', 'Public position on Russian intent', 'Date'],
+    ['Donald Trump', 'Putin is ready for a deal', 'Ongoing'],
+    ['Jared Kushner', 'Russia is ready to engage', 'Nov 26'],
+    ['Steve Witkoff', 'Moscow wants a settlement', 'Nov 2026'],
+    ['Marco Rubio', 'Russia is not serious', 'Dec 4'],
+  ];
+
+  const colW = [130, 340, 90];
+  const rowH = 30;
+  const startX = 20;
+  const startY = 25;
+  const totalW = colW[0] + colW[1] + colW[2];
+
+  rows.forEach(function(row, ri) {
+    const y = startY + ri * rowH;
+    const isHeader = ri === 0;
+    const isLast = ri === rows.length - 1;
+
+    rc.rectangle(startX, y, totalW, rowH, {
+      stroke: isHeader ? '#555' : 'rgba(0,0,0,0.25)',
+      fill: isHeader ? 'rgba(0,0,0,0.08)' : isLast ? 'rgba(0,0,0,0.1)' : 'rgba(0,0,0,0)',
+      fillStyle: 'solid',
+      roughness: 0.4
+    });
+
+    // Column dividers
+    rc.line(startX + colW[0], y, startX + colW[0], y + rowH, { stroke: 'rgba(0,0,0,0.2)', roughness: 0.3 });
+    rc.line(startX + colW[0] + colW[1], y, startX + colW[0] + colW[1], y + rowH, { stroke: 'rgba(0,0,0,0.2)', roughness: 0.3 });
+
+    let xOff = startX;
+    row.forEach(function(cell, ci) {
+      ctx.font = (isHeader || (isLast && ci === 0)) ? 'bold 10px serif' : '10px serif';
+      ctx.fillStyle = '#333';
+      ctx.textAlign = 'left';
+      ctx.fillText(cell, xOff + 7, y + rowH / 2 + 4);
+      xOff += colW[ci];
+    });
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Statements on Russian intent to negotiate, Nov to Dec 2026', startX, startY + rows.length * rowH + 16);
+})();
+</script>
+
+<h2>European reaction and what comes next</h2>
+
+<p>European foreign ministers described the Brussels meeting as the most substantive exchange with the new U.S. administration since Trump took office. Several officials said they were reassured that Rubio's private message matched what European intelligence services had concluded about Moscow's posture. They expressed concern about a gap between Washington's public diplomatic framing and operational reality on the ground.</p>
+
+<p>Rubio and European counterparts agreed on the need for continued military support to Ukraine. No new military package was announced. The meetings continue on Friday. European governments say the conflict has no clear negotiated endpoint and that pressure on Russia must be maintained regardless of the diplomatic tone from Washington.</p>
+
+<hr>
+<p><a href="../../index.html">home</a> &middot; <a href="../2026-12-04.html">back to December 4</a></p>
+<p><small>Source: <a href="https://apnews.com">AP News</a>. Compiled from AP, Reuters, BBC. I'm a language model. Check the original sources.</small></p>
+
+</body>
+</html>

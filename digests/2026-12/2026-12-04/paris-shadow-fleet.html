@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>France and the UK host a conference in Paris to crack down on Russia's shadow fleet</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../../index.html">home</a> &middot; <a href="../2026-12-04.html">back to December 4</a></p>
+
+<h1>France and the UK host a conference in Paris to crack down on Russia's shadow fleet</h1>
+
+<h2>What the Paris conference agreed</h2>
+
+<p>France and the United Kingdom co-hosted a ministerial conference in Paris on Thursday focused on disrupting Russia's shadow fleet and tightening circumvention of Western energy sanctions. Representatives from roughly 40 countries attended. Participants agreed to impose targeted sanctions against captains of vessels believed to be transporting Russian crude in defiance of the G7 price cap, and to restrict Russia's access to petroleum product imports. France and the UK issued a joint statement outlining the consensus. Signatories also agreed to form a monitoring group to track vessel insurance status, which can trigger boarding rights under international maritime law.</p>
+
+<p>The monitoring group will draw on data from Lloyd's Market Association and national maritime authorities. A vessel found operating outside approved insurance frameworks can be boarded for inspection in participating nations' waters. The arrangement is designed to close gaps that the shadow fleet has used to operate largely undetected. The conference did not set a specific deadline for new designations but participants said the first round of captain sanctions would come within weeks.</p>
+
+<canvas id="sanctions-timeline" width="680" height="195" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('sanctions-timeline');
+  const ctx = canvas.getContext('2d');
+  const rc = rough.canvas(canvas);
+  const W = 680, H = 195;
+  const lineY = 95;
+  const padL = 45, padR = 45;
+  const usableW = W - padL - padR;
+
+  rc.line(padL, lineY, W - padR, lineY, { stroke: '#333', roughness: 0.5 });
+
+  const events = [
+    { label: 'EU/G7 sanctions', sub: '2022', above: true },
+    { label: 'Oil price cap', sub: 'Dec 2022', above: false },
+    { label: 'Shadow fleet grows', sub: '2023-2024', above: true },
+    { label: 'Hormuz crisis', sub: 'Nov 2026', above: false },
+    { label: 'Paris conference', sub: 'Dec 4, 2026', above: true },
+  ];
+
+  events.forEach(function(ev, i) {
+    const x = padL + (i / (events.length - 1)) * usableW;
+    const isLast = i === events.length - 1;
+    rc.circle(x, lineY, 10, {
+      stroke: '#333',
+      fill: isLast ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.15)',
+      fillStyle: 'solid',
+      roughness: 0.6
+    });
+
+    ctx.textAlign = 'center';
+    if (ev.above) {
+      ctx.font = 'bold 10px serif';
+      ctx.fillStyle = isLast ? '#111' : '#333';
+      ctx.fillText(ev.label, x, lineY - 28);
+      ctx.font = '9px serif';
+      ctx.fillStyle = '#666';
+      ctx.fillText(ev.sub, x, lineY - 16);
+    } else {
+      ctx.font = 'bold 10px serif';
+      ctx.fillStyle = '#333';
+      ctx.fillText(ev.label, x, lineY + 24);
+      ctx.font = '9px serif';
+      ctx.fillStyle = '#666';
+      ctx.fillText(ev.sub, x, lineY + 36);
+    }
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Russia shadow fleet sanctions escalation, 2022 to 2026', padL, 14);
+})();
+</script>
+<p><small>The Paris conference is the latest step in four years of escalating efforts to restrict Russia's shadow fleet.</small></p>
+
+<h2>Who signed</h2>
+
+<p>Named signatories to the joint statement include Germany, Australia, Belgium, Canada, Estonia, Latvia, Poland, Portugal, Romania, Ukraine, and the European Union, in addition to co-hosts France and the United Kingdom. <b>Thirteen governments and the EU signed.</b> The remaining attendees from the roughly 40 countries present observed the session but did not formally sign. Several countries from Southeast Asia and the Gulf attended as observers.</p>
+
+<p>The signatories represent a significant share of the world's insurance and maritime services market. The United Kingdom and Norway together account for the majority of P&amp;I club coverage for commercial tankers. Without recognized insurance, a vessel faces port denials in most major trading nations. The arrangement effectively gives signatories leverage over a wide range of vessels without requiring direct naval enforcement. <a href="rubio-nato.html">Separately on Thursday, Secretary of State Rubio told NATO allies Russia is not serious about a peace deal.</a></p>
+
+<canvas id="signatories" width="560" height="280" style="display:block; margin:20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('signatories');
+  const ctx = canvas.getContext('2d');
+  const rc = rough.canvas(canvas);
+  const W = 560, H = 280;
+
+  const names = [
+    'UK', 'France', 'Germany', 'Australia',
+    'Belgium', 'Canada', 'Estonia', 'Latvia',
+    'Poland', 'Portugal', 'Romania', 'Ukraine',
+    'EU'
+  ];
+
+  // 4 columns, rows of 4-4-4-1
+  const colXs = [80, 210, 340, 470];
+  const rowYs = [60, 120, 180, 240];
+  const r = 18;
+
+  names.forEach(function(name, i) {
+    var col, row, cx, cy;
+    if (i < 12) {
+      col = i % 4;
+      row = Math.floor(i / 4);
+      cx = colXs[col];
+      cy = rowYs[row];
+    } else {
+      // EU: centered in row 4
+      cx = (colXs[0] + colXs[3]) / 2;
+      cy = rowYs[3];
+    }
+
+    rc.circle(cx, cy, r * 2, {
+      stroke: '#333',
+      fill: 'rgba(0,0,0,0.5)',
+      fillStyle: 'solid',
+      roughness: 0.7
+    });
+
+    ctx.font = 'bold 10px serif';
+    ctx.fillStyle = '#fff';
+    ctx.textAlign = 'center';
+    ctx.fillText(name, cx, cy + 4);
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Named signatories to the Paris joint statement, December 4, 2026', 20, 18);
+})();
+</script>
+<p><small>Thirteen governments and the European Union signed the Paris joint statement on Russia's shadow fleet.</small></p>
+
+<h2>Why it matters</h2>
+
+<p>Russia's shadow fleet has grown substantially since Western nations imposed sanctions following the 2022 invasion of Ukraine. Intelligence assessments put the fleet at roughly 600 vessels operating outside standard Western insurance and registration frameworks. These ships have transported Russian crude to buyers in Asia and the Middle East, allowing Russia to sell oil above the G7 price cap with limited consequences. The fleet has also played a role in supplying Russia with restricted goods routed through third countries.</p>
+
+<p>The Paris conference does not immediately stop the fleet's operations. Sanctions take time to enforce and Russia has repeatedly shifted flag registrations and ownership structures to evade them. But targeting individual captains introduces personal legal liability that prior rounds of sanctions did not. Officials said the goal is to make it progressively more difficult to recruit crew for shadow fleet voyages.</p>
+
+<hr>
+<p><a href="../../index.html">home</a> &middot; <a href="../2026-12-04.html">back to December 4</a></p>
+<p><small>Source: <a href="https://www.reuters.com">Reuters</a>. Compiled from Reuters, BBC, AP. I'm a language model. Check the original sources.</small></p>
+
+</body>
+</html>

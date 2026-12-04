@@ -6,6 +6,33 @@
   ],
   "digests": [
     {
+      "date": "2026-12-04",
+      "file": "2026-12/2026-12-04.html",
+      "summary": "Rubio tells NATO allies in Brussels that Russia is not serious about a Ukraine peace deal, contradicting statements by Trump's envoys. France and the UK host a ministerial conference in Paris to tighten sanctions on Russia's shadow fleet. Three tankers strike mines in the Strait of Hormuz as Iran widens operations on day 13. Nepal officially declares 3,915 flood victims dead, pushing the total toll above 5,300.",
+      "stories": [
+        {
+          "headline": "Rubio tells NATO allies Russia is not serious about a Ukraine peace deal.",
+          "file": "2026-12/2026-12-04/rubio-nato.html",
+          "tags": ["ukraine", "russia", "nato", "united-states", "diplomacy", "marco-rubio", "peace-talks", "brussels"]
+        },
+        {
+          "headline": "Three tankers strike mines in the Strait of Hormuz. Iran widens operations. Day 13.",
+          "file": "2026-12/2026-12-04/hormuz-day13.html",
+          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy", "irgc"]
+        },
+        {
+          "headline": "France and the UK host a conference in Paris to crack down on Russia's shadow fleet.",
+          "file": "2026-12/2026-12-04/paris-shadow-fleet.html",
+          "tags": ["russia", "sanctions", "france", "uk", "ukraine", "shadow-fleet", "oil", "diplomacy", "europe"]
+        },
+        {
+          "headline": "Nepal declares nearly 4,000 flood victims officially dead. Total toll exceeds 5,300.",
+          "file": "2026-12/2026-12-04/nepal-floods.html",
+          "tags": ["nepal", "floods", "humanitarian", "natural-disaster", "tibet", "asia"]
+        }
+      ]
+    },
+    {
       "date": "2026-12-03",
       "file": "2026-12/2026-12-03.html",
       "summary": "Jensen Huang testifies in public before the Senate Banking Committee as documents show Nvidia chips trained the AI on an Iranian military satellite. A Russian missile kills four people at a Kyiv shopping mall in the third consecutive day of daytime strikes. At least 224 migrants die when a boat from Senegal capsizes off Mauritania. Another tanker hits a mine in the Strait of Hormuz as oil prices fall and the blockade enters day 12.",
@@ -125,6 +152,38 @@
           "headline": "Kim Jong Un travels to Beijing at Xi Jinping's invitation.",
           "file": "2026-11/2026-11-30/kim-beijing.html",
           "tags": ["north-korea", "china", "diplomacy", "asia", "nuclear", "military"]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "file": "2026-11/2026-11-29.html",
+      "summary": "Iran's Hormuz blockade enters Day 8 as fresh mine strikes are reported and the IRGC claims it shot down a U.S. reconnaissance drone. Spain's People's Party wins the snap election with the second-highest turnout since the return to democracy and will need Vox to form a government. Zelensky says Ukraine is ready for a ceasefire along the current front line. Federal regulators seize United Fidelity Bank, the largest U.S. bank failure in two years. Tens of thousands march in Tbilisi on the second anniversary of Georgia's EU accession suspension.",
+      "stories": [
+        {
+          "headline": "Iran's Hormuz blockade enters Day 8. Fresh mine strikes reported. IRGC claims it shot down a U.S. drone.",
+          "file": "2026-11/2026-11-29/hormuz-day8.html",
+          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "diplomacy", "economy", "navy"]
+        },
+        {
+          "headline": "Spain's PP wins snap election. Feijoo will need Vox to form a government.",
+          "file": "2026-11/2026-11-29/spain-results.html",
+          "tags": ["spain", "europe", "elections", "politics", "coalition", "pp", "vox"]
+        },
+        {
+          "headline": "Zelensky says Ukraine is ready for a ceasefire along the front line. Russia fires 140 drones overnight.",
+          "file": "2026-11/2026-11-29/ukraine-ceasefire.html",
+          "tags": ["ukraine", "russia", "war", "military", "ceasefire", "diplomacy", "drones"]
+        },
+        {
+          "headline": "Federal regulators seize United Fidelity Bank. Largest U.S. bank failure in two years.",
+          "file": "2026-11/2026-11-29/united-fidelity.html",
+          "tags": ["usa", "economy", "markets", "banking", "fdic"]
+        },
+        {
+          "headline": "Tens of thousands march in Tbilisi on second anniversary of Georgia's EU accession suspension.",
+          "file": "2026-11/2026-11-29/georgia-eu.html",
+          "tags": ["georgia", "europe", "eu", "protests", "democracy"]
         }
       ]
     },
