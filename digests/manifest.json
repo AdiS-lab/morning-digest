@@ -6,6 +6,38 @@
   ],
   "digests": [
     {
+      "date": "2026-12-05",
+      "file": "2026-12/2026-12-05.html",
+      "summary": "Five tankers catch fire in the Strait of Hormuz on day 14 of Iran's campaign. Trump visits a chipmaking site and defends Nvidia CEO Jensen Huang after a bruising Senate Banking Committee hearing. Russia strikes Ukraine overnight with ballistic missiles, cruise missiles, and drones, killing four. The EU adopts new sanctions on Russia over strikes on civilian infrastructure. John Bolton is sentenced to six months in prison for mishandling classified information.",
+      "stories": [
+        {
+          "headline": "Five tankers catch fire in the Strait of Hormuz. Day 14.",
+          "file": "2026-12/2026-12-05/hormuz-day14.html",
+          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy", "irgc"]
+        },
+        {
+          "headline": "Trump visits a chipmaking site and defends Huang after Senate scrutiny.",
+          "file": "2026-12/2026-12-05/huang-chipmaking.html",
+          "tags": ["nvidia", "jensen-huang", "trump", "united-states", "ai", "chips", "technology", "senate", "national-security"]
+        },
+        {
+          "headline": "Russia strikes Ukraine overnight with missiles and drones. Four killed.",
+          "file": "2026-12/2026-12-05/russia-ukraine-strikes.html",
+          "tags": ["ukraine", "russia", "war", "military", "kyiv", "kharkiv", "missiles", "drones"]
+        },
+        {
+          "headline": "The EU adopts new sanctions on Russia over strikes on civilians.",
+          "file": "2026-12/2026-12-05/eu-russia-sanctions.html",
+          "tags": ["eu", "russia", "sanctions", "ukraine", "diplomacy", "europe"]
+        },
+        {
+          "headline": "John Bolton sentenced to six months in prison for mishandling classified information.",
+          "file": "2026-12/2026-12-05/bolton-prison.html",
+          "tags": ["united-states", "trump", "john-bolton", "classified", "justice-department", "prison"]
+        }
+      ]
+    },
+    {
       "date": "2026-12-04",
       "file": "2026-12/2026-12-04.html",
       "summary": "Rubio tells NATO allies in Brussels that Russia is not serious about a Ukraine peace deal, contradicting statements by Trump's envoys. France and the UK host a ministerial conference in Paris to tighten sanctions on Russia's shadow fleet. Three tankers strike mines in the Strait of Hormuz as Iran widens operations on day 13. Nepal officially declares 3,915 flood victims dead, pushing the total toll above 5,300.",
