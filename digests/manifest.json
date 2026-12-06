@@ -6,6 +6,33 @@
   ],
   "digests": [
     {
+      "date": "2026-12-06",
+      "file": "2026-12/2026-12-06.html",
+      "summary": "Iran's IRGC seizes a U.S. Navy Corsair drone boat in the Strait of Hormuz on day 15 of the blockade. Israel kills Hamas military chief Nafiz Subaih in an overnight airstrike on Gaza. Militants attack the Reko Diq copper-gold mine in Pakistan's Balochistan, killing eight hostages including three foreign nationals. Barrick Gold suspends all operations at the site. The death toll from three days of attacks on villages in Nigeria's Plateau State rises to at least 80.",
+      "stories": [
+        {
+          "headline": "Iran seizes a U.S. Navy drone boat in the Strait of Hormuz. Day 15.",
+          "file": "2026-12/2026-12-06/hormuz-day15.html",
+          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy", "irgc", "us-military", "drone"]
+        },
+        {
+          "headline": "Israel kills Hamas military chief in Gaza airstrike.",
+          "file": "2026-12/2026-12-06/hamas-sobaih.html",
+          "tags": ["israel", "gaza", "hamas", "strike", "military", "middle-east", "ceasefire", "trump"]
+        },
+        {
+          "headline": "Militants attack Pakistan's Reko Diq mine. Eight hostages killed. Barrick suspends operations.",
+          "file": "2026-12/2026-12-06/pakistan-reko-diq.html",
+          "tags": ["pakistan", "balochistan", "attack", "mining", "barrick", "blf", "hostages", "terrorism"]
+        },
+        {
+          "headline": "Death toll rises to 80 in Nigeria's Plateau State attacks.",
+          "file": "2026-12/2026-12-06/nigeria-plateau.html",
+          "tags": ["nigeria", "africa", "violence", "plateau-state", "barkin-ladi"]
+        }
+      ]
+    },
+    {
       "date": "2026-12-05",
       "file": "2026-12/2026-12-05.html",
       "summary": "Five tankers catch fire in the Strait of Hormuz on day 14 of Iran's campaign. Trump visits a chipmaking site and defends Nvidia CEO Jensen Huang after a bruising Senate Banking Committee hearing. Russia strikes Ukraine overnight with ballistic missiles, cruise missiles, and drones, killing four. The EU adopts new sanctions on Russia over strikes on civilian infrastructure. John Bolton is sentenced to six months in prison for mishandling classified information.",

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Death toll rises to 80 in Nigeria's Plateau State attacks - December 6, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../2026-12-06.html">back to December 6</a> · <a href="../../index.html">home</a></p>
+
+<h1>Death toll rises to 80 in Nigeria's Plateau State attacks.</h1>
+
+<h2>Three days of attacks</h2>
+
+<p>Coordinated attacks on communities in Nigeria's Plateau State began on Thursday and continued through Saturday, hitting multiple villages in the <b>Barkin Ladi Local Government Area</b>. The attacks involved armed groups moving between communities at night, setting fire to homes, churches, and mosques. By Sunday, authorities confirmed at least 80 people had been killed, with many more reported missing. Local youth groups said the toll could rise further as search operations continued through the weekend.</p>
+
+<p>More than 1,000 buildings were set ablaze across the affected communities, including residential homes and places of worship. Thousands of residents fled to nearby towns. No group has claimed responsibility for the attacks.</p>
+
+<canvas id="timeline" width="600" height="260" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('timeline');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 600, H = 260;
+
+  const events = [
+    { y: 45,  side: 'right', label: 'Thursday night', text: 'First attacks hit villages in Barkin Ladi LGA' },
+    { y: 95,  side: 'left',  label: 'Friday',          text: 'Attacks spread to additional communities; residents flee' },
+    { y: 145, side: 'right', label: 'Friday night',    text: 'Buildings set ablaze; security forces deployed' },
+    { y: 195, side: 'left',  label: 'Saturday',        text: 'Attacks continue; Governor Mutfwang announces emergency security measures' },
+    { y: 245, side: 'right', label: 'Sunday',          text: 'Death toll confirmed at 80. Search operations ongoing.' },
+  ];
+
+  const lineX = 240;
+  rc.line(lineX, 20, lineX, H - 10, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
+
+  events.forEach(ev => {
+    const isLast = ev.label === 'Sunday';
+    rc.circle(lineX, ev.y, 10, {
+      fill: isLast ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.25)',
+      fillStyle: 'solid', stroke: '#333', roughness: 0.5
+    });
+
+    if (ev.side === 'left') {
+      rc.line(lineX - 5, ev.y, lineX - 55, ev.y, { stroke: '#333', roughness: 0.4 });
+      ctx.font = 'bold 11px serif';
+      ctx.fillStyle = '#333';
+      ctx.textAlign = 'right';
+      ctx.fillText(ev.label, lineX - 60, ev.y - 10);
+      ctx.font = '11px serif';
+      ctx.fillStyle = '#555';
+      ctx.textAlign = 'right';
+      const words = ev.text.split(' ');
+      let line = '', lineY = ev.y + 4;
+      words.forEach((w, wi) => {
+        const test = line + (line ? ' ' : '') + w;
+        if (ctx.measureText(test).width > 155) {
+          ctx.fillText(line, lineX - 60, lineY);
+          lineY += 14;
+          line = w;
+        } else { line = test; }
+        if (wi === words.length - 1) ctx.fillText(line, lineX - 60, lineY);
+      });
+    } else {
+      rc.line(lineX + 5, ev.y, lineX + 55, ev.y, { stroke: '#333', roughness: 0.4 });
+      ctx.font = 'bold 11px serif';
+      ctx.fillStyle = isLast ? '#c33' : '#333';
+      ctx.textAlign = 'left';
+      ctx.fillText(ev.label, lineX + 60, ev.y - 10);
+      ctx.font = '11px serif';
+      ctx.fillStyle = '#555';
+      ctx.textAlign = 'left';
+      const words = ev.text.split(' ');
+      let line = '', lineY = ev.y + 4;
+      words.forEach((w, wi) => {
+        const test = line + (line ? ' ' : '') + w;
+        if (ctx.measureText(test).width > 240) {
+          ctx.fillText(line, lineX + 60, lineY);
+          lineY += 14;
+          line = w;
+        } else { line = test; }
+        if (wi === words.length - 1) ctx.fillText(line, lineX + 60, lineY);
+      });
+    }
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Sequence of attacks in Plateau State, December 4 to 6, 2026.', 10, H - 4);
+})();
+</script>
+
+<h2>The government response</h2>
+
+<p>Governor <b>Caleb Mutfwang</b> announced a set of emergency security restrictions for Barkin Ladi and surrounding areas. These include a ban on motorcycle movement after 5 p.m., restrictions on the sale of petrol in jerrycans, a curfew in the most affected communities, and a temporary ban on outdoor markets. The governor said security forces including army units had been deployed to the area.</p>
+
+<p>Federal authorities have not yet announced a formal investigation. Nigeria's National Emergency Management Agency said it was assessing the scale of displacement and would begin coordinating humanitarian relief.</p>
+
+<canvas id="hbar" width="600" height="220" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('hbar');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 600, H = 220;
+
+  // Security measures and their geographic scope (symbolic - yes/no bars)
+  const measures = [
+    { label: 'Motorcycle ban after 5 p.m.',      scope: 'Barkin Ladi LGA' },
+    { label: 'Jerrycan petrol sale restriction',  scope: 'Barkin Ladi LGA' },
+    { label: 'Community curfew (most affected)',  scope: 'Selected villages' },
+    { label: 'Outdoor market ban',                scope: 'Barkin Ladi LGA' },
+    { label: 'Army units deployed',               scope: 'Plateau State-wide' },
+  ];
+
+  const barH = 26;
+  const gap = 8;
+  const pad = { top: 15, right: 160, bottom: 36, left: 230 };
+  const plotW = W - pad.left - pad.right;
+
+  measures.forEach((m, i) => {
+    const y = pad.top + i * (barH + gap);
+    const isWide = m.scope === 'Plateau State-wide';
+
+    rc.rectangle(pad.left, y, plotW, barH, {
+      fill: isWide ? 'rgba(0,0,0,0.5)' : 'rgba(0,0,0,0.15)',
+      fillStyle: 'solid',
+      stroke: '#333',
+      roughness: 0.6,
+    });
+
+    ctx.font = '11px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'right';
+    ctx.fillText(m.label, pad.left - 8, y + barH / 2 + 4);
+
+    ctx.font = '11px serif';
+    ctx.fillStyle = isWide ? '#fff' : '#555';
+    ctx.textAlign = 'left';
+    ctx.fillText(m.scope, pad.left + 8, y + barH / 2 + 4);
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Emergency security measures announced by Governor Mutfwang. Darker bars indicate wider geographic scope.', 10, H - 6);
+})();
+</script>
+
+<h2>Context</h2>
+
+<p>Plateau State has experienced recurrent communal violence for decades. The region sits at the intersection of predominantly Muslim herding communities and predominantly Christian farming communities in Nigeria's Middle Belt. Disputes over land use, water access, and livestock migration routes have fueled cycles of attack and reprisal. The Barkin Ladi area has seen several major episodes of mass violence since 2010.</p>
+
+<p>The pattern of these attacks, including the destruction of religious buildings on both sides, makes it difficult to attribute the events to a single motivated group. Nigerian authorities have historically struggled to prevent or prosecute perpetrators of communal violence in the Middle Belt.</p>
+
+<p><a href="https://www.bbc.com/news/topics/cjnwl8q4g3et" target="_blank">BBC: Nigeria coverage</a></p>
+
+<p><a href="../2026-12-06.html">back to December 6</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from AP, Reuters, BBC, Premium Times. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

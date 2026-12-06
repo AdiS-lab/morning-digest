@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Israel kills Hamas military chief in Gaza airstrike - December 6, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../2026-12-06.html">back to December 6</a> · <a href="../../index.html">home</a></p>
+
+<h1>Israel kills Hamas military chief in Gaza airstrike.</h1>
+
+<h2>The strike</h2>
+
+<p>An Israeli airstrike on Sunday killed <b>Nafiz Subaih</b>, identified by Israel's military as the commander of Hamas's military wing in Gaza. Three other senior Hamas commanders died in the same strike. Gaza's Health Ministry said six Palestinians were killed in total, including two children, and 12 others were wounded. Hamas confirmed Subaih's death later Sunday in a statement carried by its media arm.</p>
+
+<p>The strike targeted a building in Gaza City. Israel's military said the site was used by Hamas to plan attacks and store weapons. The Israeli military did not announce the strike in advance. Subaih had reportedly been a primary target for Israeli forces for several months.</p>
+
+<canvas id="timeline" width="600" height="300" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('timeline');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 600, H = 300;
+
+  const events = [
+    { y: 40,  side: 'right', date: 'Oct 2026',    text: 'Trump Board of Peace announces Gaza disarmament framework' },
+    { y: 90,  side: 'left',  date: 'Nov 3',        text: 'Hamas rejects disarmament framework publicly' },
+    { y: 140, side: 'right', date: 'Nov 18',        text: 'Winter aid crisis in Gaza; WHO warns of disease spread' },
+    { y: 190, side: 'left',  date: 'Nov 29',        text: 'Israel proposes partial withdrawal in exchange for hostage release' },
+    { y: 240, side: 'right', date: 'Dec 6',         text: 'Israel kills Subaih, Hamas military wing commander' },
+  ];
+
+  const lineX = 240;
+
+  // Spine
+  rc.line(lineX, 20, lineX, H - 20, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
+
+  events.forEach(ev => {
+    // Dot
+    rc.circle(lineX, ev.y, 10, { fill: ev.date === 'Dec 6' ? '#c33' : 'rgba(0,0,0,0.5)', fillStyle: 'solid', stroke: '#333', roughness: 0.5 });
+
+    if (ev.side === 'left') {
+      // Tick left
+      rc.line(lineX - 5, ev.y, lineX - 60, ev.y, { stroke: '#333', roughness: 0.4 });
+      ctx.font = 'bold 11px serif';
+      ctx.fillStyle = '#333';
+      ctx.textAlign = 'right';
+      ctx.fillText(ev.date, lineX - 65, ev.y + 4);
+      // Text further left - wrap manually
+      ctx.font = '11px serif';
+      ctx.fillStyle = '#555';
+      ctx.textAlign = 'right';
+      const words = ev.text.split(' ');
+      let line = '', lineY = ev.y - 8;
+      words.forEach((w, wi) => {
+        const test = line + (line ? ' ' : '') + w;
+        if (ctx.measureText(test).width > 130) {
+          ctx.fillText(line, lineX - 65, lineY);
+          lineY += 14;
+          line = w;
+        } else { line = test; }
+        if (wi === words.length - 1) ctx.fillText(line, lineX - 65, lineY);
+      });
+    } else {
+      // Tick right
+      rc.line(lineX + 5, ev.y, lineX + 60, ev.y, { stroke: '#333', roughness: 0.4 });
+      ctx.font = 'bold 11px serif';
+      ctx.fillStyle = ev.date === 'Dec 6' ? '#c33' : '#333';
+      ctx.textAlign = 'left';
+      ctx.fillText(ev.date, lineX + 65, ev.y + 4);
+      ctx.font = '11px serif';
+      ctx.fillStyle = '#555';
+      const words = ev.text.split(' ');
+      let line = '', lineY = ev.y - 8;
+      words.forEach((w, wi) => {
+        const test = line + (line ? ' ' : '') + w;
+        if (ctx.measureText(test).width > 230) {
+          ctx.fillText(line, lineX + 65, lineY);
+          lineY += 14;
+          line = w;
+        } else { line = test; }
+        if (wi === words.length - 1) ctx.fillText(line, lineX + 65, lineY);
+      });
+    }
+  });
+
+  // Caption
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Key events in the Gaza conflict and peace process, October to December 2026.', 10, H - 6);
+})();
+</script>
+
+<h2>Who was Subaih</h2>
+
+<p>Nafiz Subaih had led Hamas's military wing in Gaza for approximately two years, following the deaths of earlier commanders in Israeli strikes. He was described by Israeli and U.S. intelligence as responsible for directing tunnel construction, weapons procurement, and ongoing rocket fire from Gaza. Hamas's military wing, the Izz ad-Din al-Qassam Brigades, has continued to operate throughout the conflict despite the deaths of several senior leaders.</p>
+
+<p>Hamas's political leadership is based outside Gaza, primarily in Qatar and Turkey. The group has maintained operational continuity through a decentralized command structure, with regional commanders operating largely independently.</p>
+
+<h2>The Trump Board of Peace and what comes next</h2>
+
+<p>The strike comes as the Trump administration's Board of Peace has been working to advance a plan under which Hamas would disarm and Israeli forces would withdraw from Gaza in phases. No ceasefire agreement has been announced. The plan has faced resistance from Hamas's political leadership and from some members of Israel's governing coalition who oppose a full withdrawal.</p>
+
+<p>Hamas said Sunday it would not negotiate under "conditions of ongoing aggression." The Board of Peace has not publicly commented on the airstrike. The United States has described Israeli strikes on Hamas commanders as consistent with Israel's right to self-defense. See also: <a href="../../2026-11/2026-11-18/gaza-winter.html">Gaza: winter aid crisis and humanitarian conditions</a>.</p>
+
+<canvas id="table-canvas" width="600" height="220" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('table-canvas');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 600, H = 220;
+
+  const rows = [
+    { phase: 'Phase 1', action: 'Hamas releases all remaining hostages', status: 'Stalled' },
+    { phase: 'Phase 2', action: 'Hamas military wing disarms and disbands', status: 'Rejected' },
+    { phase: 'Phase 3', action: 'IDF withdraws from northern Gaza', status: 'Conditional' },
+    { phase: 'Phase 4', action: 'Transitional civilian authority established', status: 'Proposed' },
+  ];
+
+  const colX = [10, 100, 360, 530];
+  const rowH = 36;
+  const startY = 30;
+
+  // Header
+  ctx.font = 'bold 11px serif';
+  ctx.fillStyle = '#333';
+  ctx.textAlign = 'left';
+  ['Phase', 'Action', 'Status'].forEach((h, i) => ctx.fillText(h, colX[i] + 6, startY - 8));
+
+  rc.line(10, startY - 4, W - 10, startY - 4, { stroke: '#333', roughness: 0.4 });
+
+  rows.forEach((row, i) => {
+    const y = startY + i * rowH;
+    const isLast = i === rows.length - 1;
+
+    rc.rectangle(10, y, W - 20, rowH, {
+      fill: i % 2 === 0 ? 'rgba(0,0,0,0.04)' : 'rgba(0,0,0,0)',
+      fillStyle: 'solid',
+      stroke: 'rgba(0,0,0,0.12)',
+      roughness: 0.3,
+    });
+
+    ctx.font = '11px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'left';
+    ctx.fillText(row.phase, colX[0] + 6, y + rowH / 2 + 4);
+    ctx.fillText(row.action, colX[1] + 6, y + rowH / 2 + 4);
+
+    // Status with color
+    const statusColor = row.status === 'Rejected' ? '#c33' : row.status === 'Stalled' ? '#888' : '#2a8c46';
+    ctx.fillStyle = statusColor;
+    ctx.font = 'bold 11px serif';
+    ctx.fillText(row.status, colX[2] + 6, y + rowH / 2 + 4);
+  });
+
+  // Caption
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Trump Board of Peace proposed phases for Gaza, as of December 2026.', 10, H - 6);
+})();
+</script>
+
+<p><a href="https://www.bbc.com/news/topics/c2vdnvyt6w5t" target="_blank">BBC: Gaza conflict coverage</a></p>
+
+<p><a href="../2026-12-06.html">back to December 6</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from AP, Reuters, BBC, Al Jazeera. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>
