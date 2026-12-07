@@ -6,29 +6,56 @@
   ],
   "digests": [
     {
+      "date": "2026-12-07",
+      "file": "2026-12/2026-12-07.html",
+      "summary": "Five commercial tankers strike Iranian naval mines and catch fire in the Strait of Hormuz on day 16 of the blockade. Iran offers a two-day roadmap to reopen the strait. Israeli opposition leader Gadi Eisenkot announces he has formed a coalition government to replace Benjamin Netanyahu, pending a Knesset confidence vote. The U.S. Army executes Fort Hood shooter Nidal Hasan by firing squad, the first military execution in the United States since 1961. Ocean Infinity resumes its search for missing Malaysia Airlines Flight MH370 in the southern Indian Ocean.",
+      "stories": [
+        {
+          "headline": "Five tankers hit mines in the Strait of Hormuz. Iran offers a two-day roadmap to reopen. Day 16.",
+          "file": "2026-12/2026-12-07/hormuz-day16.html",
+          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy", "usa"]
+        },
+        {
+          "headline": "Eisenkot says he has formed a government to replace Netanyahu. Knesset vote due within a week.",
+          "file": "2026-12/2026-12-07/eisenkot-government.html",
+          "tags": ["israel", "eisenkot", "netanyahu", "coalition", "government", "middle-east", "knesset"]
+        },
+        {
+          "headline": "U.S. Army executes Fort Hood shooter Nidal Hasan by firing squad.",
+          "file": "2026-12/2026-12-07/nidal-hasan.html",
+          "tags": ["usa", "military", "terrorism", "fort-hood", "execution", "army"]
+        },
+        {
+          "headline": "Search for missing Malaysia Airlines Flight MH370 resumes after 12 years.",
+          "file": "2026-12/2026-12-07/mh370-search.html",
+          "tags": ["malaysia", "aviation", "mh370", "indian-ocean", "mystery", "ocean-infinity"]
+        }
+      ]
+    },
+    {
       "date": "2026-12-06",
       "file": "2026-12/2026-12-06.html",
-      "summary": "Iran's IRGC seizes a U.S. Navy Corsair drone boat in the Strait of Hormuz on day 15 of the blockade. Israel kills Hamas military chief Nafiz Subaih in an overnight airstrike on Gaza. Militants attack the Reko Diq copper-gold mine in Pakistan's Balochistan, killing eight hostages including three foreign nationals. Barrick Gold suspends all operations at the site. The death toll from three days of attacks on villages in Nigeria's Plateau State rises to at least 80.",
+      "summary": "Iran's IRGC seizes a U.S. Navy drone boat in the Strait of Hormuz on day 15 of the blockade. Israel kills Hamas military chief Nafiz Subaih in an overnight airstrike on Gaza. Militants bomb the Reko Diq copper mine in Pakistan's Balochistan, killing eight hostages including three foreign nationals. The death toll from coordinated attacks on villages in Nigeria's Plateau State rises to at least 80.",
       "stories": [
         {
           "headline": "Iran seizes a U.S. Navy drone boat in the Strait of Hormuz. Day 15.",
           "file": "2026-12/2026-12-06/hormuz-day15.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy", "irgc", "us-military", "drone"]
+          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy", "usa"]
         },
         {
-          "headline": "Israel kills Hamas military chief in Gaza airstrike.",
+          "headline": "Israel kills Hamas military chief Nafiz Subaih in Gaza airstrike.",
           "file": "2026-12/2026-12-06/hamas-sobaih.html",
-          "tags": ["israel", "gaza", "hamas", "strike", "military", "middle-east", "ceasefire", "trump"]
+          "tags": ["israel", "hamas", "gaza", "middle-east", "military", "strike"]
         },
         {
-          "headline": "Militants attack Pakistan's Reko Diq mine. Eight hostages killed. Barrick suspends operations.",
+          "headline": "Militants bomb Reko Diq mine in Pakistan. Eight hostages killed. Barrick suspends operations.",
           "file": "2026-12/2026-12-06/pakistan-reko-diq.html",
-          "tags": ["pakistan", "balochistan", "attack", "mining", "barrick", "blf", "hostages", "terrorism"]
+          "tags": ["pakistan", "balochistan", "terrorism", "mining", "india", "hostages"]
         },
         {
-          "headline": "Death toll rises to 80 in Nigeria's Plateau State attacks.",
+          "headline": "Death toll rises to 80 in coordinated attacks on Nigeria's Plateau State.",
           "file": "2026-12/2026-12-06/nigeria-plateau.html",
-          "tags": ["nigeria", "africa", "violence", "plateau-state", "barkin-ladi"]
+          "tags": ["nigeria", "africa", "violence", "plateau-state", "humanitarian"]
         }
       ]
     },
@@ -40,54 +67,54 @@
         {
           "headline": "Five tankers catch fire in the Strait of Hormuz. Day 14.",
           "file": "2026-12/2026-12-05/hormuz-day14.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy", "irgc"]
+          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy"]
         },
         {
           "headline": "Trump visits a chipmaking site and defends Huang after Senate scrutiny.",
           "file": "2026-12/2026-12-05/huang-chipmaking.html",
-          "tags": ["nvidia", "jensen-huang", "trump", "united-states", "ai", "chips", "technology", "senate", "national-security"]
+          "tags": ["nvidia", "china", "technology", "congress", "jensen-huang", "trump", "senate"]
         },
         {
           "headline": "Russia strikes Ukraine overnight with missiles and drones. Four killed.",
           "file": "2026-12/2026-12-05/russia-ukraine-strikes.html",
-          "tags": ["ukraine", "russia", "war", "military", "kyiv", "kharkiv", "missiles", "drones"]
+          "tags": ["ukraine", "russia", "military", "missiles", "kyiv", "civilian-casualties"]
         },
         {
           "headline": "The EU adopts new sanctions on Russia over strikes on civilians.",
           "file": "2026-12/2026-12-05/eu-russia-sanctions.html",
-          "tags": ["eu", "russia", "sanctions", "ukraine", "diplomacy", "europe"]
+          "tags": ["eu", "russia", "sanctions", "ukraine", "europe", "diplomacy"]
         },
         {
           "headline": "John Bolton sentenced to six months in prison for mishandling classified information.",
           "file": "2026-12/2026-12-05/bolton-prison.html",
-          "tags": ["united-states", "trump", "john-bolton", "classified", "justice-department", "prison"]
+          "tags": ["usa", "politics", "trump", "bolton", "classified", "national-security"]
         }
       ]
     },
     {
       "date": "2026-12-04",
       "file": "2026-12/2026-12-04.html",
-      "summary": "Rubio tells NATO allies in Brussels that Russia is not serious about a Ukraine peace deal, contradicting statements by Trump's envoys. France and the UK host a ministerial conference in Paris to tighten sanctions on Russia's shadow fleet. Three tankers strike mines in the Strait of Hormuz as Iran widens operations on day 13. Nepal officially declares 3,915 flood victims dead, pushing the total toll above 5,300.",
+      "summary": "Rubio tells NATO allies in Brussels that Russia is not serious about ending the war in Ukraine, contradicting statements by Trump's envoys. France and the United Kingdom host a ministerial conference in Paris to tighten sanctions on Russia's shadow fleet. Three tankers strike mines in the Strait of Hormuz as Iran's Revolutionary Guard widens its operations on day 13. Nepal officially declares nearly 4,000 flood victims dead, pushing the total toll above 5,300.",
       "stories": [
         {
           "headline": "Rubio tells NATO allies Russia is not serious about a Ukraine peace deal.",
           "file": "2026-12/2026-12-04/rubio-nato.html",
-          "tags": ["ukraine", "russia", "nato", "united-states", "diplomacy", "marco-rubio", "peace-talks", "brussels"]
+          "tags": ["nato", "usa", "ukraine", "russia", "diplomacy", "trump", "rubio"]
         },
         {
           "headline": "Three tankers strike mines in the Strait of Hormuz. Iran widens operations. Day 13.",
           "file": "2026-12/2026-12-04/hormuz-day13.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy", "irgc"]
+          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy"]
         },
         {
           "headline": "France and the UK host a conference in Paris to crack down on Russia's shadow fleet.",
           "file": "2026-12/2026-12-04/paris-shadow-fleet.html",
-          "tags": ["russia", "sanctions", "france", "uk", "ukraine", "shadow-fleet", "oil", "diplomacy", "europe"]
+          "tags": ["russia", "europe", "sanctions", "shipping", "france", "uk", "ukraine", "nato"]
         },
         {
           "headline": "Nepal declares nearly 4,000 flood victims officially dead. Total toll exceeds 5,300.",
           "file": "2026-12/2026-12-04/nepal-floods.html",
-          "tags": ["nepal", "floods", "humanitarian", "natural-disaster", "tibet", "asia"]
+          "tags": ["nepal", "tibet", "floods", "humanitarian", "disaster", "climate"]
         }
       ]
     },
