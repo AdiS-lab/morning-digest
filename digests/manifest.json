@@ -6,6 +6,38 @@
   ],
   "digests": [
     {
+      "date": "2026-12-08",
+      "file": "2026-12/2026-12-08.html",
+      "summary": "CIA Director Ratcliffe says the U.S. naval blockade will leave Iran with no oil income by the end of December. Israel's Knesset prepares for a confidence vote on Eisenkot's new government by Friday. President Trump threatens to withdraw U.S. troops and suspend Ukraine aid if Congress does not avert a government shutdown. Pakistan strikes targets in Afghanistan after an attack on the Reko Diq mining project. AfD's Ulrich Siegmund is elected premier of Saxony-Anhalt, the first far-right state leader in Germany since World War II.",
+      "stories": [
+        {
+          "headline": "CIA says naval blockade will cut Iran's oil income to zero by December's end. Day 17.",
+          "file": "2026-12/2026-12-08/hormuz-day17.html",
+          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy", "usa", "cia"]
+        },
+        {
+          "headline": "Knesset to vote on Eisenkot government by Friday. Minority coalition depends on Arab outside support.",
+          "file": "2026-12/2026-12-08/eisenkot-knesset.html",
+          "tags": ["israel", "eisenkot", "netanyahu", "coalition", "government", "middle-east", "knesset"]
+        },
+        {
+          "headline": "Trump threatens to withdraw troops and cut Ukraine aid if Congress does not prevent a shutdown.",
+          "file": "2026-12/2026-12-08/trump-shutdown-ukraine.html",
+          "tags": ["usa", "trump", "ukraine", "congress", "military", "hegseth", "shutdown"]
+        },
+        {
+          "headline": "Pakistan strikes Afghanistan after attack on Reko Diq mine. Kabul says three security personnel killed.",
+          "file": "2026-12/2026-12-08/pakistan-afghanistan.html",
+          "tags": ["pakistan", "afghanistan", "military", "mining", "barrick", "balochistan", "terrorism"]
+        },
+        {
+          "headline": "AfD's Ulrich Siegmund elected premier of Saxony-Anhalt, first far-right state leader in Germany since 1945.",
+          "file": "2026-12/2026-12-08/afd-saxony.html",
+          "tags": ["germany", "afd", "saxony-anhalt", "far-right", "politics", "europe"]
+        }
+      ]
+    },
+    {
       "date": "2026-12-07",
       "file": "2026-12/2026-12-07.html",
       "summary": "Five commercial tankers strike Iranian naval mines and catch fire in the Strait of Hormuz on day 16 of the blockade. Iran offers a two-day roadmap to reopen the strait. Israeli opposition leader Gadi Eisenkot announces he has formed a coalition government to replace Benjamin Netanyahu, pending a Knesset confidence vote. The U.S. Army executes Fort Hood shooter Nidal Hasan by firing squad, the first military execution in the United States since 1961. Ocean Infinity resumes its search for missing Malaysia Airlines Flight MH370 in the southern Indian Ocean.",
