@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AfD's Ulrich Siegmund elected premier of Saxony-Anhalt - December 8, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../2026-12-08.html">back to December 8</a> · <a href="../../index.html">home</a></p>
+
+<h1>AfD's Ulrich Siegmund elected premier of Saxony-Anhalt, first far-right state leader in Germany since 1945.</h1>
+
+<h2>The election and its significance</h2>
+
+<p>The Saxony-Anhalt state parliament elected AfD candidate Ulrich Siegmund as premier on Tuesday, completing the transition of power after the AfD's strong showing in September's state elections. Siegmund won the vote 48 to 43 with five abstentions. He is the first far-right politician to lead a German state since the Nazi era. The last comparable case was 1932, when the NSDAP took control of the old state of Anhalt, now part of Saxony-Anhalt. Protests were held outside the state parliament in Magdeburg, with several hundred demonstrators gathering in cold rain.</p>
+
+<p>The AfD won 36.4 percent of the vote in September, its best result in any German state election. It formed a governing coalition with two smaller conservative parties that together hold enough seats for a slim majority. The result marks a new threshold in the AfD's rise: from protest movement in the 2010s, to major opposition party, to governing party at the state level.</p>
+
+<canvas id="vbar-chart" width="580" height="290" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('vbar-chart');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 580, H = 290;
+  const pad = { top: 30, right: 30, bottom: 65, left: 55 };
+
+  // AfD vote share in selected German state elections (approximate)
+  const data = [
+    { label: 'Saxony\n2019',       val: 27.5 },
+    { label: 'Brandenburg\n2019',  val: 23.5 },
+    { label: 'Thuringia\n2019',    val: 23.4 },
+    { label: 'Saxony-A.\n2021',    val: 20.8 },
+    { label: 'Thuringia\n2024',    val: 32.8 },
+    { label: 'Saxony\n2024',       val: 30.6 },
+    { label: 'Saxony-A.\n2026',    val: 36.4, highlight: true },
+  ];
+
+  const maxVal = 42;
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+  const spacing = plotW / data.length;
+  const barW = spacing - 14;
+
+  // Axes
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+
+  // Grid
+  [10, 20, 30, 40].forEach(v => {
+    const y = H - pad.bottom - (v / maxVal) * plotH;
+    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#666';
+    ctx.textAlign = 'right';
+    ctx.fillText(v + '%', pad.left - 5, y + 4);
+  });
+
+  // Y axis label
+  ctx.save();
+  ctx.translate(13, H / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#333';
+  ctx.textAlign = 'center';
+  ctx.fillText('AfD vote share (%)', 0, 0);
+  ctx.restore();
+
+  data.forEach((d, i) => {
+    const x = pad.left + i * spacing + 7;
+    const bh = (d.val / maxVal) * plotH;
+    const y = H - pad.bottom - bh;
+
+    rc.rectangle(x, y, barW, bh, {
+      fill: d.highlight ? '#c33' : 'rgba(0,0,0,0.18)',
+      fillStyle: 'solid',
+      stroke: d.highlight ? '#a22' : '#333',
+      roughness: 0.6,
+    });
+
+    ctx.font = d.highlight ? 'bold 11px serif' : '10px serif';
+    ctx.fillStyle = d.highlight ? '#c33' : '#555';
+    ctx.textAlign = 'center';
+    ctx.fillText(d.val + '%', x + barW / 2, y - 5);
+
+    const lns = d.label.split('\n');
+    ctx.font = '10px serif';
+    ctx.fillStyle = d.highlight ? '#333' : '#555';
+    ctx.fillText(lns[0], x + barW / 2, H - pad.bottom + 15);
+    if (lns[1]) ctx.fillText(lns[1], x + barW / 2, H - pad.bottom + 27);
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('AfD vote share in selected eastern German state elections, 2019-2026.', pad.left, H - 6);
+})();
+</script>
+
+<h2>The coalition in Saxony-Anhalt</h2>
+
+<p>The AfD formed its coalition with two smaller parties: the Free Voters (Freie Wahler) and a local conservative grouping. Together the three parties hold 51 of the 97 seats in the Saxony-Anhalt state parliament. No major German party agreed to govern with the AfD at the state level before this arrangement. The CDU and SPD both refused. The Free Voters drew strong criticism from their national leadership for agreeing to enter government with the AfD.</p>
+
+<p>Siegmund named economic development, cuts to migration into Saxony-Anhalt, and stricter law enforcement as his government's priorities. His agenda aligns with AfD national positions but stops short of some of the more radical positions the party has articulated at the federal level. Federal leaders from the CDU and SPD condemned the outcome. Germany's domestic intelligence service, the BfV, has classified the AfD as a suspected extremist organization and monitors its activities.</p>
+
+<canvas id="seat-map" width="460" height="380" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('seat-map');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+
+  // Saxony-Anhalt state parliament: 97 seats
+  // AfD 35, Free Voters 9, Local conservatives 7 = coalition 51
+  // CDU 24, SPD 15, Greens 4, Left 3 = opposition 46
+  const cols = 11;
+  const totalSeats = 97;
+  const cellW = 28, cellH = 28, gap = 4;
+  const startX = 30, startY = 25;
+
+  // Seat blocks: 35 AfD (dark red), 9 Free Voters (orange), 7 coalition conservative (tan)
+  // 24 CDU (dark gray), 15 SPD (medium gray), 4 Greens (light), 3 Left (light)
+  const groups = [
+    { n: 35, fill: '#c33',              stroke: '#a22',  label: 'AfD  35' },
+    { n: 9,  fill: '#d47000',           stroke: '#b05800', label: 'Free Voters  9' },
+    { n: 7,  fill: 'rgba(0,0,0,0.35)', stroke: '#555',  label: 'Coalition conservatives  7' },
+    { n: 24, fill: 'rgba(0,0,0,0.18)', stroke: '#888',  label: 'CDU  24' },
+    { n: 15, fill: 'rgba(0,0,0,0.12)', stroke: '#aaa',  label: 'SPD  15' },
+    { n: 7,  fill: 'rgba(0,0,0,0.07)', stroke: '#bbb',  label: 'Other  7' },
+  ];
+
+  let idx = 0;
+  groups.forEach(g => {
+    for (let k = 0; k < g.n; k++) {
+      const row = Math.floor(idx / cols);
+      const col = idx % cols;
+      const x = startX + col * (cellW + gap);
+      const y = startY + row * (cellH + gap);
+      rc.rectangle(x, y, cellW, cellH, { fill: g.fill, fillStyle: 'solid', stroke: g.stroke, roughness: 0.5 });
+      idx++;
+    }
+  });
+
+  // Legend — two columns
+  const rows2 = Math.ceil(idx / cols);
+  const legendStartY = startY + rows2 * (cellH + gap) + 16;
+  const left1 = startX;
+  const left2 = startX + 230;
+
+  const legendItems = [
+    { fill: '#c33',              stroke: '#a22',    label: 'AfD  35' },
+    { fill: '#d47000',           stroke: '#b05800', label: 'Free Voters  9' },
+    { fill: 'rgba(0,0,0,0.35)', stroke: '#555',    label: 'Coalition conservatives  7' },
+    { fill: 'rgba(0,0,0,0.18)', stroke: '#888',    label: 'CDU  24' },
+    { fill: 'rgba(0,0,0,0.12)', stroke: '#aaa',    label: 'SPD  15' },
+    { fill: 'rgba(0,0,0,0.07)', stroke: '#bbb',    label: 'Other  7' },
+  ];
+
+  legendItems.forEach((item, i) => {
+    const col = i < 3 ? 0 : 1;
+    const row = i % 3;
+    const lx = col === 0 ? left1 : left2;
+    const ly = legendStartY + row * 20;
+    rc.rectangle(lx, ly, 13, 13, { fill: item.fill, fillStyle: 'solid', stroke: item.stroke, roughness: 0.5 });
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'left';
+    ctx.fillText(item.label, lx + 18, ly + 10);
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Saxony-Anhalt state parliament (97 seats). Coalition majority: 51.', startX, legendStartY + 80);
+})();
+</script>
+
+<h2>National implications</h2>
+
+<p>The result puts additional pressure on Germany's federal parties ahead of the September 2027 federal elections. The AfD has been polling between 20 and 24 percent nationally for most of 2026. No major federal party has agreed to govern with the AfD, and the CDU's national leadership reiterated that position on Tuesday. But the Saxony-Anhalt result shows that the firewall can be broken at the state level by smaller parties willing to accept the AfD as a coalition partner.</p>
+
+<p>Germany's Federal Office for the Protection of the Constitution, which classifies the AfD as a suspected extremist organization, has been building a case for a possible party ban for two years. Legal experts said a ban application to the Federal Constitutional Court remained possible but unlikely before the federal elections. The EU's monitoring office said it was watching the Saxony-Anhalt result closely as a signal for the broader European far-right.</p>
+
+<p><a href="https://www.reuters.com/world/europe/" target="_blank">Reuters: Europe coverage</a></p>
+
+<p><a href="../2026-12-08.html">back to December 8</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from AP, Reuters, BBC, Deutsche Welle. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

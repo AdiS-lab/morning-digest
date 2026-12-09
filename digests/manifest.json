@@ -6,6 +6,38 @@
   ],
   "digests": [
     {
+      "date": "2026-12-09",
+      "file": "2026-12/2026-12-09.html",
+      "summary": "Houthi forces strike Kingdom Tower in Riyadh, injuring 13. The Knesset sets a confidence vote on the Eisenkot government for Thursday. The House passes a stopgap spending bill as the Senate pursues a different approach ahead of Friday's shutdown deadline. Iran's last oil outside the blockade is nearly exhausted. The Supreme Court hears arguments on the Trump administration's third-country deportation policy.",
+      "stories": [
+        {
+          "headline": "Iran fires on shipping as last oil outside blockade nears exhaustion. Day 18.",
+          "file": "2026-12/2026-12-09/hormuz-day18.html",
+          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy", "usa", "treasury"]
+        },
+        {
+          "headline": "Knesset sets confidence vote on Eisenkot government for Thursday. Coalition still uncertain.",
+          "file": "2026-12/2026-12-09/eisenkot-vote.html",
+          "tags": ["israel", "eisenkot", "netanyahu", "coalition", "knesset", "middle-east", "government"]
+        },
+        {
+          "headline": "House passes stopgap spending bill 344 to 74. Senate on a different path. Shutdown deadline Friday midnight.",
+          "file": "2026-12/2026-12-09/house-stopgap.html",
+          "tags": ["usa", "trump", "ukraine", "congress", "shutdown", "military", "hegseth"]
+        },
+        {
+          "headline": "Houthi missile hits Kingdom Tower in Riyadh. Thirteen injured.",
+          "file": "2026-12/2026-12-09/houthi-riyadh.html",
+          "tags": ["houthi", "saudi-arabia", "yemen", "middle-east", "missile", "riyadh", "iran"]
+        },
+        {
+          "headline": "Supreme Court hears arguments on Trump's third-country deportation policy. Ruling expected by June.",
+          "file": "2026-12/2026-12-09/scotus-deportations.html",
+          "tags": ["usa", "supreme-court", "immigration", "trump", "deportation", "law"]
+        }
+      ]
+    },
+    {
       "date": "2026-12-08",
       "file": "2026-12/2026-12-08.html",
       "summary": "CIA Director Ratcliffe says the U.S. naval blockade will leave Iran with no oil income by the end of December. Israel's Knesset prepares for a confidence vote on Eisenkot's new government by Friday. President Trump threatens to withdraw U.S. troops and suspend Ukraine aid if Congress does not avert a government shutdown. Pakistan strikes targets in Afghanistan after an attack on the Reko Diq mining project. AfD's Ulrich Siegmund is elected premier of Saxony-Anhalt, the first far-right state leader in Germany since World War II.",
