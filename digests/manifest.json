@@ -338,6 +338,38 @@
       ]
     },
     {
+      "date": "2026-11-28",
+      "file": "2026-11/2026-11-28.html",
+      "summary": "Iran's army chief says the Strait of Hormuz will stay closed until Washington lifts its blockade, as a tanker hits a mine on Day 7. Russia fires 162 drones at Ukraine in one of the war's largest overnight barrages as the country marks the 93rd anniversary of the Holodomor. Spain enters its day of reflection before Sunday's snap general election with the PP holding a narrow lead. Nvidia CEO Jensen Huang's closed-door House session is set for around December 1 and his public Senate Banking Committee hearing for December 3. Estonia announces it will close all five road border crossings with Russia on December 1, citing a GRU-linked arson attempt on a drone manufacturer.",
+      "stories": [
+        {
+          "headline": "Iran's army chief says Hormuz stays closed until blockade ends. Tanker hits mine east of strait. Day 7.",
+          "file": "2026-11/2026-11-28/hormuz-day7.html",
+          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy", "usa"]
+        },
+        {
+          "headline": "Russia fires 162 drones at Ukraine on Holodomor Remembrance Day. At least 10 killed. Ukraine strikes Moscow region.",
+          "file": "2026-11/2026-11-28/ukraine-holodomor.html",
+          "tags": ["ukraine", "russia", "war", "military", "drones", "holodomor", "history", "zelensky", "kyiv"]
+        },
+        {
+          "headline": "Spain observes day of reflection before Sunday's snap election. PP leads in final polls.",
+          "file": "2026-11/2026-11-28/spain-election.html",
+          "tags": ["spain", "europe", "elections", "politics", "pp", "vox", "far-right", "feijoo", "sanchez"]
+        },
+        {
+          "headline": "Nvidia investors track what to watch at Huang's Senate hearing. S&P considers a credit cut on key-man risk.",
+          "file": "2026-11/2026-11-28/huang-senate.html",
+          "tags": ["nvidia", "china", "technology", "congress", "espionage", "jensen-huang", "senate", "export-controls"]
+        },
+        {
+          "headline": "Estonia to close all five road border crossings with Russia on December 1. Cites GRU-linked drone factory arson.",
+          "file": "2026-11/2026-11-28/estonia-russia-border.html",
+          "tags": ["estonia", "russia", "europe", "nato", "sabotage", "border", "hybrid-warfare", "gru"]
+        }
+      ]
+    },
+    {
       "date": "2026-11-05",
       "file": "2026-11/2026-11-05.html",
       "summary": "Election day and its immediate aftermath.",

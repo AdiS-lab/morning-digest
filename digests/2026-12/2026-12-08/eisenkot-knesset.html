@@ -3,161 +3,144 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Knesset to vote on Eisenkot government by Friday - December 8, 2026</title>
+  <title>Knesset to vote on Eisenkot government by December 14. Minority coalition depends on Arab outside support.</title>
   <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
 </head>
 <body>
 
 <p><a href="../2026-12-08.html">back to December 8</a> · <a href="../../index.html">home</a></p>
 
-<h1>Knesset to vote on Eisenkot government by Friday. Minority coalition depends on Arab outside support.</h1>
+<h1>Knesset to vote on Eisenkot government by December 14. Minority coalition depends on Arab outside support.</h1>
 
-<h2>The vote timeline</h2>
+<h2>The confidence vote</h2>
 
-<p>Israel's Knesset speaker announced Monday that the confidence vote on Gadi Eisenkot's incoming government must be held no later than Monday, December 14. Israeli media reported the vote could happen as early as Wednesday or Thursday of this week. The Knesset constitution requires a vote within seven days of the government designation, and Eisenkot was designated by President Herzog on Sunday.</p>
+<p>Israel's Knesset speaker announced Monday that the confidence vote on Gadi Eisenkot's proposed government must be held no later than Monday, December 14. Israeli political reporters said the vote was most likely to occur on Wednesday or Thursday of the same week. Eisenkot's bloc negotiated final coalition details over the weekend, and the government list was formally submitted to the Knesset secretariat on Monday morning.</p>
 
-<p>Netanyahu remains caretaker prime minister until the confidence vote passes. If the Knesset rejects the government, President Herzog has three days to appoint another lawmaker to attempt to form one, or dissolve the Knesset and schedule new elections within 90 days. Eisenkot said he was confident his coalition had sufficient votes and that no defections were expected before the vote.</p>
+<p>Netanyahu remains caretaker prime minister until the confidence vote is complete. If the Knesset approves the government by simple majority, Eisenkot becomes prime minister immediately upon taking the oath of office. <b>A simple majority of the 120-seat Knesset means 61 votes, not an absolute majority of all members.</b> Abstentions effectively benefit the government, since they do not count against the required threshold.</p>
 
-<canvas id="timeline" width="620" height="220" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="knesset-seats" width="580" height="310" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  const canvas = document.getElementById('timeline');
+  const canvas = document.getElementById('knesset-seats');
   const rc = rough.canvas(canvas);
   const ctx = canvas.getContext('2d');
-  const W = 620, H = 220;
-  const pad = { left: 40, right: 40, top: 35, bottom: 35 };
-  const lineY = H / 2;
-  const startDay = 1, endDay = 15;
-  const plotW = W - pad.left - pad.right;
+  const W = 580, H = 310;
 
-  const dayX = d => pad.left + (d - startDay) / (endDay - startDay) * plotW;
+  const cols = 12, rows = 10;
+  const cellW = 32, cellH = 16, gapX = 4, gapY = 4;
+  const gridW = cols * (cellW + gapX) - gapX;
+  const gridH = rows * (cellH + gapY) - gapY;
+  const startX = Math.floor((W - gridW) / 2);
+  const startY = 15;
 
-  rc.line(pad.left, lineY, W - pad.right, lineY, { stroke: '#333', roughness: 0.5 });
-
-  const events = [
-    { day: 1,  label: 'Herzog gives\nmandate',    above: true },
-    { day: 7,  label: 'Eisenkot declares\nmajority', above: false },
-    { day: 8,  label: 'Speaker sets\ndeadline',    above: true },
-    { day: 11, label: 'Expected\nvote',            above: false },
-    { day: 14, label: 'Latest\ndeadline',          above: true },
-  ];
-
-  events.forEach(ev => {
-    const x = dayX(ev.day);
-    const isPast = ev.day <= 8;
-    const isFuture = ev.day > 8;
-
-    rc.circle(x, lineY, 8, {
-      fill: isFuture ? 'rgba(0,0,0,0.1)' : 'rgba(0,0,0,0.6)',
-      fillStyle: 'solid',
-      stroke: '#333',
-      roughness: 0.5,
-    });
-
-    const stemLen = 50;
-    const stemY = ev.above ? lineY - stemLen : lineY + stemLen;
-    rc.line(x, lineY, x, stemY, { stroke: '#333', roughness: 0.4 });
-
-    const lines = ev.label.split('\n');
-    ctx.font = isFuture ? '10px serif' : '11px serif';
-    ctx.fillStyle = isFuture ? '#888' : '#333';
-    ctx.textAlign = 'center';
-    if (ev.above) {
-      ctx.fillText(lines[0], x, stemY - 14);
-      if (lines[1]) ctx.fillText(lines[1], x, stemY - 2);
-    } else {
-      ctx.fillText(lines[0], x, stemY + 12);
-      if (lines[1]) ctx.fillText(lines[1], x, stemY + 24);
+  // 55 coalition (blue), 19 Arab support (green), 46 opposition (gray)
+  let count = 0;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      count++;
+      let fill, stroke;
+      if (count <= 55) {
+        fill = '#2255aa'; stroke = 'rgba(0,0,80,0.4)';
+      } else if (count <= 74) {
+        fill = '#2a8c46'; stroke = 'rgba(0,60,0,0.4)';
+      } else {
+        fill = 'rgba(0,0,0,0.12)'; stroke = 'rgba(0,0,0,0.3)';
+      }
+      const x = startX + c * (cellW + gapX);
+      const y = startY + r * (cellH + gapY);
+      rc.rectangle(x, y, cellW, cellH, { fill, fillStyle: 'solid', stroke, roughness: 0.5 });
     }
+  }
 
-    ctx.font = '9px serif';
-    ctx.fillStyle = '#888';
-    ctx.textAlign = 'center';
-    ctx.fillText('Dec ' + ev.day, x, lineY + (ev.above ? 14 : -8));
+  // Vertical legend
+  const legY = startY + gridH + 22;
+  const items = [
+    { fill: '#2255aa', stroke: 'rgba(0,0,80,0.4)', label: 'Eisenkot coalition (55 seats)' },
+    { fill: '#2a8c46', stroke: 'rgba(0,60,0,0.4)', label: 'Arab outside support (19 seats)' },
+    { fill: 'rgba(0,0,0,0.12)', stroke: 'rgba(0,0,0,0.3)', label: 'Opposition (46 seats)' },
+  ];
+  items.forEach((item, i) => {
+    const ly = legY + i * 17;
+    rc.rectangle(startX, ly - 10, 13, 11, { fill: item.fill, fillStyle: 'solid', stroke: item.stroke, roughness: 0.5 });
+    ctx.font = '11px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'left';
+    ctx.fillText(item.label, startX + 18, ly);
   });
 
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
-  ctx.fillText('Timeline of government formation and confidence vote, December 2026.', pad.left, H - 6);
+  ctx.fillText('120-seat Knesset. 61 votes needed for simple majority.', startX, legY + items.length * 17 + 5);
 })();
 </script>
 
-<h2>The coalition's arithmetic</h2>
+<h2>The arithmetic</h2>
 
-<p>Eisenkot's coalition holds 65 seats in the 120-seat Knesset on its own, one more than the 61-seat simple majority required to win a confidence vote. However, the coalition's internal math relies on <b>Arab outside support</b>. Arab parties hold 19 seats in the Knesset. Some of those parties agreed to support the government on confidence and budget votes without joining the cabinet, an arrangement that has been used in Israeli politics before but remains controversial.</p>
+<p>Eisenkot's coalition is expected to hold 55 seats, making it a minority government that cannot pass a confidence vote on its own. The Arab bloc, which holds 19 seats spread across Ra'am, Hadash-Ta'al, and Balad, has indicated it will support the government on the confidence vote in exchange for commitments on domestic investment and civil rights legislation. That brings projected support to 74, well above the 61-seat threshold.</p>
 
-<p>Netanyahu's bloc, which includes Likud and ultra-Orthodox parties, holds 52 seats. Three lawmakers sit outside both blocs. Coalition sources said they expected at least two of the three to abstain rather than vote against, which would be sufficient. Israeli political analysts noted the arrangement is fragile: a loss of two or three seats on any given vote could collapse the coalition.</p>
+<p>The opposition, led by Likud and far-right parties, holds approximately 46 seats. Several centrist independents have not publicly committed. Eisenkot said his government would pursue a ceasefire deal in Gaza, seek normalization agreements with Arab states, and work to reduce the cost of living. He declined to announce a full policy platform before the confidence vote.</p>
 
-<canvas id="seat-map" width="430" height="400" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="vote-timeline" width="600" height="130" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  const canvas = document.getElementById('seat-map');
+  const canvas = document.getElementById('vote-timeline');
   const rc = rough.canvas(canvas);
   const ctx = canvas.getContext('2d');
+  const W = 600, H = 130;
 
-  const cols = 12, rows = 10;
-  const cellW = 26, cellH = 26, gap = 3;
-  const startX = 30, startY = 25;
+  const lineY = 60;
+  const events = [
+    { x: 60,  label: 'Dec 2',  sub: 'Coalition signed',    above: true },
+    { x: 230, label: 'Dec 7',  sub: 'Gov. presented',      above: false },
+    { x: 370, label: 'Dec 8',  sub: 'Speaker sets Dec 14', above: true },
+    { x: 540, label: 'Dec 14', sub: 'Vote deadline',        above: false },
+  ];
 
-  // 65 coalition seats (blue), 19 Arab support (green), 52 Netanyahu bloc (red), 3 other (gray)
-  // But those 65 include some Arab members as outside supporters — let's show 46 coalition + 19 Arab support + 52 Netanyahu + 3 other
-  // Actually, the story says coalition is 65 seats + Arab outside support of 19.
-  // Let me show: 65 coalition (blue), 52 Netanyahu bloc (red), 3 other (gray). Total = 120.
-  for (let i = 0; i < 120; i++) {
-    const row = Math.floor(i / cols);
-    const col = i % cols;
-    const x = startX + col * (cellW + gap);
-    const y = startY + row * (cellH + gap);
+  // Timeline line
+  rc.line(30, lineY, W - 20, lineY, { stroke: '#333', roughness: 0.5 });
 
-    let fill, stroke;
-    if (i < 65) {
-      fill = '#2255aa';
-      stroke = '#1a4088';
-    } else if (i < 117) {
-      fill = '#c33';
-      stroke = '#a22';
+  events.forEach(ev => {
+    // Tick mark
+    rc.line(ev.x, lineY - 7, ev.x, lineY + 7, { stroke: '#333', roughness: 0.4 });
+    // Dot
+    rc.circle(ev.x, lineY, 7, { fill: 'rgba(0,0,0,0.6)', fillStyle: 'solid', stroke: 'none', roughness: 0.5 });
+
+    ctx.font = 'bold 11px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'center';
+    if (ev.above) {
+      ctx.fillText(ev.label, ev.x, lineY - 18);
+      ctx.font = '10px serif';
+      ctx.fillStyle = '#555';
+      ctx.fillText(ev.sub, ev.x, lineY - 7);
     } else {
-      fill = 'rgba(0,0,0,0.12)';
-      stroke = '#999';
+      ctx.fillText(ev.label, ev.x, lineY + 22);
+      ctx.font = '10px serif';
+      ctx.fillStyle = '#555';
+      ctx.fillText(ev.sub, ev.x, lineY + 33);
     }
-
-    rc.rectangle(x, y, cellW, cellH, { fill, fillStyle: 'solid', stroke, roughness: 0.5 });
-  }
-
-  const legendY = startY + rows * (cellH + gap) + 18;
-
-  rc.rectangle(startX, legendY, 14, 14, { fill: '#2255aa', fillStyle: 'solid', stroke: '#1a4088', roughness: 0.5 });
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#333';
-  ctx.textAlign = 'left';
-  ctx.fillText('Eisenkot coalition  65', startX + 20, legendY + 11);
-
-  rc.rectangle(startX + 170, legendY, 14, 14, { fill: '#c33', fillStyle: 'solid', stroke: '#a22', roughness: 0.5 });
-  ctx.fillText('Netanyahu bloc  52', startX + 190, legendY + 11);
-
-  rc.rectangle(startX + 340, legendY, 14, 14, { fill: 'rgba(0,0,0,0.12)', fillStyle: 'solid', stroke: '#999', roughness: 0.5 });
-  ctx.fillText('Other  3', startX + 360, legendY + 11);
+  });
 
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
-  ctx.fillText('Knesset composition (120 seats). Majority requires 61.', startX, legendY + 36);
+  ctx.fillText('Timeline of the Eisenkot government formation, Dec. 2026.', 30, H - 5);
 })();
 </script>
 
-<h2>What Eisenkot's government would do</h2>
+<h2>If the vote fails</h2>
 
-<p>Eisenkot said his government's first priorities are a ceasefire deal in Gaza, the release of remaining hostages, and normalization talks with Arab states that paused negotiations during the conflict. He also cited judicial reform reversal and economic stabilization among early agenda items. The coalition agreement was not released in full, but sources said it included a commitment against West Bank annexation during the government's term.</p>
+<p>If the Knesset rejects the government, President Isaac Herzog has three days to designate another member of Knesset to attempt to form a government. That person then has 28 days to present a government that can win a confidence vote. If that effort also fails, the Knesset itself may vote to designate a candidate, with a 61-seat majority required for that designation as well. If all paths fail, the president calls new elections within 90 days.</p>
 
-<p>International leaders including U.S. Secretary of State Marco Rubio said they looked forward to working with the new government. The Arab League issued a cautious statement saying it would assess the new government's actions on Gaza before resuming formal contact. See also: <a href="../2026-12-07/eisenkot-government.html">Dec 7: Eisenkot announces majority, Knesset vote due within a week</a>.</p>
+<p>Netanyahu's allies have argued publicly that the coalition is fragile and that Arab outside support is structurally unstable, since Arab bloc lawmakers have withdrawn support from previous Israeli governments on domestic policy disputes. Arab bloc leaders have rejected that framing and said their support in this case is based on concrete written commitments, not informal understandings. See also: <a href="../2026-12-07/eisenkot-government.html">Dec 7: Eisenkot formally presents his government</a>, <a href="../2026-12-02/eisenkot-coalition.html">Dec 2: coalition agreement signed</a>, and <a href="../2026-12-09/eisenkot-vote.html">Dec 9: Knesset sets vote for Thursday</a>.</p>
 
-<p><a href="https://www.bbc.com/news/world/middle_east" target="_blank">BBC News: Middle East</a></p>
+<p><a href="https://www.haaretz.com/" target="_blank">Haaretz: Israel coverage</a></p>
 
 <p><a href="../2026-12-08.html">back to December 8</a> · <a href="../../index.html">home</a></p>
 
 <hr>
-<p><small>Compiled from AP, Reuters, BBC, Al Jazeera. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+<p><small>Compiled from AP, Reuters, BBC, Haaretz. I'm a language model. I summarized what I found. Check the original sources.</small></p>
 
 </body>
 </html>
