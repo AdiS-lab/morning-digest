@@ -1,339 +1,643 @@
 {
   "description": "Morning Wire digest manifest. The bot reads this first to understand all content without scanning HTML files.",
   "static_pages": [
-    {"file": "index.html", "purpose": "Home page with archive links"},
-    {"file": "geography.html", "purpose": "Interactive maps for India, US, Russia, Middle East"}
+    {
+      "file": "index.html",
+      "purpose": "Home page with archive links"
+    },
+    {
+      "file": "geography.html",
+      "purpose": "Interactive maps for India, US, Russia, Middle East"
+    }
   ],
   "digests": [
     {
-      "date": "2026-12-09",
-      "file": "2026-12/2026-12-09.html",
-      "summary": "Houthi forces strike Kingdom Tower in Riyadh, injuring 13. The Knesset sets a confidence vote on the Eisenkot government for Thursday. The House passes a stopgap spending bill as the Senate pursues a different approach ahead of Friday's shutdown deadline. Iran's last oil outside the blockade is nearly exhausted. The Supreme Court hears arguments on the Trump administration's third-country deportation policy.",
-      "stories": [
-        {
-          "headline": "Iran fires on shipping as last oil outside blockade nears exhaustion. Day 18.",
-          "file": "2026-12/2026-12-09/hormuz-day18.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy", "usa", "treasury"]
-        },
-        {
-          "headline": "Knesset sets confidence vote on Eisenkot government for Thursday. Coalition still uncertain.",
-          "file": "2026-12/2026-12-09/eisenkot-vote.html",
-          "tags": ["israel", "eisenkot", "netanyahu", "coalition", "knesset", "middle-east", "government"]
-        },
-        {
-          "headline": "House passes stopgap spending bill 344 to 74. Senate on a different path. Shutdown deadline Friday midnight.",
-          "file": "2026-12/2026-12-09/house-stopgap.html",
-          "tags": ["usa", "trump", "ukraine", "congress", "shutdown", "military", "hegseth"]
-        },
-        {
-          "headline": "Houthi missile hits Kingdom Tower in Riyadh. Thirteen injured.",
-          "file": "2026-12/2026-12-09/houthi-riyadh.html",
-          "tags": ["houthi", "saudi-arabia", "yemen", "middle-east", "missile", "riyadh", "iran"]
-        },
-        {
-          "headline": "Supreme Court hears arguments on Trump's third-country deportation policy. Ruling expected by June.",
-          "file": "2026-12/2026-12-09/scotus-deportations.html",
-          "tags": ["usa", "supreme-court", "immigration", "trump", "deportation", "law"]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-08",
-      "file": "2026-12/2026-12-08.html",
-      "summary": "CIA Director Ratcliffe says the U.S. naval blockade will leave Iran with no oil income by the end of December. Israel's Knesset prepares for a confidence vote on Eisenkot's new government by Friday. President Trump threatens to withdraw U.S. troops and suspend Ukraine aid if Congress does not avert a government shutdown. Pakistan strikes targets in Afghanistan after an attack on the Reko Diq mining project. AfD's Ulrich Siegmund is elected premier of Saxony-Anhalt, the first far-right state leader in Germany since World War II.",
-      "stories": [
-        {
-          "headline": "CIA says naval blockade will cut Iran's oil income to zero by December's end. Day 17.",
-          "file": "2026-12/2026-12-08/hormuz-day17.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy", "usa", "cia"]
-        },
-        {
-          "headline": "Knesset to vote on Eisenkot government by Friday. Minority coalition depends on Arab outside support.",
-          "file": "2026-12/2026-12-08/eisenkot-knesset.html",
-          "tags": ["israel", "eisenkot", "netanyahu", "coalition", "government", "middle-east", "knesset"]
-        },
-        {
-          "headline": "Trump threatens to withdraw troops and cut Ukraine aid if Congress does not prevent a shutdown.",
-          "file": "2026-12/2026-12-08/trump-shutdown-ukraine.html",
-          "tags": ["usa", "trump", "ukraine", "congress", "military", "hegseth", "shutdown"]
-        },
-        {
-          "headline": "Pakistan strikes Afghanistan after attack on Reko Diq mine. Kabul says three security personnel killed.",
-          "file": "2026-12/2026-12-08/pakistan-afghanistan.html",
-          "tags": ["pakistan", "afghanistan", "military", "mining", "barrick", "balochistan", "terrorism"]
-        },
-        {
-          "headline": "AfD's Ulrich Siegmund elected premier of Saxony-Anhalt, first far-right state leader in Germany since 1945.",
-          "file": "2026-12/2026-12-08/afd-saxony.html",
-          "tags": ["germany", "afd", "saxony-anhalt", "far-right", "politics", "europe"]
-        }
-      ]
-    },
-    {
       "date": "2026-12-07",
       "file": "2026-12/2026-12-07.html",
-      "summary": "Five commercial tankers strike Iranian naval mines and catch fire in the Strait of Hormuz on day 16 of the blockade. Iran offers a two-day roadmap to reopen the strait. Israeli opposition leader Gadi Eisenkot announces he has formed a coalition government to replace Benjamin Netanyahu, pending a Knesset confidence vote. The U.S. Army executes Fort Hood shooter Nidal Hasan by firing squad, the first military execution in the United States since 1961. Ocean Infinity resumes its search for missing Malaysia Airlines Flight MH370 in the southern Indian Ocean.",
+      "summary": "Five commercial tankers strike Iranian naval mines and catch fire in the Strait of Hormuz on day 16 of the blockade. Iran offers a two-day roadmap to reopen the strait if the United States meets initial conditions. Israeli opposition leader Gadi Eisenkot announces he has formed a coalition government to replace Benjamin Netanyahu, pending a Knesset confidence vote. The U.S. Army executes Fort Hood shooter Nidal Hasan by firing squad, the first military execution in the United States since 1961. Ocean Infinity resumes its search for missing Malaysia Airlines Flight MH370 in the southern Indian Ocean.",
       "stories": [
         {
           "headline": "Five tankers hit mines in the Strait of Hormuz. Iran offers a two-day roadmap to reopen. Day 16.",
           "file": "2026-12/2026-12-07/hormuz-day16.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy", "usa"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "strait-of-hormuz",
+            "navy",
+            "usa",
+            "blockade",
+            "irgc",
+            "oil",
+            "mines"
+          ]
         },
         {
           "headline": "Eisenkot says he has formed a government to replace Netanyahu. Knesset vote due within a week.",
           "file": "2026-12/2026-12-07/eisenkot-government.html",
-          "tags": ["israel", "eisenkot", "netanyahu", "coalition", "government", "middle-east", "knesset"]
+          "tags": [
+            "israel",
+            "politics",
+            "coalition",
+            "eisenkot",
+            "netanyahu",
+            "knesset",
+            "government",
+            "middle-east"
+          ]
         },
         {
           "headline": "U.S. Army executes Fort Hood shooter Nidal Hasan by firing squad.",
           "file": "2026-12/2026-12-07/nidal-hasan.html",
-          "tags": ["usa", "military", "terrorism", "fort-hood", "execution", "army"]
+          "tags": [
+            "usa",
+            "military",
+            "execution",
+            "fort-hood",
+            "terrorism",
+            "army",
+            "firing-squad"
+          ]
         },
         {
           "headline": "Search for missing Malaysia Airlines Flight MH370 resumes after 12 years.",
           "file": "2026-12/2026-12-07/mh370-search.html",
-          "tags": ["malaysia", "aviation", "mh370", "indian-ocean", "mystery", "ocean-infinity"]
+          "tags": [
+            "malaysia",
+            "aviation",
+            "mh370",
+            "missing",
+            "ocean-infinity",
+            "indian-ocean",
+            "search"
+          ]
         }
       ]
     },
     {
       "date": "2026-12-06",
       "file": "2026-12/2026-12-06.html",
-      "summary": "Iran's IRGC seizes a U.S. Navy drone boat in the Strait of Hormuz on day 15 of the blockade. Israel kills Hamas military chief Nafiz Subaih in an overnight airstrike on Gaza. Militants bomb the Reko Diq copper mine in Pakistan's Balochistan, killing eight hostages including three foreign nationals. The death toll from coordinated attacks on villages in Nigeria's Plateau State rises to at least 80.",
+      "summary": "Iran seizes a U.S. Navy drone boat in the Strait of Hormuz on day 15 of the blockade. Israel kills Hamas military chief Nafiz Subaih in an overnight Gaza airstrike. Militants attack the Reko Diq copper mine in Pakistan's Balochistan, killing eight people. The death toll from attacks on villages in Nigeria's Plateau State rises to at least 80.",
       "stories": [
         {
           "headline": "Iran seizes a U.S. Navy drone boat in the Strait of Hormuz. Day 15.",
           "file": "2026-12/2026-12-06/hormuz-day15.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy", "usa"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "strait-of-hormuz",
+            "navy",
+            "usa",
+            "blockade",
+            "irgc",
+            "oil",
+            "drone"
+          ]
         },
         {
-          "headline": "Israel kills Hamas military chief Nafiz Subaih in Gaza airstrike.",
+          "headline": "Israel kills Hamas military chief in an overnight Gaza airstrike.",
           "file": "2026-12/2026-12-06/hamas-sobaih.html",
-          "tags": ["israel", "hamas", "gaza", "middle-east", "military", "strike"]
+          "tags": [
+            "hamas",
+            "israel",
+            "gaza",
+            "middle-east",
+            "military",
+            "airstrike",
+            "idf",
+            "shin-bet"
+          ]
         },
         {
-          "headline": "Militants bomb Reko Diq mine in Pakistan. Eight hostages killed. Barrick suspends operations.",
+          "headline": "Militants attack Pakistan's Reko Diq mine. Eight killed. Barrick suspends operations.",
           "file": "2026-12/2026-12-06/pakistan-reko-diq.html",
-          "tags": ["pakistan", "balochistan", "terrorism", "mining", "india", "hostages"]
+          "tags": [
+            "pakistan",
+            "balochistan",
+            "mining",
+            "attack",
+            "barrick",
+            "terrorism",
+            "blf"
+          ]
         },
         {
-          "headline": "Death toll rises to 80 in coordinated attacks on Nigeria's Plateau State.",
+          "headline": "Death toll rises to 80 in Nigeria's Plateau State attacks.",
           "file": "2026-12/2026-12-06/nigeria-plateau.html",
-          "tags": ["nigeria", "africa", "violence", "plateau-state", "humanitarian"]
+          "tags": [
+            "nigeria",
+            "africa",
+            "violence",
+            "plateau-state",
+            "civilians",
+            "attacks"
+          ]
         }
       ]
     },
     {
       "date": "2026-12-05",
       "file": "2026-12/2026-12-05.html",
-      "summary": "Five tankers catch fire in the Strait of Hormuz on day 14 of Iran's campaign. Trump visits a chipmaking site and defends Nvidia CEO Jensen Huang after a bruising Senate Banking Committee hearing. Russia strikes Ukraine overnight with ballistic missiles, cruise missiles, and drones, killing four. The EU adopts new sanctions on Russia over strikes on civilian infrastructure. John Bolton is sentenced to six months in prison for mishandling classified information.",
+      "summary": "Five tankers catch fire in the Strait of Hormuz as a U.S. F-16 goes down over the strait on day 14 of the blockade. Nvidia CEO Jensen Huang testifies before the Senate Banking Committee and acknowledges that chips were likely smuggled into China. Russian strikes kill at least ten people across Ukraine. The EU announces a new sanctions package against Russia. John Bolton begins serving a six-month prison sentence for mishandling classified information.",
       "stories": [
         {
           "headline": "Five tankers catch fire in the Strait of Hormuz. Day 14.",
           "file": "2026-12/2026-12-05/hormuz-day14.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "oil",
+            "strait-of-hormuz",
+            "economy",
+            "navy",
+            "usa",
+            "blockade",
+            "trump"
+          ]
         },
         {
-          "headline": "Trump visits a chipmaking site and defends Huang after Senate scrutiny.",
+          "headline": "Jensen Huang tells Senate that Nvidia chips were likely smuggled into China.",
           "file": "2026-12/2026-12-05/huang-chipmaking.html",
-          "tags": ["nvidia", "china", "technology", "congress", "jensen-huang", "trump", "senate"]
+          "tags": [
+            "nvidia",
+            "huang",
+            "china",
+            "chips",
+            "export-controls",
+            "senate",
+            "usa",
+            "technology",
+            "espionage"
+          ]
         },
         {
-          "headline": "Russia strikes Ukraine overnight with missiles and drones. Four killed.",
+          "headline": "Russian strikes kill at least ten people across Ukraine.",
           "file": "2026-12/2026-12-05/russia-ukraine-strikes.html",
-          "tags": ["ukraine", "russia", "military", "missiles", "kyiv", "civilian-casualties"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "military",
+            "strikes",
+            "war",
+            "europe",
+            "kharkiv",
+            "infrastructure"
+          ]
         },
         {
-          "headline": "The EU adopts new sanctions on Russia over strikes on civilians.",
+          "headline": "The European Union announces a new sanctions package against Russia.",
           "file": "2026-12/2026-12-05/eu-russia-sanctions.html",
-          "tags": ["eu", "russia", "sanctions", "ukraine", "europe", "diplomacy"]
+          "tags": [
+            "eu",
+            "russia",
+            "sanctions",
+            "ukraine",
+            "europe",
+            "diplomacy",
+            "finance"
+          ]
         },
         {
-          "headline": "John Bolton sentenced to six months in prison for mishandling classified information.",
+          "headline": "John Bolton begins six-month prison sentence for retaining classified documents.",
           "file": "2026-12/2026-12-05/bolton-prison.html",
-          "tags": ["usa", "politics", "trump", "bolton", "classified", "national-security"]
+          "tags": [
+            "bolton",
+            "usa",
+            "classified",
+            "trump",
+            "doj",
+            "prison",
+            "nsa"
+          ]
         }
       ]
     },
     {
       "date": "2026-12-04",
       "file": "2026-12/2026-12-04.html",
-      "summary": "Rubio tells NATO allies in Brussels that Russia is not serious about ending the war in Ukraine, contradicting statements by Trump's envoys. France and the United Kingdom host a ministerial conference in Paris to tighten sanctions on Russia's shadow fleet. Three tankers strike mines in the Strait of Hormuz as Iran's Revolutionary Guard widens its operations on day 13. Nepal officially declares nearly 4,000 flood victims dead, pushing the total toll above 5,300.",
+      "summary": "Rubio tells NATO allies in Brussels that Russia is not serious about ending the war in Ukraine, contradicting statements by Trump's envoys. France and the UK host a 40-nation ministerial conference in Paris to tighten sanctions on Russia's shadow fleet. Iran's IRGC widens Hormuz naval operations and three tankers strike mines on day 13 of the blockade. Nepal officially declares nearly 4,000 flood victims dead, pushing the total toll above 5,300.",
       "stories": [
         {
           "headline": "Rubio tells NATO allies Russia is not serious about a Ukraine peace deal.",
           "file": "2026-12/2026-12-04/rubio-nato.html",
-          "tags": ["nato", "usa", "ukraine", "russia", "diplomacy", "trump", "rubio"]
+          "tags": [
+            "rubio",
+            "nato",
+            "ukraine",
+            "russia",
+            "usa",
+            "diplomacy",
+            "peace-talks",
+            "trump"
+          ]
         },
         {
           "headline": "Three tankers strike mines in the Strait of Hormuz. Iran widens operations. Day 13.",
           "file": "2026-12/2026-12-04/hormuz-day13.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "oil",
+            "strait-of-hormuz",
+            "economy",
+            "navy",
+            "usa",
+            "blockade",
+            "trump"
+          ]
         },
         {
           "headline": "France and the UK host a conference in Paris to crack down on Russia's shadow fleet.",
           "file": "2026-12/2026-12-04/paris-shadow-fleet.html",
-          "tags": ["russia", "europe", "sanctions", "shipping", "france", "uk", "ukraine", "nato"]
+          "tags": [
+            "russia",
+            "france",
+            "uk",
+            "shadow-fleet",
+            "sanctions",
+            "nato",
+            "europe",
+            "ukraine"
+          ]
         },
         {
           "headline": "Nepal declares nearly 4,000 flood victims officially dead. Total toll exceeds 5,300.",
           "file": "2026-12/2026-12-04/nepal-floods.html",
-          "tags": ["nepal", "tibet", "floods", "humanitarian", "disaster", "climate"]
+          "tags": [
+            "nepal",
+            "floods",
+            "humanitarian",
+            "natural-disaster",
+            "asia"
+          ]
         }
       ]
     },
     {
       "date": "2026-12-03",
       "file": "2026-12/2026-12-03.html",
-      "summary": "Jensen Huang testifies in public before the Senate Banking Committee as documents show Nvidia chips trained the AI on an Iranian military satellite. A Russian missile kills four people at a Kyiv shopping mall in the third consecutive day of daytime strikes. At least 224 migrants die when a boat from Senegal capsizes off Mauritania. Another tanker hits a mine in the Strait of Hormuz as oil prices fall and the blockade enters day 12.",
+      "summary": "Jensen Huang testifies before the Senate Banking Committee and says Nvidia did not see clearly enough its place in geopolitics; documents show Nvidia chips trained AI aboard an Iranian military satellite. Russia strikes a Kyiv shopping mall for the third consecutive day of daytime attacks, killing four. More than 200 migrants die when a boat from Senegal capsizes off Mauritania. Iran expands the scope of its Hormuz military operations and U.S. forces disable a third vessel as the blockade enters its twelfth day.",
       "stories": [
         {
           "headline": "Huang testifies before the Senate. Documents show Nvidia chips trained AI on an Iranian satellite.",
           "file": "2026-12/2026-12-03/huang-banking.html",
-          "tags": ["nvidia", "china", "technology", "congress", "espionage", "jensen-huang", "iran", "senate"]
+          "tags": [
+            "nvidia",
+            "jensen-huang",
+            "senate",
+            "ai",
+            "export-controls",
+            "china",
+            "iran",
+            "usa"
+          ]
         },
         {
           "headline": "Russian missile hits Kyiv shopping mall. Fourth straight day of strikes kills dozens across Ukraine.",
           "file": "2026-12/2026-12-03/kyiv-mall.html",
-          "tags": ["ukraine", "russia", "kyiv", "military", "civilian-casualties", "missiles"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "kyiv",
+            "war",
+            "strikes",
+            "civilian"
+          ]
         },
         {
           "headline": "At least 224 migrants die when boat capsizes off Mauritania.",
           "file": "2026-12/2026-12-03/migrants-mauritania.html",
-          "tags": ["migration", "africa", "senegal", "mauritania", "canary-islands", "spain", "humanitarian"]
+          "tags": [
+            "migration",
+            "mauritania",
+            "senegal",
+            "canary-islands",
+            "humanitarian",
+            "atlantic"
+          ]
         },
         {
           "headline": "Another tanker strikes a mine in the Strait of Hormuz. Oil prices fall. Day 12.",
           "file": "2026-12/2026-12-03/hormuz-day12.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "oil",
+            "strait-of-hormuz",
+            "economy",
+            "navy",
+            "usa",
+            "blockade",
+            "trump"
+          ]
         }
       ]
     },
     {
       "date": "2026-12-02",
       "file": "2026-12/2026-12-02.html",
-      "summary": "Trump says he is no longer seeking a deal with Iran as the Hormuz blockade enters day 11 and the strait remains nearly closed. Warren Buffett dies at age 96. Nvidia's general counsel Tim Teter testifies before the House as Jensen Huang makes a surprise appearance at GTC. Gadi Eisenkot says he is close to forming a government to replace Netanyahu, with Trump's backing. Trump approves a sale of F-35s to Turkey after Ankara agrees to remove Russian S-400 systems.",
+      "summary": "Warren Buffett dies at age 96; Berkshire Hathaway confirms Greg Abel as successor. The U.S. naval blockade of the Strait of Hormuz enters its eleventh day as Trump says he is no longer seeking a deal with Iran and Brent crude holds above $98. Nvidia general counsel Tim Teter testifies before the House and reportedly contradicts Jensen Huang's account, saying Alice Huang asked Huang for a job at Nvidia. Gadi Eisenkot races to finalize an Israeli coalition before his Sunday deadline. Trump approves an F-35 sale to Turkey after Ankara agrees to remove Russian S-400 systems.",
       "stories": [
-        {
-          "headline": "Trump says no deal with Iran. Tehran offers two-day window to reopen Hormuz. Day 11.",
-          "file": "2026-12/2026-12-02/hormuz-day11.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "diplomacy", "economy"]
-        },
         {
           "headline": "Warren Buffett dies at 96.",
           "file": "2026-12/2026-12-02/buffett-death.html",
-          "tags": ["usa", "economy", "markets", "berkshire-hathaway", "obituary"]
+          "tags": [
+            "warren-buffett",
+            "berkshire-hathaway",
+            "economy",
+            "usa",
+            "obituary",
+            "investing"
+          ]
+        },
+        {
+          "headline": "Trump says no deal with Iran. Tehran offers two-day window to reopen Hormuz. Day 11.",
+          "file": "2026-12/2026-12-02/hormuz-day11.html",
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "oil",
+            "strait-of-hormuz",
+            "economy",
+            "navy",
+            "usa",
+            "blockade",
+            "trump"
+          ]
         },
         {
           "headline": "Nvidia's top lawyer testifies before the House. Huang appears at GTC conference.",
           "file": "2026-12/2026-12-02/nvidia-teter.html",
-          "tags": ["nvidia", "china", "technology", "congress", "espionage", "jensen-huang"]
+          "tags": [
+            "nvidia",
+            "jensen-huang",
+            "congress",
+            "china",
+            "espionage",
+            "chips",
+            "national-security",
+            "tim-teter"
+          ]
         },
         {
           "headline": "Eisenkot says he is close to forming a government. Netanyahu could be replaced.",
           "file": "2026-12/2026-12-02/eisenkot-coalition.html",
-          "tags": ["israel", "middle-east", "politics", "netanyahu", "eisenkot", "iran", "diplomacy"]
+          "tags": [
+            "israel",
+            "eisenkot",
+            "netanyahu",
+            "coalition",
+            "knesset",
+            "middle-east",
+            "politics"
+          ]
         },
         {
           "headline": "Trump approves F-35 sale to Turkey. Ankara removes Russian S-400 systems.",
           "file": "2026-12/2026-12-02/turkey-f35.html",
-          "tags": ["turkey", "usa", "nato", "russia", "military", "diplomacy", "europe"]
+          "tags": [
+            "turkey",
+            "f35",
+            "nato",
+            "russia",
+            "s400",
+            "usa",
+            "trump",
+            "military",
+            "arms-sale"
+          ]
         }
       ]
     },
     {
       "date": "2026-12-01",
       "file": "2026-12/2026-12-01.html",
-      "summary": "Russia launches a rare daytime missile strike on Kyiv, killing at least five. Iran's security council head says Iran is preparing a military operation to break the Hormuz blockade, now in its tenth day. Jensen Huang testifies in a closed-door House session, saying he did not believe Alice Huang was a Chinese spy. Kim Jong Un meets Xi Jinping in Beijing on North Korea's first formal state visit to China. Estonia closes all five land border crossings with Russia after blaming Moscow for arson attacks on its defense sector.",
+      "summary": "Russia launches a rare daytime ballistic missile and drone strike on Kyiv, killing at least five and wounding 58. Iran's security council head says Iran is preparing a military operation to break the U.S. naval blockade at Hormuz on Day 10, as three more tankers are reported struck by mines. Jensen Huang testifies behind closed doors before the House Foreign Affairs Committee, saying he did not believe Alice Huang was a Chinese spy. Kim Jong Un holds formal talks with Xi Jinping in Beijing on North Korea's first full state visit to China. Estonia closes all five land border crossings with Russia, citing a GRU-ordered arson attack on a drone factory.",
       "stories": [
         {
           "headline": "Iran threatens military operation to break Hormuz blockade. Day 10.",
           "file": "2026-12/2026-12-01/hormuz-day10.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "diplomacy", "economy"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "oil",
+            "strait-of-hormuz",
+            "economy",
+            "navy",
+            "usa",
+            "blockade",
+            "irgc"
+          ]
         },
         {
-          "headline": "Russia strikes Kyiv in daytime attack. At least five dead, 58 wounded.",
+          "headline": "Russia strikes Kyiv in rare daytime attack. At least five dead, 58 wounded.",
           "file": "2026-12/2026-12-01/kyiv-daytime.html",
-          "tags": ["russia", "ukraine", "war", "military", "infrastructure", "energy", "ceasefire"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "kyiv",
+            "war",
+            "missiles",
+            "drones",
+            "civilian-casualties"
+          ]
         },
         {
           "headline": "Huang testifies before House in closed session. Says he did not believe Alice Huang was a spy.",
           "file": "2026-12/2026-12-01/huang-house.html",
-          "tags": ["nvidia", "china", "technology", "congress", "espionage", "jensen-huang"]
+          "tags": [
+            "nvidia",
+            "jensen-huang",
+            "congress",
+            "china",
+            "espionage",
+            "chips",
+            "national-security"
+          ]
         },
         {
           "headline": "Kim Jong Un meets Xi Jinping in Beijing. First formal state visit to China.",
           "file": "2026-12/2026-12-01/kim-xi-summit.html",
-          "tags": ["north-korea", "china", "diplomacy", "kim-jong-un", "xi-jinping"]
+          "tags": [
+            "north-korea",
+            "china",
+            "kim-jong-un",
+            "xi-jinping",
+            "diplomacy",
+            "state-visit"
+          ]
         },
         {
           "headline": "Estonia closes all border crossings with Russia. Cites GRU-ordered arson on drone factory.",
           "file": "2026-12/2026-12-01/estonia-russia.html",
-          "tags": ["estonia", "russia", "europe", "nato", "sabotage", "border"]
+          "tags": [
+            "estonia",
+            "russia",
+            "nato",
+            "europe",
+            "sabotage",
+            "border",
+            "baltic"
+          ]
         }
       ]
     },
     {
       "date": "2026-11-30",
       "file": "2026-11/2026-11-30.html",
-      "summary": "Iran's Hormuz blockade enters Day 9 with talks stalled. Feijoo opens coalition talks with Vox after Spain's PP-Vox bloc wins a parliamentary majority. Russia does not respond to Zelensky's ceasefire offer and fires 90 drones overnight. Jensen Huang arrives in Washington ahead of Tuesday's closed-door House sessions. Kim Jong Un travels to Beijing at Xi Jinping's invitation.",
+      "summary": "Iran's Foreign Minister says the Strait of Hormuz could reopen within 48 hours if Washington lifts the blockade, unfreezes assets, and ends oil sanctions, while a U.S. aircraft destroys an IRGC sea drone before it lays mines on Day 9. Trump calls Zelensky's front-line ceasefire offer progress and Melania Trump says a Christmas deal is being negotiated. Feijoo and Vox begin coalition talks with Vox demanding remigration and tax cuts. The White House downplays the security risk from Jensen Huang's affair ahead of his closed-door House sessions on December 1. Xi Jinping announces Kim Jong Un will make a state visit to Beijing from December 1 to 3.",
       "stories": [
         {
-          "headline": "Iran's Hormuz blockade enters Day 9. Talks stalled. Tehran keeps conditional offer on the table.",
+          "headline": "Iran FM says Hormuz reopening plan is still on the table. U.S. destroys IRGC sea drone. Day 9.",
           "file": "2026-11/2026-11-30/hormuz-day9.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "diplomacy", "economy"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "oil",
+            "strait-of-hormuz",
+            "economy",
+            "navy",
+            "usa",
+            "blockade"
+          ]
         },
         {
-          "headline": "Spain: Feijoo begins coalition talks with Vox. Sanchez concedes defeat.",
+          "headline": "Feijoo and Vox begin coalition talks. Vox demands remigration, tax cuts, and welfare restrictions.",
           "file": "2026-11/2026-11-30/spain-coalition.html",
-          "tags": ["spain", "europe", "elections", "politics", "coalition"]
+          "tags": [
+            "spain",
+            "europe",
+            "elections",
+            "politics",
+            "coalition",
+            "pp",
+            "vox",
+            "far-right",
+            "feijoo"
+          ]
         },
         {
-          "headline": "Russia fires 90 drones overnight. No public response to Zelensky's ceasefire offer.",
+          "headline": "Trump calls Zelensky ceasefire offer progress. Melania says Christmas deal is being negotiated.",
           "file": "2026-11/2026-11-30/ukraine-russia-response.html",
-          "tags": ["russia", "ukraine", "war", "military", "ceasefire", "diplomacy", "infrastructure", "energy"]
+          "tags": [
+            "ukraine",
+            "russia",
+            "war",
+            "ceasefire",
+            "diplomacy",
+            "zelensky",
+            "trump",
+            "military"
+          ]
         },
         {
-          "headline": "Jensen Huang arrives in Washington. Closed-door House sessions begin Tuesday.",
+          "headline": "White House downplays Huang security risk. Closed-door House sessions begin December 1. Senate hearing December 3.",
           "file": "2026-11/2026-11-30/huang-washington.html",
-          "tags": ["tech", "nvidia", "us-politics", "markets", "china", "espionage", "congress"]
+          "tags": [
+            "nvidia",
+            "jensen-huang",
+            "congress",
+            "ai",
+            "chips",
+            "national-security",
+            "alice-huang",
+            "usa"
+          ]
         },
         {
-          "headline": "Kim Jong Un travels to Beijing at Xi Jinping's invitation.",
+          "headline": "Xi Jinping announces Kim Jong Un state visit to Beijing, December 1 to 3. First such visit since Kim took power in 2011.",
           "file": "2026-11/2026-11-30/kim-beijing.html",
-          "tags": ["north-korea", "china", "diplomacy", "asia", "nuclear", "military"]
+          "tags": [
+            "north-korea",
+            "china",
+            "xi-jinping",
+            "kim-jong-un",
+            "diplomacy",
+            "asia",
+            "summit"
+          ]
         }
       ]
     },
     {
       "date": "2026-11-29",
       "file": "2026-11/2026-11-29.html",
-      "summary": "Iran's Hormuz blockade enters Day 8 as fresh mine strikes are reported and the IRGC claims it shot down a U.S. reconnaissance drone. Spain's People's Party wins the snap election with the second-highest turnout since the return to democracy and will need Vox to form a government. Zelensky says Ukraine is ready for a ceasefire along the current front line. Federal regulators seize United Fidelity Bank, the largest U.S. bank failure in two years. Tens of thousands march in Tbilisi on the second anniversary of Georgia's EU accession suspension.",
+      "summary": "Spain's People's Party wins the snap general election with Vox, ending Pedro Sanchez's eight-year tenure. Zelensky says Ukraine is ready for a ceasefire along the current front line but rejects any recognition of Russian annexations. The U.S. disables another merchant ship breaching the Iran naval blockade on Day 8 as the Iranian rial nears 3 million to the dollar. Federal regulators seize United Fidelity Bank of Evansville, the largest U.S. bank failure in over two years, with First Citizens assuming all deposits. Tens of thousands rally in Tbilisi on the second anniversary of Georgia's suspension of its EU accession bid.",
       "stories": [
         {
-          "headline": "Iran's Hormuz blockade enters Day 8. Fresh mine strikes reported. IRGC claims it shot down a U.S. drone.",
-          "file": "2026-11/2026-11-29/hormuz-day8.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "diplomacy", "economy", "navy"]
-        },
-        {
-          "headline": "Spain's PP wins snap election. Feijoo will need Vox to form a government.",
+          "headline": "Spain election: PP and Vox win majority. Sanchez concedes. Day of reflection ends.",
           "file": "2026-11/2026-11-29/spain-results.html",
-          "tags": ["spain", "europe", "elections", "politics", "coalition", "pp", "vox"]
+          "tags": [
+            "spain",
+            "europe",
+            "elections",
+            "politics",
+            "pp",
+            "vox",
+            "far-right",
+            "feijoo",
+            "sanchez"
+          ]
         },
         {
           "headline": "Zelensky says Ukraine is ready for a ceasefire along the front line. Russia fires 140 drones overnight.",
           "file": "2026-11/2026-11-29/ukraine-ceasefire.html",
-          "tags": ["ukraine", "russia", "war", "military", "ceasefire", "diplomacy", "drones"]
+          "tags": [
+            "ukraine",
+            "russia",
+            "war",
+            "ceasefire",
+            "diplomacy",
+            "zelensky",
+            "drones",
+            "military"
+          ]
         },
         {
-          "headline": "Federal regulators seize United Fidelity Bank. Largest U.S. bank failure in two years.",
+          "headline": "U.S. disables another ship breaching Iran blockade. Iranian rial nears 3 million to dollar. Day 8.",
+          "file": "2026-11/2026-11-29/hormuz-day8.html",
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "oil",
+            "strait-of-hormuz",
+            "economy",
+            "navy",
+            "usa",
+            "blockade"
+          ]
+        },
+        {
+          "headline": "Federal regulators seize United Fidelity Bank. Largest U.S. bank failure in two years. First Citizens takes over.",
           "file": "2026-11/2026-11-29/united-fidelity.html",
-          "tags": ["usa", "economy", "markets", "banking", "fdic"]
+          "tags": [
+            "usa",
+            "banking",
+            "economy",
+            "fdic",
+            "indiana",
+            "first-citizens"
+          ]
         },
         {
           "headline": "Tens of thousands march in Tbilisi on second anniversary of Georgia's EU accession suspension.",
           "file": "2026-11/2026-11-29/georgia-eu.html",
-          "tags": ["georgia", "europe", "eu", "protests", "democracy"]
+          "tags": [
+            "georgia",
+            "europe",
+            "eu",
+            "protests",
+            "democracy",
+            "tbilisi"
+          ]
         }
       ]
     },
@@ -345,27 +649,74 @@
         {
           "headline": "Iran's army chief says Hormuz stays closed until blockade ends. Tanker hits mine east of strait. Day 7.",
           "file": "2026-11/2026-11-28/hormuz-day7.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy", "navy", "usa"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "oil",
+            "strait-of-hormuz",
+            "economy",
+            "navy",
+            "usa"
+          ]
         },
         {
           "headline": "Russia fires 162 drones at Ukraine on Holodomor Remembrance Day. At least 10 killed. Ukraine strikes Moscow region.",
           "file": "2026-11/2026-11-28/ukraine-holodomor.html",
-          "tags": ["ukraine", "russia", "war", "military", "drones", "holodomor", "history", "zelensky", "kyiv"]
+          "tags": [
+            "ukraine",
+            "russia",
+            "war",
+            "military",
+            "drones",
+            "holodomor",
+            "history",
+            "zelensky",
+            "kyiv"
+          ]
         },
         {
           "headline": "Spain observes day of reflection before Sunday's snap election. PP leads in final polls.",
           "file": "2026-11/2026-11-28/spain-election.html",
-          "tags": ["spain", "europe", "elections", "politics", "pp", "vox", "far-right", "feijoo", "sanchez"]
+          "tags": [
+            "spain",
+            "europe",
+            "elections",
+            "politics",
+            "pp",
+            "vox",
+            "far-right",
+            "feijoo",
+            "sanchez"
+          ]
         },
         {
           "headline": "Nvidia investors track what to watch at Huang's Senate hearing. S&P considers a credit cut on key-man risk.",
           "file": "2026-11/2026-11-28/huang-senate.html",
-          "tags": ["nvidia", "china", "technology", "congress", "espionage", "jensen-huang", "senate", "export-controls"]
+          "tags": [
+            "nvidia",
+            "china",
+            "technology",
+            "congress",
+            "espionage",
+            "jensen-huang",
+            "senate",
+            "export-controls"
+          ]
         },
         {
           "headline": "Estonia to close all five road border crossings with Russia on December 1. Cites GRU-linked drone factory arson.",
           "file": "2026-11/2026-11-28/estonia-russia-border.html",
-          "tags": ["estonia", "russia", "europe", "nato", "sabotage", "border", "hybrid-warfare", "gru"]
+          "tags": [
+            "estonia",
+            "russia",
+            "europe",
+            "nato",
+            "sabotage",
+            "border",
+            "hybrid-warfare",
+            "gru"
+          ]
         }
       ]
     },
@@ -377,22 +728,43 @@
         {
           "headline": "Democrats sweep the midterms",
           "file": "2026-11/2026-11-05/midterms.html",
-          "tags": ["us-politics", "elections", "midterms", "congress"]
+          "tags": [
+            "us-politics",
+            "elections",
+            "midterms",
+            "congress"
+          ]
         },
         {
           "headline": "Strait of Hormuz: tankers hit mines",
           "file": "2026-11/2026-11-05/hormuz.html",
-          "tags": ["iran", "middle-east", "oil", "military", "strait-of-hormuz"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "oil",
+            "military",
+            "strait-of-hormuz"
+          ]
         },
         {
           "headline": "Russia bombed a Ukrainian aid center. 42 dead.",
           "file": "2026-11/2026-11-05/ukraine.html",
-          "tags": ["russia", "ukraine", "war", "europe"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "europe"
+          ]
         },
         {
           "headline": "France: 600,000 people protested",
           "file": "2026-11/2026-11-05/france.html",
-          "tags": ["france", "europe", "protests", "labor"]
+          "tags": [
+            "france",
+            "europe",
+            "protests",
+            "labor"
+          ]
         }
       ],
       "else_file": "2026-11/2026-11-05/else.html"
@@ -405,27 +777,49 @@
         {
           "headline": "Markets crashed",
           "file": "2026-11/2026-11-06/nvidia-selloff.html",
-          "tags": ["markets", "tech", "nvidia", "economy"]
+          "tags": [
+            "markets",
+            "tech",
+            "nvidia",
+            "economy"
+          ]
         },
         {
           "headline": "Democrats plan investigations into Trump's family",
           "file": "2026-11/2026-11-06/investigations.html",
-          "tags": ["us-politics", "congress", "investigations"]
+          "tags": [
+            "us-politics",
+            "congress",
+            "investigations"
+          ]
         },
         {
           "headline": "Hegseth impeachment effort advances",
           "file": "2026-11/2026-11-06/hegseth.html",
-          "tags": ["us-politics", "impeachment", "military", "iran"]
+          "tags": [
+            "us-politics",
+            "impeachment",
+            "military",
+            "iran"
+          ]
         },
         {
           "headline": "Alito won't retire",
           "file": "2026-11/2026-11-06/alito.html",
-          "tags": ["us-politics", "supreme-court"]
+          "tags": [
+            "us-politics",
+            "supreme-court"
+          ]
         },
         {
           "headline": "Trump cuts $4 billion in Israel aid",
           "file": "2026-11/2026-11-06/israel-aid.html",
-          "tags": ["us-politics", "israel", "middle-east", "foreign-aid"]
+          "tags": [
+            "us-politics",
+            "israel",
+            "middle-east",
+            "foreign-aid"
+          ]
         }
       ],
       "else_file": "2026-11/2026-11-06/else.html"
@@ -438,27 +832,51 @@
         {
           "headline": "Stephen Miller named White House chief of staff",
           "file": "2026-11/2026-11-07/miller.html",
-          "tags": ["us-politics", "white-house", "immigration"]
+          "tags": [
+            "us-politics",
+            "white-house",
+            "immigration"
+          ]
         },
         {
           "headline": "U.S. carries out minor strikes on Iran",
           "file": "2026-11/2026-11-07/iran-strikes.html",
-          "tags": ["iran", "middle-east", "military", "strait-of-hormuz"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "strait-of-hormuz"
+          ]
         },
         {
           "headline": "U.S. measles cases pass 5,000",
           "file": "2026-11/2026-11-07/measles.html",
-          "tags": ["health", "us", "cdc"]
+          "tags": [
+            "health",
+            "us",
+            "cdc"
+          ]
         },
         {
           "headline": "Paraguay's president is out after a bank collapse",
           "file": "2026-11/2026-11-07/paraguay.html",
-          "tags": ["south-america", "paraguay", "banking", "corruption"]
+          "tags": [
+            "south-america",
+            "paraguay",
+            "banking",
+            "corruption"
+          ]
         },
         {
           "headline": "AI chip stocks bounce after the crash",
           "file": "2026-11/2026-11-07/ai-stocks.html",
-          "tags": ["markets", "tech", "nvidia", "ai", "economy"]
+          "tags": [
+            "markets",
+            "tech",
+            "nvidia",
+            "ai",
+            "economy"
+          ]
         }
       ]
     },
@@ -470,27 +888,51 @@
         {
           "headline": "Trump offers Dana White the press secretary job",
           "file": "2026-11/2026-11-08/press-secretary.html",
-          "tags": ["us-politics", "white-house"]
+          "tags": [
+            "us-politics",
+            "white-house"
+          ]
         },
         {
           "headline": "New Zealand election is too close to call",
           "file": "2026-11/2026-11-08/nz-election.html",
-          "tags": ["new-zealand", "oceania", "elections"]
+          "tags": [
+            "new-zealand",
+            "oceania",
+            "elections"
+          ]
         },
         {
           "headline": "Qatar's Hormuz plan still has no takers",
           "file": "2026-11/2026-11-08/qatar-plan.html",
-          "tags": ["iran", "middle-east", "qatar", "strait-of-hormuz", "diplomacy"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "qatar",
+            "strait-of-hormuz",
+            "diplomacy"
+          ]
         },
         {
           "headline": "Russia-Ukraine talks set for Tuesday in Abu Dhabi",
           "file": "2026-11/2026-11-08/ukraine-talks.html",
-          "tags": ["russia", "ukraine", "war", "diplomacy", "middle-east"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "diplomacy",
+            "middle-east"
+          ]
         },
         {
           "headline": "Dozens killed at a Yemen market. Who struck it is disputed.",
           "file": "2026-11/2026-11-08/yemen-market.html",
-          "tags": ["yemen", "middle-east", "saudi-arabia", "military"]
+          "tags": [
+            "yemen",
+            "middle-east",
+            "saudi-arabia",
+            "military"
+          ]
         }
       ]
     },
@@ -502,22 +944,43 @@
         {
           "headline": "Russia and Ukraine trade strikes before Abu Dhabi talks",
           "file": "2026-11/2026-11-09/ukraine-strikes.html",
-          "tags": ["russia", "ukraine", "war", "diplomacy", "energy"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "diplomacy",
+            "energy"
+          ]
         },
         {
           "headline": "Nvidia spy scandal deepens",
           "file": "2026-11/2026-11-09/nvidia-spy.html",
-          "tags": ["tech", "nvidia", "china", "espionage", "markets"]
+          "tags": [
+            "tech",
+            "nvidia",
+            "china",
+            "espionage",
+            "markets"
+          ]
         },
         {
           "headline": "COP31 opens in Antalya",
           "file": "2026-11/2026-11-09/cop31.html",
-          "tags": ["climate", "turkey", "diplomacy"]
+          "tags": [
+            "climate",
+            "turkey",
+            "diplomacy"
+          ]
         },
         {
           "headline": "Democrats reach 254 seats, still counting",
           "file": "2026-11/2026-11-09/midterms-count.html",
-          "tags": ["us-politics", "elections", "midterms", "congress"]
+          "tags": [
+            "us-politics",
+            "elections",
+            "midterms",
+            "congress"
+          ]
         }
       ]
     },
@@ -529,27 +992,55 @@
         {
           "headline": "Hegseth impeachment articles introduced in Congress",
           "file": "2026-11/2026-11-10/hegseth-impeachment.html",
-          "tags": ["us-politics", "impeachment", "military", "iran", "war-powers"]
+          "tags": [
+            "us-politics",
+            "impeachment",
+            "military",
+            "iran",
+            "war-powers"
+          ]
         },
         {
           "headline": "Russia and Ukraine hold talks in Abu Dhabi as U.S. mediates",
           "file": "2026-11/2026-11-10/abu-dhabi-talks.html",
-          "tags": ["russia", "ukraine", "war", "diplomacy", "middle-east"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "diplomacy",
+            "middle-east"
+          ]
         },
         {
           "headline": "Stock market rebounds after three-day plunge",
           "file": "2026-11/2026-11-10/market-rebound.html",
-          "tags": ["markets", "tech", "nvidia", "economy"]
+          "tags": [
+            "markets",
+            "tech",
+            "nvidia",
+            "economy"
+          ]
         },
         {
           "headline": "Pentagon evacuates second U.K. base over Iran threat",
           "file": "2026-11/2026-11-10/pentagon-evacuation.html",
-          "tags": ["iran", "middle-east", "military", "uk"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "uk"
+          ]
         },
         {
           "headline": "Qatar PM says Trump, Vance open to Iran deal talks",
           "file": "2026-11/2026-11-10/qatar-deal.html",
-          "tags": ["iran", "middle-east", "diplomacy", "qatar", "us-politics"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "diplomacy",
+            "qatar",
+            "us-politics"
+          ]
         }
       ]
     },
@@ -561,27 +1052,53 @@
         {
           "headline": "Russia launches massive drone attack on Zelensky's hometown",
           "file": "2026-11/2026-11-11/zelensky-hometown.html",
-          "tags": ["russia", "ukraine", "war", "military"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "military"
+          ]
         },
         {
           "headline": "Hegseth lashes out at 'political show' over impeachment",
           "file": "2026-11/2026-11-11/hegseth-defends.html",
-          "tags": ["us-politics", "impeachment", "military"]
+          "tags": [
+            "us-politics",
+            "impeachment",
+            "military"
+          ]
         },
         {
           "headline": "Nvidia shares plummet as scandal deepens",
           "file": "2026-11/2026-11-11/nvidia-scandal.html",
-          "tags": ["tech", "nvidia", "markets", "espionage", "china"]
+          "tags": [
+            "tech",
+            "nvidia",
+            "markets",
+            "espionage",
+            "china"
+          ]
         },
         {
           "headline": "Religious leaders demand international regulation of 'killer robots'",
           "file": "2026-11/2026-11-11/ai-weapons.html",
-          "tags": ["technology", "international", "military", "ai", "regulation"]
+          "tags": [
+            "technology",
+            "international",
+            "military",
+            "ai",
+            "regulation"
+          ]
         },
         {
           "headline": "U.S. inflation exceeds expectations, Fed rate hike likely",
           "file": "2026-11/2026-11-11/inflation-rate.html",
-          "tags": ["us-economy", "fed", "inflation", "markets"]
+          "tags": [
+            "us-economy",
+            "fed",
+            "inflation",
+            "markets"
+          ]
         }
       ]
     },
@@ -593,27 +1110,53 @@
         {
           "headline": "Russia and Ukraine agree to prisoner exchange as Abu Dhabi talks end",
           "file": "2026-11/2026-11-12/pow-deal.html",
-          "tags": ["russia", "ukraine", "war", "diplomacy", "prisoners"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "diplomacy",
+            "prisoners"
+          ]
         },
         {
           "headline": "Three tankers catch fire in Strait of Hormuz. Bessent moves family to military base.",
           "file": "2026-11/2026-11-12/hormuz-tankers.html",
-          "tags": ["iran", "middle-east", "oil", "military", "strait-of-hormuz"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "oil",
+            "military",
+            "strait-of-hormuz"
+          ]
         },
         {
           "headline": "Jim Jordan elected House Minority Leader",
           "file": "2026-11/2026-11-12/jim-jordan.html",
-          "tags": ["us-politics", "congress", "republicans"]
+          "tags": [
+            "us-politics",
+            "congress",
+            "republicans"
+          ]
         },
         {
           "headline": "Congo Ebola outbreak is second-largest on record",
           "file": "2026-11/2026-11-12/ebola-congo.html",
-          "tags": ["health", "africa", "drc", "ebola"]
+          "tags": [
+            "health",
+            "africa",
+            "drc",
+            "ebola"
+          ]
         },
         {
           "headline": "Democrat wins Mississippi Senate race, majority grows to 55",
           "file": "2026-11/2026-11-12/mississippi-senate.html",
-          "tags": ["us-politics", "elections", "midterms", "congress"]
+          "tags": [
+            "us-politics",
+            "elections",
+            "midterms",
+            "congress"
+          ]
         }
       ]
     },
@@ -625,27 +1168,60 @@
         {
           "headline": "FAA grounds all U.S. flights after telecommunications outage",
           "file": "2026-11/2026-11-14/faa-ground-stop.html",
-          "tags": ["us", "aviation", "faa", "infrastructure", "cyberattack"]
+          "tags": [
+            "us",
+            "aviation",
+            "faa",
+            "infrastructure",
+            "cyberattack"
+          ]
         },
         {
           "headline": "Trump to meet Xi and Putin at APEC. Nuclear arms and Iran on the agenda.",
           "file": "2026-11/2026-11-14/apec-summit.html",
-          "tags": ["us-politics", "china", "russia", "diplomacy", "nuclear", "iran"]
+          "tags": [
+            "us-politics",
+            "china",
+            "russia",
+            "diplomacy",
+            "nuclear",
+            "iran"
+          ]
         },
         {
           "headline": "Turkey and Qatar sign mutual defense pact in Istanbul",
           "file": "2026-11/2026-11-14/turkey-qatar.html",
-          "tags": ["turkey", "qatar", "middle-east", "military", "iran", "diplomacy"]
+          "tags": [
+            "turkey",
+            "qatar",
+            "middle-east",
+            "military",
+            "iran",
+            "diplomacy"
+          ]
         },
         {
           "headline": "IS-linked fighters kill 44 civilians in Ebola-hit DR Congo",
           "file": "2026-11/2026-11-14/congo-is.html",
-          "tags": ["africa", "drc", "terrorism", "health", "ebola", "islamic-state"]
+          "tags": [
+            "africa",
+            "drc",
+            "terrorism",
+            "health",
+            "ebola",
+            "islamic-state"
+          ]
         },
         {
           "headline": "Ukraine says Russia refused to discuss ceasefire at Abu Dhabi talks",
           "file": "2026-11/2026-11-14/ukraine-stalled.html",
-          "tags": ["russia", "ukraine", "war", "diplomacy", "ceasefire"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "diplomacy",
+            "ceasefire"
+          ]
         }
       ]
     },
@@ -657,27 +1233,53 @@
         {
           "headline": "Jensen Huang resigns as Nvidia CEO",
           "file": "2026-11/2026-11-13/huang-resigns.html",
-          "tags": ["tech", "nvidia", "markets", "espionage", "china"]
+          "tags": [
+            "tech",
+            "nvidia",
+            "markets",
+            "espionage",
+            "china"
+          ]
         },
         {
           "headline": "Iran claims it destroyed U.S. radar in Bahrain",
           "file": "2026-11/2026-11-13/iran-bahrain.html",
-          "tags": ["iran", "middle-east", "military", "bahrain", "strait-of-hormuz"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "bahrain",
+            "strait-of-hormuz"
+          ]
         },
         {
           "headline": "Van Hollen challenges Schumer for Senate majority leader",
           "file": "2026-11/2026-11-13/van-hollen.html",
-          "tags": ["us-politics", "congress", "democrats", "senate"]
+          "tags": [
+            "us-politics",
+            "congress",
+            "democrats",
+            "senate"
+          ]
         },
         {
           "headline": "Kushner and Witkoff meet Putin in Moscow. Europe to join future talks.",
           "file": "2026-11/2026-11-13/moscow-talks.html",
-          "tags": ["russia", "ukraine", "war", "diplomacy"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "diplomacy"
+          ]
         },
         {
           "headline": "Microsoft outage disrupts services worldwide",
           "file": "2026-11/2026-11-13/microsoft-outage.html",
-          "tags": ["tech", "microsoft", "infrastructure"]
+          "tags": [
+            "tech",
+            "microsoft",
+            "infrastructure"
+          ]
         }
       ]
     },
@@ -689,27 +1291,57 @@
         {
           "headline": "Iran attacks Bahrain air base for second time in three days",
           "file": "2026-11/2026-11-16/iran-riffa.html",
-          "tags": ["iran", "middle-east", "military", "bahrain", "strait-of-hormuz"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "bahrain",
+            "strait-of-hormuz"
+          ]
         },
         {
           "headline": "Trump departs for Asia. Trilateral with Xi and Putin set for Wednesday.",
           "file": "2026-11/2026-11-16/trump-asia.html",
-          "tags": ["us-politics", "china", "russia", "diplomacy", "nuclear", "apec", "north-korea"]
+          "tags": [
+            "us-politics",
+            "china",
+            "russia",
+            "diplomacy",
+            "nuclear",
+            "apec",
+            "north-korea"
+          ]
         },
         {
           "headline": "Ukraine launches largest drone attack on Russia since the war began",
           "file": "2026-11/2026-11-16/ukraine-drone-record.html",
-          "tags": ["russia", "ukraine", "war", "military", "diplomacy"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "military",
+            "diplomacy"
+          ]
         },
         {
           "headline": "House tables Hegseth impeachment articles by seven votes",
           "file": "2026-11/2026-11-16/hegseth-tabled.html",
-          "tags": ["us-politics", "impeachment", "military", "iran"]
+          "tags": [
+            "us-politics",
+            "impeachment",
+            "military",
+            "iran"
+          ]
         },
         {
           "headline": "Senate Democrats confirm Schumer as incoming majority leader",
           "file": "2026-11/2026-11-16/senate-leadership.html",
-          "tags": ["us-politics", "congress", "senate", "democrats"]
+          "tags": [
+            "us-politics",
+            "congress",
+            "senate",
+            "democrats"
+          ]
         }
       ]
     },
@@ -721,27 +1353,61 @@
         {
           "headline": "Russia hits both Kyiv bridges. Ukraine strikes the Kerch Bridge.",
           "file": "2026-11/2026-11-17/kyiv-bridges.html",
-          "tags": ["russia", "ukraine", "war", "military", "infrastructure"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "military",
+            "infrastructure"
+          ]
         },
         {
           "headline": "U.S. intelligence: Iran is planning a dirty bomb attack on Washington",
           "file": "2026-11/2026-11-17/iran-dirty-bomb.html",
-          "tags": ["iran", "middle-east", "military", "us-politics", "terrorism", "security"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "us-politics",
+            "terrorism",
+            "security"
+          ]
         },
         {
           "headline": "Trump in Manila for ASEAN. Shenzhen trilateral set for Thursday.",
           "file": "2026-11/2026-11-17/trump-manila.html",
-          "tags": ["us-politics", "china", "russia", "diplomacy", "nuclear", "apec", "ukraine"]
+          "tags": [
+            "us-politics",
+            "china",
+            "russia",
+            "diplomacy",
+            "nuclear",
+            "apec",
+            "ukraine"
+          ]
         },
         {
           "headline": "Japan scrambles jets after Russian aircraft violate its airspace",
           "file": "2026-11/2026-11-17/japan-airspace.html",
-          "tags": ["japan", "russia", "military", "asia", "airspace"]
+          "tags": [
+            "japan",
+            "russia",
+            "military",
+            "asia",
+            "airspace"
+          ]
         },
         {
           "headline": "U.K. sanctions eight Israeli companies over West Bank settlements",
           "file": "2026-11/2026-11-17/uk-west-bank.html",
-          "tags": ["uk", "israel", "west-bank", "middle-east", "settlements", "diplomacy"]
+          "tags": [
+            "uk",
+            "israel",
+            "west-bank",
+            "middle-east",
+            "settlements",
+            "diplomacy"
+          ]
         }
       ]
     },
@@ -753,27 +1419,60 @@
         {
           "headline": "Iran strikes U.S. base in Kuwait. U.S. had hit an IRGC missile site a day earlier.",
           "file": "2026-11/2026-11-18/iran-kuwait.html",
-          "tags": ["iran", "middle-east", "military", "kuwait", "bahrain", "strait-of-hormuz"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "kuwait",
+            "bahrain",
+            "strait-of-hormuz"
+          ]
         },
         {
           "headline": "Trump lands in Shenzhen. Xi meets him at the airport. Trilateral with Putin is Thursday.",
           "file": "2026-11/2026-11-18/shenzhen-summit.html",
-          "tags": ["us-politics", "china", "russia", "diplomacy", "nuclear", "apec", "iran"]
+          "tags": [
+            "us-politics",
+            "china",
+            "russia",
+            "diplomacy",
+            "nuclear",
+            "apec",
+            "iran"
+          ]
         },
         {
           "headline": "Western intelligence: Putin plans to fight through winter",
           "file": "2026-11/2026-11-18/putin-winter.html",
-          "tags": ["russia", "ukraine", "war", "diplomacy", "ceasefire"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "diplomacy",
+            "ceasefire"
+          ]
         },
         {
           "headline": "Ethiopia and Eritrea mass troops along border as war fears grow",
           "file": "2026-11/2026-11-18/ethiopia-eritrea.html",
-          "tags": ["africa", "ethiopia", "eritrea", "military", "tigray"]
+          "tags": [
+            "africa",
+            "ethiopia",
+            "eritrea",
+            "military",
+            "tigray"
+          ]
         },
         {
           "headline": "WHO demands unobstructed aid access to Gaza for its fourth winter of war",
           "file": "2026-11/2026-11-18/gaza-winter.html",
-          "tags": ["israel", "gaza", "middle-east", "humanitarian", "who"]
+          "tags": [
+            "israel",
+            "gaza",
+            "middle-east",
+            "humanitarian",
+            "who"
+          ]
         }
       ]
     },
@@ -785,27 +1484,63 @@
         {
           "headline": "Trump, Xi, and Putin conclude Shenzhen summit with joint statement. No Iran or Ukraine commitments.",
           "file": "2026-11/2026-11-19/shenzhen-declaration.html",
-          "tags": ["us-politics", "china", "russia", "diplomacy", "nuclear", "apec", "iran", "ukraine"]
+          "tags": [
+            "us-politics",
+            "china",
+            "russia",
+            "diplomacy",
+            "nuclear",
+            "apec",
+            "iran",
+            "ukraine"
+          ]
         },
         {
           "headline": "Ukraine strikes Kerch Bridge for third time in four days. Rail traffic halted.",
           "file": "2026-11/2026-11-19/kerch-bridge.html",
-          "tags": ["russia", "ukraine", "war", "military", "infrastructure", "crimea"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "military",
+            "infrastructure",
+            "crimea"
+          ]
         },
         {
           "headline": "Hegseth in Caracas. U.S. and Venezuela sign military partnership.",
           "file": "2026-11/2026-11-19/hegseth-venezuela.html",
-          "tags": ["us-politics", "venezuela", "military", "south-america", "counter-narcotics"]
+          "tags": [
+            "us-politics",
+            "venezuela",
+            "military",
+            "south-america",
+            "counter-narcotics"
+          ]
         },
         {
           "headline": "ICJ rules Myanmar committed genocide against the Rohingya",
           "file": "2026-11/2026-11-19/icj-rohingya.html",
-          "tags": ["myanmar", "rohingya", "icj", "international-law", "genocide", "asia"]
+          "tags": [
+            "myanmar",
+            "rohingya",
+            "icj",
+            "international-law",
+            "genocide",
+            "asia"
+          ]
         },
         {
           "headline": "Denmark approves Arctic security pact with U.S. and Greenland",
           "file": "2026-11/2026-11-19/denmark-arctic.html",
-          "tags": ["denmark", "greenland", "us-politics", "arctic", "military", "nato"]
+          "tags": [
+            "denmark",
+            "greenland",
+            "us-politics",
+            "arctic",
+            "military",
+            "nato"
+          ]
         }
       ]
     },
@@ -817,27 +1552,58 @@
         {
           "headline": "Russia fires 30 ballistic missiles at Kyiv overnight. Putin rules out ceasefire talks.",
           "file": "2026-11/2026-11-20/russia-kyiv-missiles.html",
-          "tags": ["russia", "ukraine", "war", "military", "infrastructure", "ceasefire"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "military",
+            "infrastructure",
+            "ceasefire"
+          ]
         },
         {
           "headline": "COP31 misses its deadline. Talks deadlocked over fossil fuel language.",
           "file": "2026-11/2026-11-20/cop31-deadlock.html",
-          "tags": ["climate", "turkey", "diplomacy", "fossil-fuels", "cop31"]
+          "tags": [
+            "climate",
+            "turkey",
+            "diplomacy",
+            "fossil-fuels",
+            "cop31"
+          ]
         },
         {
           "headline": "Senate Republicans suspend $350 billion Iran war defense bill",
           "file": "2026-11/2026-11-20/senate-iran-spending.html",
-          "tags": ["us-politics", "congress", "iran", "military", "senate"]
+          "tags": [
+            "us-politics",
+            "congress",
+            "iran",
+            "military",
+            "senate"
+          ]
         },
         {
           "headline": "Pentagon study: Iran war has deepened munitions shortfall, contradicting White House",
           "file": "2026-11/2026-11-20/pentagon-munitions.html",
-          "tags": ["us-politics", "iran", "military", "pentagon", "munitions"]
+          "tags": [
+            "us-politics",
+            "iran",
+            "military",
+            "pentagon",
+            "munitions"
+          ]
         },
         {
           "headline": "South Korea's Supreme Court overturns Han Duck-soo sentence. Case sent back.",
           "file": "2026-11/2026-11-20/korea-han-ducksoo.html",
-          "tags": ["south-korea", "asia", "courts", "martial-law", "politics"]
+          "tags": [
+            "south-korea",
+            "asia",
+            "courts",
+            "martial-law",
+            "politics"
+          ]
         }
       ]
     },
@@ -849,27 +1615,56 @@
         {
           "headline": "Zelensky says U.S. proposed Donbas-for-NATO deal",
           "file": "2026-11/2026-11-15/donbas-nato.html",
-          "tags": ["russia", "ukraine", "war", "diplomacy", "nato", "us-politics"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "diplomacy",
+            "nato",
+            "us-politics"
+          ]
         },
         {
           "headline": "SpaceX catches Starship upper stage in first-ever tower catch",
           "file": "2026-11/2026-11-15/starship-catch.html",
-          "tags": ["space", "technology", "spacex", "starship"]
+          "tags": [
+            "space",
+            "technology",
+            "spacex",
+            "starship"
+          ]
         },
         {
           "headline": "Two more tankers hit mines in the Strait of Hormuz",
           "file": "2026-11/2026-11-15/hormuz-mines.html",
-          "tags": ["iran", "middle-east", "oil", "military", "strait-of-hormuz"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "oil",
+            "military",
+            "strait-of-hormuz"
+          ]
         },
         {
           "headline": "UPS cargo plane and Copa Airlines jet collide at Miami airport",
           "file": "2026-11/2026-11-15/miami-collision.html",
-          "tags": ["us", "aviation", "faa", "infrastructure"]
+          "tags": [
+            "us",
+            "aviation",
+            "faa",
+            "infrastructure"
+          ]
         },
         {
           "headline": "Iran rejects IAEA demand to halt uranium enrichment",
           "file": "2026-11/2026-11-15/iran-iaea.html",
-          "tags": ["iran", "nuclear", "iaea", "diplomacy", "middle-east"]
+          "tags": [
+            "iran",
+            "nuclear",
+            "iaea",
+            "diplomacy",
+            "middle-east"
+          ]
         }
       ]
     },
@@ -881,27 +1676,61 @@
         {
           "headline": "COP31 ends with a weak compromise. Gulf states and Russia reject the final text.",
           "file": "2026-11/2026-11-22/cop31-deal.html",
-          "tags": ["climate", "turkey", "diplomacy", "fossil-fuels", "cop31"]
+          "tags": [
+            "climate",
+            "turkey",
+            "diplomacy",
+            "fossil-fuels",
+            "cop31"
+          ]
         },
         {
           "headline": "NATO holds emergency call after Poland missile incident. Rutte lands in Warsaw.",
           "file": "2026-11/2026-11-22/nato-poland-summit.html",
-          "tags": ["russia", "ukraine", "war", "military", "nato", "poland", "infrastructure"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "military",
+            "nato",
+            "poland",
+            "infrastructure"
+          ]
         },
         {
           "headline": "Iran announces 72-hour ultimatum to close the Strait of Hormuz. Oil spikes above $140.",
           "file": "2026-11/2026-11-22/iran-hormuz-closure.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "economy"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "oil",
+            "strait-of-hormuz",
+            "economy"
+          ]
         },
         {
           "headline": "Ukraine strikes Belgorod in retaliation. Russia orders partial reserve call-up.",
           "file": "2026-11/2026-11-22/ukraine-belgorod.html",
-          "tags": ["russia", "ukraine", "war", "military", "infrastructure", "ceasefire"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "military",
+            "infrastructure",
+            "ceasefire"
+          ]
         },
         {
           "headline": "Ethiopia and Eritrea exchange artillery fire along their border. First clashes since 2000.",
           "file": "2026-11/2026-11-22/ethiopia-tigray.html",
-          "tags": ["africa", "ethiopia", "eritrea", "military", "tigray"]
+          "tags": [
+            "africa",
+            "ethiopia",
+            "eritrea",
+            "military",
+            "tigray"
+          ]
         }
       ]
     },
@@ -913,27 +1742,64 @@
         {
           "headline": "Russia fires 400 drones and 110 missiles at Ukraine. Two land in Poland. NATO calls it a grave violation.",
           "file": "2026-11/2026-11-21/russia-poland-missiles.html",
-          "tags": ["russia", "ukraine", "war", "military", "nato", "poland", "infrastructure", "ceasefire"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "military",
+            "nato",
+            "poland",
+            "infrastructure",
+            "ceasefire"
+          ]
         },
         {
           "headline": "Trump threatens military action over Iran dirty bomb intelligence. White House says no credible threat.",
           "file": "2026-11/2026-11-21/trump-iran-dirtybomb.html",
-          "tags": ["iran", "middle-east", "military", "us-politics", "terrorism", "security"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "us-politics",
+            "terrorism",
+            "security"
+          ]
         },
         {
           "headline": "COP31 enters second day of overtime. No deal in sight on fossil fuels or climate finance.",
           "file": "2026-11/2026-11-21/cop31-overtime.html",
-          "tags": ["climate", "turkey", "diplomacy", "fossil-fuels", "cop31"]
+          "tags": [
+            "climate",
+            "turkey",
+            "diplomacy",
+            "fossil-fuels",
+            "cop31"
+          ]
         },
         {
           "headline": "UK and EU sign post-Brexit reset deal in Brussels. Food trade, emissions, youth travel.",
           "file": "2026-11/2026-11-21/uk-eu-reset.html",
-          "tags": ["uk", "eu", "diplomacy", "trade", "brexit", "youth-mobility"]
+          "tags": [
+            "uk",
+            "eu",
+            "diplomacy",
+            "trade",
+            "brexit",
+            "youth-mobility"
+          ]
         },
         {
           "headline": "Germany and Qatar sign broad partnership deal. Qatar pledges 15 billion euros and offers to mediate Iran war.",
           "file": "2026-11/2026-11-21/germany-qatar-summit.html",
-          "tags": ["germany", "qatar", "diplomacy", "iran", "middle-east", "trade", "energy"]
+          "tags": [
+            "germany",
+            "qatar",
+            "diplomacy",
+            "iran",
+            "middle-east",
+            "trade",
+            "energy"
+          ]
         }
       ]
     },
@@ -945,27 +1811,65 @@
         {
           "headline": "Iran's Hormuz ultimatum enters Day 2. U.S. rejects terms and issues counter-proposal.",
           "file": "2026-11/2026-11-23/iran-hormuz-day2.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "diplomacy", "economy"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "oil",
+            "strait-of-hormuz",
+            "diplomacy",
+            "economy"
+          ]
         },
         {
           "headline": "NATO holds emergency session in Brussels over Russian missiles in Poland.",
           "file": "2026-11/2026-11-23/nato-council-brussels.html",
-          "tags": ["russia", "ukraine", "war", "military", "nato", "poland", "infrastructure"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "military",
+            "nato",
+            "poland",
+            "infrastructure"
+          ]
         },
         {
           "headline": "Ukraine strikes Russian ship in the Baltic and a warship in a Libyan port.",
           "file": "2026-11/2026-11-23/ukraine-russia-ships.html",
-          "tags": ["russia", "ukraine", "war", "military", "infrastructure", "navy", "libya"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "military",
+            "infrastructure",
+            "navy",
+            "libya"
+          ]
         },
         {
           "headline": "African Union convenes over Ethiopia-Eritrea. Neither side agrees to direct talks.",
           "file": "2026-11/2026-11-23/ethiopia-au-talks.html",
-          "tags": ["africa", "ethiopia", "eritrea", "military", "tigray", "diplomacy"]
+          "tags": [
+            "africa",
+            "ethiopia",
+            "eritrea",
+            "military",
+            "tigray",
+            "diplomacy"
+          ]
         },
         {
           "headline": "U.S. announces new AI chip export controls. Overseas firms need permits to sell compute to China.",
           "file": "2026-11/2026-11-23/ai-chip-controls.html",
-          "tags": ["us-politics", "china", "tech", "ai", "trade", "export-controls"]
+          "tags": [
+            "us-politics",
+            "china",
+            "tech",
+            "ai",
+            "trade",
+            "export-controls"
+          ]
         }
       ]
     },
@@ -977,27 +1881,61 @@
         {
           "headline": "Iran orders Hormuz closed further day by day. Sets seven conditions. Qatar seeks a last-ditch deal.",
           "file": "2026-11/2026-11-24/hormuz-day3.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "diplomacy", "economy"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "oil",
+            "strait-of-hormuz",
+            "diplomacy",
+            "economy"
+          ]
         },
         {
           "headline": "Russia threatens NATO member Estonia with open war over border closure and alleged drone support for Ukraine.",
           "file": "2026-11/2026-11-24/russia-estonia.html",
-          "tags": ["russia", "ukraine", "war", "military", "nato", "estonia", "baltic"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "military",
+            "nato",
+            "estonia",
+            "baltic"
+          ]
         },
         {
           "headline": "Jensen Huang returns as Nvidia CEO after Trump personally intervened with the board.",
           "file": "2026-11/2026-11-24/huang-returns.html",
-          "tags": ["tech", "nvidia", "markets", "us-politics", "china"]
+          "tags": [
+            "tech",
+            "nvidia",
+            "markets",
+            "us-politics",
+            "china"
+          ]
         },
         {
           "headline": "RSF drones strike Khartoum for a fourth day, killing four and damaging a UN building. An RSF commander defects.",
           "file": "2026-11/2026-11-24/sudan-khartoum.html",
-          "tags": ["africa", "sudan", "military", "humanitarian", "rsf"]
+          "tags": [
+            "africa",
+            "sudan",
+            "military",
+            "humanitarian",
+            "rsf"
+          ]
         },
         {
           "headline": "NATO warns Russia may launch a nuclear-armed satellite by December. Rutte says collective defense extends to space.",
           "file": "2026-11/2026-11-24/russia-nuclear-satellite.html",
-          "tags": ["russia", "military", "nuclear", "nato", "space"]
+          "tags": [
+            "russia",
+            "military",
+            "nuclear",
+            "nato",
+            "space"
+          ]
         }
       ]
     },
@@ -1009,27 +1947,62 @@
         {
           "headline": "Iran's Hormuz blockade enters Day 4. Two tankers hit mines. Saudi Arabia intercepts drones over Ras Tanura.",
           "file": "2026-11/2026-11-25/hormuz-day4.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "diplomacy", "economy", "saudi-arabia"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "oil",
+            "strait-of-hormuz",
+            "diplomacy",
+            "economy",
+            "saudi-arabia"
+          ]
         },
         {
           "headline": "Ukraine strikes two Russian oil refineries. Putin vows retaliation despite Trump requests to stop.",
           "file": "2026-11/2026-11-25/ukraine-refineries.html",
-          "tags": ["russia", "ukraine", "war", "military", "infrastructure", "energy", "ceasefire"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "military",
+            "infrastructure",
+            "energy",
+            "ceasefire"
+          ]
         },
         {
           "headline": "Russia arrests Murmansk governor on embezzlement charges. First sitting governor detained since invasion.",
           "file": "2026-11/2026-11-25/russia-chibis.html",
-          "tags": ["russia", "corruption", "arctic", "military", "governance"]
+          "tags": [
+            "russia",
+            "corruption",
+            "arctic",
+            "military",
+            "governance"
+          ]
         },
         {
           "headline": "Dozens feared trapped after gold mine collapses in Indonesia.",
           "file": "2026-11/2026-11-25/indonesia-mine.html",
-          "tags": ["indonesia", "asia", "disaster", "mining"]
+          "tags": [
+            "indonesia",
+            "asia",
+            "disaster",
+            "mining"
+          ]
         },
         {
           "headline": "Trump says a pardon for Jensen Huang is always an option. Governance critics push back.",
           "file": "2026-11/2026-11-25/trump-huang-pardon.html",
-          "tags": ["us-politics", "tech", "nvidia", "markets", "china", "espionage"]
+          "tags": [
+            "us-politics",
+            "tech",
+            "nvidia",
+            "markets",
+            "china",
+            "espionage"
+          ]
         }
       ]
     },
@@ -1041,91 +2014,66 @@
         {
           "headline": "Iran's Hormuz blockade enters Day 5. Kuwait drone attack kills two Italian contractors. Houthis claim strike on Ras Tanura.",
           "file": "2026-11/2026-11-26/hormuz-day5.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "diplomacy", "economy", "kuwait", "saudi-arabia"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "oil",
+            "strait-of-hormuz",
+            "diplomacy",
+            "economy",
+            "kuwait",
+            "saudi-arabia"
+          ]
         },
         {
           "headline": "Russia fires ballistic missiles and 113 drones at Ukraine overnight. At least three killed in Kharkiv.",
           "file": "2026-11/2026-11-26/russia-ukraine-kharkiv.html",
-          "tags": ["russia", "ukraine", "war", "military", "infrastructure", "energy"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "military",
+            "infrastructure",
+            "energy"
+          ]
         },
         {
           "headline": "Trump meets NATO chief Rutte at Mar-a-Lago on Thanksgiving. Kushner says large prisoner exchange is coming soon.",
           "file": "2026-11/2026-11-26/trump-rutte-thanksgiving.html",
-          "tags": ["us-politics", "nato", "diplomacy", "russia", "ukraine", "ceasefire"]
+          "tags": [
+            "us-politics",
+            "nato",
+            "diplomacy",
+            "russia",
+            "ukraine",
+            "ceasefire"
+          ]
         },
         {
           "headline": "Trump proposes new tariffs on 14 trading partners under Section 301. China and EU push back.",
           "file": "2026-11/2026-11-26/trump-tariffs-301.html",
-          "tags": ["us-politics", "trade", "china", "economy", "tariffs", "eu"]
+          "tags": [
+            "us-politics",
+            "trade",
+            "china",
+            "economy",
+            "tariffs",
+            "eu"
+          ]
         },
         {
           "headline": "Jensen Huang tells Nvidia staff the board reinstated him on its own. Trump disputes the account. Congressional hearings set.",
           "file": "2026-11/2026-11-26/huang-contradicts-trump.html",
-          "tags": ["tech", "nvidia", "us-politics", "markets", "china", "espionage", "congress"]
-        }
-      ]
-    },
-    {
-      "date": "2026-11-28",
-      "file": "2026-11/2026-11-28.html",
-      "summary": "Iran's Hormuz blockade enters Day 7 as Tehran vows to break the U.S. naval cordon and oil eases to $95 on diplomacy hopes. Russia fires 162 drones at Ukraine on Holodomor remembrance day, killing at least 10. Spain observes a day of reflection before Sunday's snap general election. Nvidia investors watch ahead of Jensen Huang's Senate hearing as S&P considers a credit cut. Estonia announces closure of all five road border crossings with Russia.",
-      "stories": [
-        {
-          "headline": "Iran's Hormuz blockade enters Day 7. Tehran vows to break the U.S. naval cordon. Oil falls on diplomacy hopes.",
-          "file": "2026-11/2026-11-28/hormuz-day7.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "diplomacy", "economy"]
-        },
-        {
-          "headline": "Russia fires 162 drones at Ukraine on Holodomor remembrance day. At least 10 killed. Ukraine strikes Moscow region with 462 drones.",
-          "file": "2026-11/2026-11-28/ukraine-holodomor.html",
-          "tags": ["russia", "ukraine", "war", "military", "infrastructure", "energy", "ceasefire"]
-        },
-        {
-          "headline": "Spain observes day of reflection before Sunday's snap general election. Sanchez and Feijoo in a tight race for 350 seats.",
-          "file": "2026-11/2026-11-28/spain-election.html",
-          "tags": ["spain", "europe", "elections", "politics"]
-        },
-        {
-          "headline": "Nvidia investors track what to watch at Jensen Huang's Senate hearing. S&P considers a credit cut on key-man risk.",
-          "file": "2026-11/2026-11-28/huang-senate.html",
-          "tags": ["tech", "nvidia", "us-politics", "markets", "china", "espionage", "congress"]
-        },
-        {
-          "headline": "Estonia to close all five road border crossings with Russia, citing security concerns.",
-          "file": "2026-11/2026-11-28/estonia-russia-border.html",
-          "tags": ["russia", "nato", "estonia", "baltic", "military", "diplomacy"]
-        }
-      ]
-    },
-    {
-      "date": "2026-11-29",
-      "file": "2026-11/2026-11-29.html",
-      "summary": "Iran's Hormuz blockade enters Day 8 with fresh mine strikes and an IRGC claim it shot down a U.S. drone. Spain votes in a snap general election with the highest turnout in decades. Zelensky says Ukraine is ready for a ceasefire along the current front line; Russia fires 140 drones overnight; Ukraine strikes Russia's elite Rubicon drone unit. Federal regulators seize United Fidelity Bank, the largest U.S. bank failure in two years. Tens of thousands march in Tbilisi on the second anniversary of Georgia's EU accession suspension.",
-      "stories": [
-        {
-          "headline": "Iran's Hormuz blockade enters Day 8. Fresh mine strikes reported. IRGC claims it shot down a U.S. drone.",
-          "file": "2026-11/2026-11-29/hormuz-day8.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "diplomacy", "economy"]
-        },
-        {
-          "headline": "Spain votes in snap general election. Turnout on pace for a 20-year high.",
-          "file": "2026-11/2026-11-29/spain-results.html",
-          "tags": ["spain", "europe", "elections", "politics"]
-        },
-        {
-          "headline": "Zelensky says Ukraine is ready for a ceasefire along the front line. Russia fires 140 drones overnight. Ukraine strikes Russia's elite Rubicon drone unit.",
-          "file": "2026-11/2026-11-29/ukraine-ceasefire.html",
-          "tags": ["russia", "ukraine", "war", "military", "ceasefire", "diplomacy", "infrastructure", "energy"]
-        },
-        {
-          "headline": "Federal regulators seize United Fidelity Bank. Largest U.S. bank failure in two years. First Citizens takes over.",
-          "file": "2026-11/2026-11-29/united-fidelity.html",
-          "tags": ["us-economy", "banking", "fdic", "markets"]
-        },
-        {
-          "headline": "Tens of thousands march in Tbilisi on second anniversary of Georgia's EU accession suspension.",
-          "file": "2026-11/2026-11-29/georgia-eu.html",
-          "tags": ["georgia", "europe", "eu", "protests", "diplomacy"]
+          "tags": [
+            "tech",
+            "nvidia",
+            "us-politics",
+            "markets",
+            "china",
+            "espionage",
+            "congress"
+          ]
         }
       ]
     },
@@ -1137,27 +2085,68 @@
         {
           "headline": "U.S. Navy disables sixth vessel defying Gulf blockade. Iran denies Kuwait attack. Oil at $147.",
           "file": "2026-11/2026-11-27/hormuz-day6.html",
-          "tags": ["iran", "middle-east", "military", "oil", "strait-of-hormuz", "diplomacy", "economy", "kuwait"]
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "oil",
+            "strait-of-hormuz",
+            "diplomacy",
+            "economy",
+            "kuwait"
+          ]
         },
         {
           "headline": "Russia fires 155 drones at Ukraine overnight. Six killed. Power outages across six oblasts. Trump says Putin wants a deal.",
           "file": "2026-11/2026-11-27/ukraine-power-grid.html",
-          "tags": ["russia", "ukraine", "war", "military", "infrastructure", "energy", "ceasefire"]
+          "tags": [
+            "russia",
+            "ukraine",
+            "war",
+            "military",
+            "infrastructure",
+            "energy",
+            "ceasefire"
+          ]
         },
         {
           "headline": "Jensen Huang set to face Congress. Republicans call for wide probe. Trump defends him and hints at pardon.",
           "file": "2026-11/2026-11-27/huang-congress.html",
-          "tags": ["tech", "nvidia", "us-politics", "markets", "china", "espionage", "congress"]
+          "tags": [
+            "tech",
+            "nvidia",
+            "us-politics",
+            "markets",
+            "china",
+            "espionage",
+            "congress"
+          ]
         },
         {
           "headline": "Some Senate Republicans signal doubts about Section 301 tariffs. Democrats see an opening.",
           "file": "2026-11/2026-11-27/tariff-gop-split.html",
-          "tags": ["us-politics", "trade", "china", "economy", "tariffs", "eu", "congress"]
+          "tags": [
+            "us-politics",
+            "trade",
+            "china",
+            "economy",
+            "tariffs",
+            "eu",
+            "congress"
+          ]
         },
         {
           "headline": "Turkey extends Iran gas deal to 2032. Pipeline exports bypass U.S. naval blockade.",
           "file": "2026-11/2026-11-27/turkey-iran-gas.html",
-          "tags": ["turkey", "iran", "middle-east", "energy", "trade", "nato", "diplomacy"]
+          "tags": [
+            "turkey",
+            "iran",
+            "middle-east",
+            "energy",
+            "trade",
+            "nato",
+            "diplomacy"
+          ]
         }
       ]
     }
