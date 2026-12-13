@@ -12,6 +12,354 @@
   ],
   "digests": [
     {
+      "date": "2026-12-12",
+      "file": "2026-12/2026-12-12.html",
+      "summary": "Russia strikes civilian buses in Zaporizhzhia killing at least 25 as a formal holiday ceasefire is signed, and a car bomb kills a Ukrainian general in Kyiv. An explosion at the Prva Iskra factory in Baric, Serbia kills at least 13 and injures more than 1,700. A 19-year-old gunman kills a security guard in a targeted attack at a Milwaukee mosque. Former Catalan president Carles Puigdemont returns to Barcelona after nine years in exile under Spain's amnesty law. Iran's Hormuz blockade enters day 21 with commercial traffic 80 percent below normal and fuel shortages worsening inside Iran.",
+      "stories": [
+        {
+          "headline": "Russia strikes buses in Zaporizhzhia, killing 25, as holiday ceasefire is signed. Car bomb kills Ukrainian general in Kyiv.",
+          "file": "2026-12/2026-12-12/ukraine-zaporizhzhia.html",
+          "tags": ["ukraine", "russia", "zaporizhzhia", "ceasefire", "strikes", "war", "kyiv"]
+        },
+        {
+          "headline": "Explosion at Serbian explosives factory kills 13, injures more than 1,700.",
+          "file": "2026-12/2026-12-12/serbia-factory.html",
+          "tags": ["serbia", "explosion", "industrial", "casualties", "balkans"]
+        },
+        {
+          "headline": "Gunman kills security guard at Milwaukee mosque in targeted attack.",
+          "file": "2026-12/2026-12-12/milwaukee-mosque.html",
+          "tags": ["usa", "terrorism", "shooting", "islamophobia", "milwaukee", "hate-crime"]
+        },
+        {
+          "headline": "Puigdemont returns to Barcelona after nine years in exile. No arrest under amnesty law.",
+          "file": "2026-12/2026-12-12/puigdemont-return.html",
+          "tags": ["spain", "catalonia", "puigdemont", "independence", "amnesty", "barcelona"]
+        },
+        {
+          "headline": "Hormuz blockade enters day 21. Iran fuel shortages worsen. Traffic 80 percent below normal.",
+          "file": "2026-12/2026-12-12/hormuz-day21.html",
+          "tags": ["iran", "hormuz", "blockade", "shipping", "oil", "energy"]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "file": "2026-12/2026-12-11.html",
+      "summary": "Trump announces Putin agreed to holiday ceasefires in Ukraine over New Year's and Orthodox Christmas, with Zelensky supporting the proposal and a prisoner exchange finalized. The Senate passes a stopgap funding bill 82 to 14, averting a government shutdown through March 19. Iran downs a U.S. MQM-170 drone over Qeshm Island on day 20 of the Hormuz blockade, and a tanker is struck leaving the strait. The Justice Department charges a Chinese businessman with leading a $2.5 billion Nvidia AI chip smuggling scheme through Megaspeed. Trump invites new Israeli Prime Minister Eisenkot to the White House.",
+      "stories": [
+        {
+          "headline": "Trump says Putin agreed to holiday ceasefires in Ukraine. Zelensky supports. Prisoner exchange finalized.",
+          "file": "2026-12/2026-12-11/trump-putin-ceasefire.html",
+          "tags": [
+            "ukraine",
+            "russia",
+            "ceasefire",
+            "trump",
+            "putin",
+            "zelensky",
+            "diplomacy",
+            "war"
+          ]
+        },
+        {
+          "headline": "Senate passes stopgap bill 82 to 14, averting shutdown through March 19.",
+          "file": "2026-12/2026-12-11/senate-shutdown-averted.html",
+          "tags": [
+            "usa",
+            "congress",
+            "shutdown",
+            "spending",
+            "budget",
+            "senate",
+            "trump"
+          ]
+        },
+        {
+          "headline": "Iran downs U.S. MQM-170 drone over Qeshm Island. Day 20 of Hormuz blockade. Tanker struck.",
+          "file": "2026-12/2026-12-11/hormuz-day20.html",
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "strait-of-hormuz",
+            "navy",
+            "usa",
+            "blockade",
+            "irgc",
+            "oil",
+            "centcom",
+            "drone"
+          ]
+        },
+        {
+          "headline": "DOJ charges Chinese businessman with $2.5 billion Nvidia chip smuggling scheme via Megaspeed.",
+          "file": "2026-12/2026-12-11/megaspeed-nvidia.html",
+          "tags": [
+            "usa",
+            "china",
+            "nvidia",
+            "trade",
+            "chips",
+            "doj",
+            "export-controls",
+            "smuggling",
+            "ai"
+          ]
+        },
+        {
+          "headline": "Trump invites Eisenkot to White House. Netanyahu vows opposition.",
+          "file": "2026-12/2026-12-11/trump-eisenkot.html",
+          "tags": [
+            "israel",
+            "usa",
+            "eisenkot",
+            "netanyahu",
+            "trump",
+            "diplomacy",
+            "middle-east"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "file": "2026-12/2026-12-10.html",
+      "summary": "Gadi Eisenkot is sworn in as Israel's prime minister after the Knesset approves his government 58 to 50, ending Netanyahu's tenure. FBI Director Kash Patel makes an unannounced trip to Moscow, the first by an FBI director since 2013, and meets with FSB chief Bortnikov. The Senate takes up the House-passed stopgap spending bill ahead of a midnight Friday shutdown deadline. Iran bans ships calling at Israeli ports from transiting the Strait of Hormuz starting January 1. Putin holds his year-end press conference and claims Russia holds a large nuclear advantage over NATO.",
+      "stories": [
+        {
+          "headline": "Eisenkot sworn in as prime minister after Knesset approves government 58 to 50. Netanyahu removed.",
+          "file": "2026-12/2026-12-10/eisenkot-pm.html",
+          "tags": [
+            "israel",
+            "politics",
+            "eisenkot",
+            "netanyahu",
+            "knesset",
+            "government",
+            "coalition",
+            "middle-east",
+            "confidence-vote"
+          ]
+        },
+        {
+          "headline": "FBI Director Patel made unannounced trip to Moscow. First FBI director visit to Russia since 2013.",
+          "file": "2026-12/2026-12-10/patel-moscow.html",
+          "tags": [
+            "usa",
+            "russia",
+            "fbi",
+            "diplomacy",
+            "fsb",
+            "ukraine",
+            "trump"
+          ]
+        },
+        {
+          "headline": "Senate takes up House stopgap bill to avert shutdown before midnight Friday.",
+          "file": "2026-12/2026-12-10/senate-shutdown.html",
+          "tags": [
+            "usa",
+            "congress",
+            "shutdown",
+            "spending",
+            "budget",
+            "trump",
+            "ukraine",
+            "senate"
+          ]
+        },
+        {
+          "headline": "Iran bans ships calling at Israeli ports from Hormuz transit starting January 1. Day 19 of blockade.",
+          "file": "2026-12/2026-12-10/hormuz-day19.html",
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "strait-of-hormuz",
+            "navy",
+            "usa",
+            "blockade",
+            "irgc",
+            "oil",
+            "israel",
+            "centcom"
+          ]
+        },
+        {
+          "headline": "Putin holds year-end press conference. Claims nuclear lead over NATO and strategic initiative in Ukraine.",
+          "file": "2026-12/2026-12-10/putin-presser.html",
+          "tags": [
+            "russia",
+            "ukraine",
+            "nuclear",
+            "putin",
+            "nato",
+            "military"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "file": "2026-12/2026-12-09.html",
+      "summary": "The House passes a stopgap spending bill 344 to 74 to fund the government through March 19 while the Senate pursues a rival package before Friday's shutdown deadline. The Knesset approves Gadi Eisenkot's new government by a narrow margin, removing Netanyahu from office. The Supreme Court hears arguments on the Trump administration's third-country deportation policy. Houthis strike Riyadh's Kingdom Tower, injuring 13. The U.S. naval blockade of Iran enters its 18th day with CENTCOM reporting more than $35 billion in Iranian oil revenue cut off.",
+      "stories": [
+        {
+          "headline": "Naval blockade of Iran enters day 18. CENTCOM says $35 billion in oil revenue cut off.",
+          "file": "2026-12/2026-12-09/hormuz-day18.html",
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "strait-of-hormuz",
+            "navy",
+            "usa",
+            "blockade",
+            "irgc",
+            "oil",
+            "centcom"
+          ]
+        },
+        {
+          "headline": "Knesset approves Eisenkot government by narrow margin. Netanyahu removed from office.",
+          "file": "2026-12/2026-12-09/eisenkot-vote.html",
+          "tags": [
+            "israel",
+            "politics",
+            "coalition",
+            "eisenkot",
+            "netanyahu",
+            "knesset",
+            "government",
+            "middle-east",
+            "confidence-vote",
+            "utj"
+          ]
+        },
+        {
+          "headline": "House passes stopgap 344 to 74. Senate pursues rival package before Friday shutdown deadline.",
+          "file": "2026-12/2026-12-09/house-stopgap.html",
+          "tags": [
+            "usa",
+            "congress",
+            "shutdown",
+            "spending",
+            "budget",
+            "trump",
+            "ukraine",
+            "senate"
+          ]
+        },
+        {
+          "headline": "Houthi missile hits Kingdom Tower in Riyadh. Thirteen injured.",
+          "file": "2026-12/2026-12-09/houthi-riyadh.html",
+          "tags": [
+            "houthis",
+            "saudi-arabia",
+            "yemen",
+            "middle-east",
+            "missile",
+            "riyadh"
+          ]
+        },
+        {
+          "headline": "Supreme Court hears arguments on Trump's third-country deportation policy. Ruling expected by June.",
+          "file": "2026-12/2026-12-09/scotus-deportations.html",
+          "tags": [
+            "usa",
+            "supreme-court",
+            "immigration",
+            "deportations",
+            "trump",
+            "due-process"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "file": "2026-12/2026-12-08.html",
+      "summary": "CIA Director Ratcliffe says the naval blockade will cut Iran's oil income to zero by December's end on day 17 of the Hormuz crisis. AfD's Ulrich Siegmund is elected premier of Saxony-Anhalt, the first far-right state leader in Germany since World War Two. Israel's Knesset prepares for a confidence vote on Eisenkot's new government by Friday. President Trump threatens to withdraw U.S. troops and suspend Ukraine aid if Congress does not avert a government shutdown by December 11. Pakistan strikes targets in Nimroz, Afghanistan, after an attack on the Reko Diq mining project.",
+      "stories": [
+        {
+          "headline": "CIA says naval blockade will cut Iran's oil income to zero by December's end. Day 17.",
+          "file": "2026-12/2026-12-08/hormuz-day17.html",
+          "tags": [
+            "iran",
+            "middle-east",
+            "military",
+            "strait-of-hormuz",
+            "navy",
+            "usa",
+            "blockade",
+            "irgc",
+            "oil",
+            "mines",
+            "cia"
+          ]
+        },
+        {
+          "headline": "Knesset to vote on Eisenkot government by Friday. Minority coalition depends on Arab outside support.",
+          "file": "2026-12/2026-12-08/eisenkot-knesset.html",
+          "tags": [
+            "israel",
+            "politics",
+            "coalition",
+            "eisenkot",
+            "netanyahu",
+            "knesset",
+            "government",
+            "middle-east",
+            "confidence-vote"
+          ]
+        },
+        {
+          "headline": "Trump threatens to withdraw troops and cut Ukraine aid if Congress does not prevent a shutdown.",
+          "file": "2026-12/2026-12-08/trump-shutdown-ukraine.html",
+          "tags": [
+            "usa",
+            "ukraine",
+            "trump",
+            "congress",
+            "shutdown",
+            "military-aid",
+            "hegseth",
+            "nato",
+            "russia"
+          ]
+        },
+        {
+          "headline": "Pakistan strikes Afghanistan after attack on Reko Diq mine. Kabul says three security personnel killed.",
+          "file": "2026-12/2026-12-08/pakistan-afghanistan.html",
+          "tags": [
+            "pakistan",
+            "afghanistan",
+            "airstrikes",
+            "nimroz",
+            "reko-diq",
+            "balochistan",
+            "terrorism",
+            "taliban",
+            "mining"
+          ]
+        },
+        {
+          "headline": "AfD's Ulrich Siegmund elected premier of Saxony-Anhalt, first far-right state leader in Germany since 1945.",
+          "file": "2026-12/2026-12-08/afd-saxony.html",
+          "tags": [
+            "germany",
+            "afd",
+            "saxony-anhalt",
+            "far-right",
+            "politics",
+            "europe",
+            "elections"
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-07",
       "file": "2026-12/2026-12-07.html",
       "summary": "Five commercial tankers strike Iranian naval mines and catch fire in the Strait of Hormuz on day 16 of the blockade. Iran offers a two-day roadmap to reopen the strait if the United States meets initial conditions. Israeli opposition leader Gadi Eisenkot announces he has formed a coalition government to replace Benjamin Netanyahu, pending a Knesset confidence vote. The U.S. Army executes Fort Hood shooter Nidal Hasan by firing squad, the first military execution in the United States since 1961. Ocean Infinity resumes its search for missing Malaysia Airlines Flight MH370 in the southern Indian Ocean.",
@@ -491,7 +839,7 @@
     {
       "date": "2026-11-30",
       "file": "2026-11/2026-11-30.html",
-      "summary": "Iran's Foreign Minister says the Strait of Hormuz could reopen within 48 hours if Washington lifts the blockade, unfreezes assets, and ends oil sanctions, while a U.S. aircraft destroys an IRGC sea drone before it lays mines on Day 9. Trump calls Zelensky's front-line ceasefire offer progress and Melania Trump says a Christmas deal is being negotiated. Feijoo and Vox begin coalition talks with Vox demanding remigration and tax cuts. The White House downplays the security risk from Jensen Huang's affair ahead of his closed-door House sessions on December 1. Xi Jinping announces Kim Jong Un will make a state visit to Beijing from December 1 to 3.",
+      "summary": "Iran's Foreign Minister says the Strait of Hormuz could reopen within 48 hours if Washington lifts the blockade, unfreezes assets, and ends oil sanctions, while a U.S. aircraft destroys an IRGC sea drone before it lays mines on Day 9. Trump calls Zelensky's front-line ceasefire offer progress and Melania Trump says a Christmas deal is being negotiated. Feijoo and Vox begin coalition talks with Vox demanding remigration and tax cuts. The White House downplays the security risk from Jensen Huang's affair ahead of his closed-door House sessions on December 1. Xi Jinping announces Kim Jong Un will make a state visit to Beijing from December 1 to 3. A Houthi missile strike kills 60 Yemeni soldiers in Saudi Arabia's Asir province. The Paris Court of Appeals upholds Nicolas Sarkozy's conviction and sentences him to five years.",
       "stories": [
         {
           "headline": "Iran FM says Hormuz reopening plan is still on the table. U.S. destroys IRGC sea drone. Day 9.",

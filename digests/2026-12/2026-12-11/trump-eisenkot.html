@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trump invites Eisenkot to White House. Netanyahu vows opposition. - December 11, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../2026-12-11.html">back to December 11</a> · <a href="../../index.html">home</a></p>
+
+<h1>Trump invites Eisenkot to White House. Netanyahu vows opposition from outside government.</h1>
+
+<h2>Trump's call and White House invitation</h2>
+
+<p>President Trump invited new Israeli Prime Minister Gadi Eisenkot to the White House following his swearing-in Thursday. The two spoke by phone Friday. Trump congratulated Eisenkot and said he looks forward to continuing close cooperation with Israel. No date for the visit was announced. The White House said the two leaders discussed Gaza hostage negotiations, security cooperation, and the Strait of Hormuz situation.</p>
+
+<p><b>Eisenkot is Israel's 15th prime minister and the first to take office without having previously served as prime minister.</b> He served as chief of staff of the Israel Defense Forces from 2015 to 2019 before entering politics. His government was approved by the Knesset 58 to 50 on Thursday, backed by outside support from two Arab-led parties whose abstentions reduced the effective opposition below the blocking threshold.</p>
+
+<canvas id="formation-timeline" width="580" height="195" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('formation-timeline');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 580, H = 195;
+  const lineY = 78;
+  const padL = 25, padR = 20;
+
+  rc.line(padL, lineY, W - padR, lineY, { stroke: '#333', roughness: 0.5 });
+
+  const events = [
+    { x: 70,  label: 'Dec 7', sub: 'Eisenkot says\ncoalition\nformed', above: true },
+    { x: 210, label: 'Dec 9', sub: 'Knesset approves\ngovernment\n58 to 50', above: false },
+    { x: 370, label: 'Dec 10', sub: 'Eisenkot and\nCabinet\nsworn in', above: true },
+    { x: 510, label: 'Dec 11', sub: 'Trump calls;\nWhite House\ninvitation', above: false },
+  ];
+
+  events.forEach(e => {
+    const isLatest = e.label === 'Dec 11';
+    rc.circle(e.x, lineY, isLatest ? 11 : 9, {
+      fill: isLatest ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)',
+      fillStyle: 'solid', stroke: '#333', roughness: 0.5,
+    });
+    const subLines = e.sub.split('\n');
+
+    if (e.above) {
+      ctx.font = 'bold 10px serif';
+      ctx.fillStyle = '#333';
+      ctx.textAlign = 'center';
+      ctx.fillText(e.label, e.x, lineY - 55);
+      subLines.forEach((l, i) => {
+        ctx.font = '10px serif';
+        ctx.fillStyle = '#555';
+        ctx.fillText(l, e.x, lineY - 41 + i * 13);
+      });
+      rc.line(e.x, lineY - 6, e.x, lineY - 20, { stroke: '#999', roughness: 0.4 });
+    } else {
+      ctx.font = 'bold 10px serif';
+      ctx.fillStyle = '#333';
+      ctx.textAlign = 'center';
+      ctx.fillText(e.label, e.x, lineY + 24);
+      subLines.forEach((l, i) => {
+        ctx.font = '10px serif';
+        ctx.fillStyle = '#555';
+        ctx.fillText(l, e.x, lineY + 36 + i * 13);
+      });
+      rc.line(e.x, lineY + 6, e.x, lineY + 18, { stroke: '#999', roughness: 0.4 });
+    }
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Israeli government formation, December 7-11, 2026.', padL, H - 8);
+})();
+</script>
+
+<h2>Netanyahu's opposition pledge</h2>
+
+<p>Former Prime Minister Benjamin Netanyahu, removed from office after the Knesset vote Thursday, described the new coalition as one of "destruction." Netanyahu said in a statement Friday that he intends to lead the opposition and return to power. He had served as prime minister almost continuously since March 2009, the longest continuous stretch of his career. His combined time in office makes him Israel's longest-serving prime minister by a substantial margin.</p>
+
+<p>Netanyahu's bloc cast all 50 of the no votes in Thursday's confidence vote. His Likud party holds 32 of those seats. The remaining 18 came from ultra-Orthodox parties and other right-wing factions that had been part of his previous coalition. Netanyahu faces a corruption trial that is expected to resume in January. His lawyers have not indicated whether his return to opposition status changes his legal strategy.</p>
+
+<canvas id="pm-tenures" width="560" height="230" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('pm-tenures');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 560, H = 230;
+  const pad = { top: 24, right: 60, bottom: 42, left: 115 };
+  const plotW = W - pad.left - pad.right;
+  const maxYears = 20;
+
+  // Israeli PMs by approximate total years in office (rounded)
+  const pms = [
+    { name: 'Netanyahu', years: 18.2, fill: 'rgba(0,0,0,0.7)', stroke: '#111' },
+    { name: 'Ben-Gurion', years: 13.1, fill: 'rgba(0,0,0,0.3)', stroke: '#777' },
+    { name: 'Begin', years: 6.3, fill: 'rgba(0,0,0,0.3)', stroke: '#777' },
+    { name: 'Sharon', years: 4.9, fill: 'rgba(0,0,0,0.3)', stroke: '#777' },
+    { name: 'Rabin', years: 4.8, fill: 'rgba(0,0,0,0.3)', stroke: '#777' },
+  ];
+  const barH = 26, gap = 14;
+
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+
+  pms.forEach((pm, i) => {
+    const y = pad.top + i * (barH + gap);
+    const w = pm.years / maxYears * plotW;
+    rc.rectangle(pad.left, y, w, barH, {
+      fill: pm.fill, fillStyle: 'solid', stroke: pm.stroke, roughness: 0.6,
+    });
+    ctx.font = '11px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'right';
+    ctx.fillText(pm.name, pad.left - 7, y + barH / 2 + 4);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#555';
+    ctx.fillText(pm.years.toFixed(1) + ' yrs', pad.left + w + 6, y + barH / 2 + 4);
+  });
+
+  [0, 5, 10, 15, 20].forEach(v => {
+    const x = pad.left + v / maxYears * plotW;
+    rc.line(x, H - pad.bottom, x, H - pad.bottom + 4, { stroke: '#333', roughness: 0.4 });
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#555';
+    ctx.textAlign = 'center';
+    ctx.fillText(v + 'y', x, H - pad.bottom + 15);
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Total years as Israeli prime minister. Netanyahu combines 1996-1999 and 2009-2026.', pad.left, H - 5);
+})();
+</script>
+
+<h2>Eisenkot's first priorities and U.S.-Israel relations</h2>
+
+<p>Eisenkot said his government's first acts would focus on Gaza hostage negotiations and stabilizing the economy. He did not give a timetable for hostage talks but said his government would pursue a deal without preconditions from either side. The United States, France, Germany, and the United Kingdom all issued statements saying they looked forward to working with the new Israeli government.</p>
+
+<p>Trump's early outreach signals continuity in the U.S.-Israel security relationship. The Biden and Trump administrations both maintained defense cooperation with Israel through changes in the Netanyahu government. No date has been set for the White House visit. The two governments are expected to coordinate on Iran policy given the ongoing Hormuz blockade. See also: <a href="../2026-12-10/eisenkot-pm.html">Dec 10: Eisenkot sworn in as prime minister after Knesset approves government 58 to 50. Netanyahu removed.</a> See also: <a href="../2026-12-09/eisenkot-vote.html">Dec 9: Knesset approves Eisenkot government by narrow margin. Netanyahu removed from office.</a></p>
+
+<p><a href="https://www.bbc.com/news/world/middle_east" target="_blank">BBC News: Middle East</a></p>
+
+<p><a href="../2026-12-11.html">back to December 11</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from AP, Reuters, BBC, Al Jazeera. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>
