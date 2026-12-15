@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nvidia's General Counsel Testifies Before the House</title>
+  <title>Nvidia General Counsel Teter Contradicts Huang</title>
 </head>
 <body>
 
 <p><a href="../2026-12-02.html">back to December 2</a> · <a href="../../index.html">home</a></p>
 
-<h1>Nvidia's General Counsel Testifies Before the House</h1>
-<p>Tim Teter, Nvidia's general counsel, testified in a closed-door House session on Wednesday. Huang made a surprise appearance at the company's GTC conference in San Jose while the session was under way. Senate Banking testimony remains scheduled for December 3.</p>
+<h1>Nvidia General Counsel Teter Contradicts Huang</h1>
+<p>Tim Teter, Nvidia's general counsel, testified in a closed session before the House on Wednesday. He told lawmakers he had personally ordered a sales block on Megaspeed in October 2025 and had informed CEO Jensen Huang right away. Huang had told the same committees on Tuesday that he could not recall when he learned of the block.</p>
 
-<h2>Teter faces lawmakers on export decisions</h2>
+<h2>The contradiction at the center of the inquiry</h2>
 
-<p>The House Foreign Affairs Committee and the House Select Committee on China held a joint closed-door session Wednesday with Tim Teter, Nvidia's general counsel. Lawmakers questioned Teter on decisions to continue selling advanced chips to China after export controls were tightened in 2022 and again in 2024. They also pressed him on Nvidia's internal compliance review process and on how the company determined whether a customer qualified for restricted product categories.</p>
+<p>Teter appeared Wednesday before the House Foreign Affairs Committee and the House Select Committee on China, one day after Jensen Huang's nearly 11-hour session before the same panels. Teter testified that he had personally ordered a halt on all sales to Megaspeed in October 2025 after Nvidia's compliance team conducted a check at Megaspeed's facilities in Malaysia and found that the company had failed the review. He said he had informed Huang of his decision right away.</p>
 
-<p>Committee members said they were frustrated that CEO Jensen Huang had pointed to Teter repeatedly during Tuesday's session as the primary decision-maker on export compliance matters. Teter told lawmakers that Nvidia followed U.S. Commerce Department guidance in every transaction and that the company had not knowingly violated export control rules. Members from both parties said they did not find the explanation satisfactory and indicated further hearings were likely.</p>
+<p>Huang had told the same committees on Tuesday that he could not recall when he had first learned that the Megaspeed sales block was in place. Teter's account directly contradicts that statement. <b>Teter said he told Huang</b> about the block immediately after ordering it. Huang said he could not place the conversation. The two accounts cannot both be correct. Committee members from both parties said they intended to recall Huang for further questioning.</p>
 
 <canvas id="timeline-chart" style="display:block; margin:20px 0;"></canvas>
 <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
@@ -28,36 +28,43 @@
   var ctx = canvas.getContext('2d');
   var rc = rough.canvas(canvas);
   var events = [
-    { date: 'Nov 9',  label: 'Alice Huang arrested. Nvidia espionage allegations surface.' },
-    { date: 'Nov 11', label: 'Senate Banking Committee requests Huang testimony.' },
-    { date: 'Nov 13', label: 'Huang resigns as Nvidia CEO temporarily; steps aside pending probe.' },
-    { date: 'Nov 24', label: 'Huang returns as CEO. Trump pardons Huang conditionally.' },
-    { date: 'Nov 28', label: 'Huang testifies before Senate Banking Committee (closed).' },
-    { date: 'Dec 1',  label: 'Huang testifies before House in closed session.' },
-    { date: 'Dec 2',  label: 'Teter testifies before House. Huang appears at GTC.' }
+    { date: 'Oct 2025',  label: 'Nvidia compliance check at Megaspeed (Malaysia) fails.' },
+    { date: 'Oct 2025',  label: 'Teter orders sales block on Megaspeed.' },
+    { date: 'Oct 2025',  label: 'Teter notifies Huang of the block, per Teter.' },
+    { date: 'Nov 2025',  label: 'Alice Huang asks Jensen Huang for a job during Trump China trip.' },
+    { date: 'Dec 1, 2026', label: 'Huang testifies before House in closed session for 11 hours.' },
+    { date: 'Dec 2, 2026', label: 'Teter testifies. Contradiction with Huang surfaces.' },
+    { date: 'Dec 3, 2026', label: 'Teter scheduled before Senate Banking Committee (open session).' }
   ];
-  var lineX = 110;
+  var lineX = 120;
   var startY = 28;
   var stepY = (H - 60) / (events.length - 1);
   rc.line(lineX, startY, lineX, H - 32, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
   events.forEach(function(e, i){
     var y = startY + i * stepY;
-    rc.circle(lineX, y, 10, { fill: i === events.length - 1 ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.25)', fillStyle: 'solid', roughness: 0.6 });
-    ctx.font = 'bold 11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'right';
+    var isLast = i === events.length - 1;
+    var isCurrent = i === events.length - 2;
+    rc.circle(lineX, y, 10, {
+      fill: isCurrent ? 'rgba(0,0,0,0.65)' : (isLast ? 'rgba(0,0,0,0.15)' : 'rgba(0,0,0,0.25)'),
+      fillStyle: 'solid', roughness: 0.6,
+      stroke: isLast ? '#888' : '#333',
+      strokeLineDash: isLast ? [4,3] : []
+    });
+    ctx.font = 'bold 11px serif'; ctx.fillStyle = isCurrent ? '#000' : '#333'; ctx.textAlign = 'right';
     ctx.fillText(e.date, lineX - 12, y + 4);
-    ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'left';
+    ctx.font = '11px serif'; ctx.fillStyle = isLast ? '#888' : '#333'; ctx.textAlign = 'left';
     ctx.fillText(e.label, lineX + 14, y + 4);
   });
   ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
-  ctx.fillText('Nvidia congressional inquiry timeline, Nov 9 through Dec 2.', 10, H - 8);
+  ctx.fillText('Nvidia and Megaspeed: sequence of events. Last entry is scheduled.', 10, H - 8);
 })();
 </script>
 
-<h2>Huang at GTC. Senate session remains scheduled.</h2>
+<h2>Alice Huang and the job request</h2>
 
-<p>While the House session was under way Wednesday morning, Jensen Huang made an unannounced appearance at Nvidia's annual GTC developer conference in San Jose, California. He addressed a room of several hundred engineers and developers. The appearance surprised congressional staff, who noted that Huang had been told to remain available for follow-up questions during the session. Nvidia said the appearance was brief and that Huang remained reachable throughout the day.</p>
+<p>Teter also testified that Megaspeed executive Alice Huang had approached Jensen Huang and asked for a job at Nvidia. Teter said the approach occurred while Jensen Huang was traveling with President Trump on his November state visit to China. Alice Huang is a senior Megaspeed executive. Nvidia has said she is not related to Jensen Huang.</p>
 
-<p>Nvidia shares fell 2.4 percent Wednesday, extending a decline that began when the congressional inquiry became public. The company's public testimony before the Senate Banking Committee remains scheduled for December 3. That session, unlike Tuesday's and Wednesday's, is expected to be open to the public and broadcast.</p>
+<p>Jensen Huang had made an unannounced appearance at Nvidia's annual GTC developer conference in San Jose while Teter's closed session was under way Wednesday morning. Congressional staff said Huang had been asked to remain available for follow-up questions during Teter's testimony. Nvidia said Huang's appearance at GTC was brief and that he was reachable throughout the day. Nvidia shares fell 2.4 percent Wednesday.</p>
 
 <canvas id="sessions-table" style="display:block; margin:20px 0;"></canvas>
 <script>
@@ -69,49 +76,55 @@
   var rc = rough.canvas(canvas);
   var rows = [
     ['Date', 'Witness', 'Committee', 'Format'],
-    ['Nov 28', 'Jensen Huang', 'Senate Banking', 'Closed'],
-    ['Dec 1',  'Jensen Huang', 'House Foreign Affairs / Select China', 'Closed'],
-    ['Dec 2',  'Tim Teter',   'House Foreign Affairs / Select China', 'Closed'],
-    ['Dec 3',  'Jensen Huang', 'Senate Banking', 'Open (scheduled)']
+    ['Dec 1, 2026',  'Jensen Huang', 'House Foreign Affairs / Select China', 'Closed'],
+    ['Dec 2, 2026',  'Tim Teter',    'House Foreign Affairs / Select China', 'Closed'],
+    ['Dec 3, 2026',  'Tim Teter',    'Senate Banking Committee', 'Open (sched.)']
   ];
-  var colW = [70, 130, 230, 150];
-  var rowH = 34;
-  var startX = 20;
-  var startY = 20;
+  var colW = [90, 120, 230, 120];
+  var rowH = 36;
+  var startX = 20, startY = 20;
   rows.forEach(function(row, ri){
     var y = startY + ri * rowH;
-    if (ri === 0){
-      rc.rectangle(startX, y, W - 40, rowH, { fill: 'rgba(0,0,0,0.08)', fillStyle: 'solid', roughness: 0.5 });
+    if(ri === 0){
+      rc.rectangle(startX, y, W - 40, rowH, {
+        fill: 'rgba(0,0,0,0.08)', fillStyle: 'solid', roughness: 0.4
+      });
     }
-    if (ri === rows.length - 1){
-      rc.rectangle(startX, y, W - 40, rowH, { fill: 'rgba(0,0,0,0.04)', fillStyle: 'solid', roughness: 0.5, strokeLineDash: [4,4] });
+    if(ri === rows.length - 1){
+      rc.rectangle(startX, y, W - 40, rowH, {
+        fill: 'rgba(0,0,0,0.03)', fillStyle: 'solid', roughness: 0.4,
+        strokeLineDash: [5, 4]
+      });
     }
     var x = startX;
     row.forEach(function(cell, ci){
-      var isHeader = (ri === 0);
-      ctx.font = isHeader ? 'bold 11px serif' : '11px serif';
-      ctx.fillStyle = '#333';
+      ctx.font = ri === 0 ? 'bold 11px serif' : '11px serif';
+      ctx.fillStyle = ri === rows.length - 1 ? '#888' : '#333';
       ctx.textAlign = 'left';
       ctx.fillText(cell, x + 6, y + rowH / 2 + 4);
       x += colW[ci];
     });
-    if (ri < rows.length - 1){
-      rc.line(startX, y + rowH, startX + (W - 40), y + rowH, { stroke: 'rgba(0,0,0,0.1)', roughness: 0.3 });
+    if(ri < rows.length - 1){
+      rc.line(startX, y + rowH, startX + (W - 40), y + rowH, {
+        stroke: 'rgba(0,0,0,0.1)', roughness: 0.3
+      });
     }
   });
-  rc.rectangle(startX, startY, W - 40, rows.length * rowH, { stroke: '#333', roughness: 0.5, fill: 'rgba(0,0,0,0)', fillStyle: 'solid' });
+  rc.rectangle(startX, startY, W - 40, rows.length * rowH, {
+    stroke: '#333', roughness: 0.5, fill: 'rgba(0,0,0,0)', fillStyle: 'solid'
+  });
   ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
-  ctx.fillText('Congressional sessions involving Nvidia witnesses.', startX, startY + rows.length * rowH + 18);
+  ctx.fillText('Nvidia congressional sessions. Last row is a scheduled future session.', startX, startY + rows.length * rowH + 18);
 })();
 </script>
 
 <h2>What comes next</h2>
 
-<p>The December 3 open Senate session is expected to be the most consequential of the series. It will be the first time Huang testifies on the record in a public forum. Democrats on the Senate Banking Committee have said they intend to ask about specific chip sales to Chinese customers between 2022 and 2025. Republicans have signaled they want to focus on export control policy rather than on Nvidia's conduct.</p>
+<p>The December 3 open Senate session before the Banking Committee is expected to be the first time testimony in this inquiry is public and on the record. Democrats have said they intend to focus on when Huang knew about the Megaspeed block and what he did after learning of it. Republicans have said they want to focus on export control policy more broadly.</p>
 
-<p>The Commerce Department has not opened a formal enforcement proceeding against Nvidia. Legal analysts said Wednesday's testimony by Teter did not change that picture. Any criminal referral would require a finding by Justice Department prosecutors that Nvidia knowingly violated export rules, a standard that is difficult to meet.</p>
+<p>The Commerce Department has not opened a formal enforcement proceeding against Nvidia. The contradiction between Teter's and Huang's accounts is a factual dispute that lawmakers are likely to press further. If Huang is recalled, he will face questions he cannot answer by saying he could not recall.</p>
 
-<p>Related: <a href="../2026-12-01/huang-house.html">Huang testifies before House (Dec 1)</a> · <a href="../2026-12-03/huang-banking.html">Huang before Senate Banking Committee (Dec 3)</a> · <a href="../../2026-11/2026-11-30/huang-washington.html">Huang arrives in Washington (Nov 30)</a> · <a href="../../2026-11/2026-11-28/huang-senate.html">Huang before Senate Banking (Nov 28)</a></p>
+<p>Related: <a href="../2026-12-01/huang-house.html">Huang testifies before House in closed session (Dec 1)</a> · <a href="../2026-12-03/huang-banking.html">Huang before Senate Banking Committee (Dec 3)</a></p>
 
 <p><small>Source: <a href="https://www.reuters.com">Reuters</a></small></p>
 

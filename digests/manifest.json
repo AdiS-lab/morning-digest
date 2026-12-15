@@ -12,6 +12,38 @@
   ],
   "digests": [
     {
+      "date": "2026-12-15",
+      "file": "2026-12/2026-12-15.html",
+      "summary": "Trump hosts G20 leaders at his Doral resort in Miami, signing trade deals with India and Vietnam while Putin joins by video and clashes with European leaders over Ukraine. Ukraine and Russia swap 500 prisoners of war each at the Belarus border in the largest exchange of the war. Iran's foreign minister says Tehran is ready to return to Pakistan ceasefire terms and that the Strait of Hormuz could reopen within 48 hours. Israel's new Prime Minister Eisenkot launches an independent commission of inquiry into October 7 intelligence failures. An explosion at a coal mine near Asansol, India traps dozens of workers underground.",
+      "stories": [
+        {
+          "headline": "Trump hosts G20 at Doral. Signs deals with India and Vietnam. Putin joins by video, clashes with Europe over Ukraine.",
+          "file": "2026-12/2026-12-15/g20-miami.html",
+          "tags": ["g20", "trump", "xi", "china", "india", "vietnam", "trade", "russia", "ukraine", "putin"]
+        },
+        {
+          "headline": "Ukraine and Russia exchange 500 prisoners each in largest swap of the war. First day of two-day transfer.",
+          "file": "2026-12/2026-12-15/ukraine-pows.html",
+          "tags": ["ukraine", "russia", "prisoner-exchange", "pows", "ceasefire", "war", "belarus"]
+        },
+        {
+          "headline": "Iran says Hormuz strait could reopen in 48 hours. Offers return to Pakistan ceasefire terms. Day 24.",
+          "file": "2026-12/2026-12-15/hormuz-day24.html",
+          "tags": ["iran", "hormuz", "blockade", "shipping", "oil", "ceasefire", "pakistan"]
+        },
+        {
+          "headline": "Eisenkot government launches independent inquiry into October 7 intelligence failures.",
+          "file": "2026-12/2026-12-15/eisenkot-oct7.html",
+          "tags": ["israel", "eisenkot", "oct7", "investigation", "government", "hamas", "intelligence"]
+        },
+        {
+          "headline": "Explosion at coal mine near Asansol, India traps dozens underground. Rescue teams deployed.",
+          "file": "2026-12/2026-12-15/india-mine.html",
+          "tags": ["india", "mine", "accident", "west-bengal", "asansol", "disaster"]
+        }
+      ]
+    },
+    {
       "date": "2026-12-12",
       "file": "2026-12/2026-12-12.html",
       "summary": "Russia strikes civilian buses in Zaporizhzhia killing at least 25 as a formal holiday ceasefire is signed, and a car bomb kills a Ukrainian general in Kyiv. An explosion at the Prva Iskra factory in Baric, Serbia kills at least 13 and injures more than 1,700. A 19-year-old gunman kills a security guard in a targeted attack at a Milwaukee mosque. Former Catalan president Carles Puigdemont returns to Barcelona after nine years in exile under Spain's amnesty law. Iran's Hormuz blockade enters day 21 with commercial traffic 80 percent below normal and fuel shortages worsening inside Iran.",
@@ -688,7 +720,7 @@
     {
       "date": "2026-12-02",
       "file": "2026-12/2026-12-02.html",
-      "summary": "Warren Buffett dies at age 96; Berkshire Hathaway confirms Greg Abel as successor. The U.S. naval blockade of the Strait of Hormuz enters its eleventh day as Trump says he is no longer seeking a deal with Iran and Brent crude holds above $98. Nvidia general counsel Tim Teter testifies before the House and reportedly contradicts Jensen Huang's account, saying Alice Huang asked Huang for a job at Nvidia. Gadi Eisenkot races to finalize an Israeli coalition before his Sunday deadline. Trump approves an F-35 sale to Turkey after Ankara agrees to remove Russian S-400 systems.",
+      "summary": "Warren Buffett, Berkshire Hathaway's Chairman Emeritus, dies at 96; Greg Abel continues as CEO. The Strait of Hormuz blockade enters day 11 as Iran warns of counter-measures and Trump says he is no longer seeking a deal. Nvidia general counsel Tim Teter contradicts Jensen Huang's testimony before the House, saying he told Huang right away about the Megaspeed sales block. Eisenkot finalizes coalition deals with Bennett and Lapid, closing in on the 61-seat threshold to form an Israeli government. Trump says Turkey can rejoin the F-35 program once S-400 removal is verified.",
       "stories": [
         {
           "headline": "Warren Buffett dies at 96.",
@@ -719,7 +751,7 @@
           ]
         },
         {
-          "headline": "Nvidia's top lawyer testifies before the House. Huang appears at GTC conference.",
+          "headline": "Nvidia general counsel Teter contradicts Huang. Teter says he told Huang right away about Megaspeed block.",
           "file": "2026-12/2026-12-02/nvidia-teter.html",
           "tags": [
             "nvidia",
@@ -733,7 +765,7 @@
           ]
         },
         {
-          "headline": "Eisenkot says he is close to forming a government. Netanyahu could be replaced.",
+          "headline": "Eisenkot finalizes deals with Bennett and Lapid. Coalition closes in on 61-seat threshold.",
           "file": "2026-12/2026-12-02/eisenkot-coalition.html",
           "tags": [
             "israel",
@@ -746,7 +778,7 @@
           ]
         },
         {
-          "headline": "Trump approves F-35 sale to Turkey. Ankara removes Russian S-400 systems.",
+          "headline": "Trump says Turkey can rejoin F-35 program. Hegseth says S-400 removal must be verified first.",
           "file": "2026-12/2026-12-02/turkey-f35.html",
           "tags": [
             "turkey",
