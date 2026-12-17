@@ -32,7 +32,7 @@
 <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
 
 <canvas id="c1" width="600" height="240" style="display:block; margin: 20px 0;"></canvas>
-<p><small>Brent crude oil price (USD/barrel) by day of the Hormuz blockade, November 22 to December 3, 2026.</small></p>
+<p><small>Brent crude (USD/barrel): pre-blockade baseline through Day 12. Red segment marks the sharp fall from peak.</small></p>
 
 <script>
 (function() {
@@ -40,19 +40,20 @@
   var ctx = canvas.getContext('2d');
   var rc = rough.canvas(canvas);
   var W = 600, H = 240;
-  var padL = 50, padR = 20, padT = 20, padB = 50;
+  var padL = 55, padR = 30, padT = 20, padB = 50;
   var plotW = W - padL - padR;
   var plotH = H - padT - padB;
-  var minVal = 90, maxVal = 115, range = maxVal - minVal;
+  var minVal = 65, maxVal = 155, range = maxVal - minVal;
 
-  var prices = [102, 104, 101, 106, 108, 110, 107, 105, 103, 99, 97, 94];
+  var prices = [75, 141, 143, 145, 146, 147, 147, 95, 95, 96, 96, 98, 94];
+  var labels = ['Pre','D1','D2','D3','D4','D5','D6','D7','D8','D9','D10','D11','D12'];
   var n = prices.length;
   var xStep = plotW / (n - 1);
 
   function xAt(i) { return padL + i * xStep; }
   function yAt(v) { return padT + plotH - ((v - minVal) / range) * plotH; }
 
-  var gridPrices = [90, 95, 100, 105, 110, 115];
+  var gridPrices = [75, 100, 125, 150];
   gridPrices.forEach(function(v) {
     var gy = yAt(v);
     rc.line(padL, gy, W - padR, gy, { stroke: 'rgba(0,0,0,0.07)', roughness: 0.3 });
@@ -66,9 +67,10 @@
   rc.line(padL, padT + plotH, W - padR, padT + plotH, { stroke: '#333', roughness: 0.5 });
 
   for (var i = 0; i < n - 1; i++) {
+    var isFall = (i === 6);
     rc.line(xAt(i), yAt(prices[i]), xAt(i + 1), yAt(prices[i + 1]), {
-      stroke: 'rgba(0,0,0,0.6)',
-      strokeWidth: 1.5,
+      stroke: isFall ? '#c33' : 'rgba(0,0,0,0.6)',
+      strokeWidth: isFall ? 2.5 : 1.5,
       roughness: 0.6
     });
   }
@@ -84,13 +86,14 @@
     ctx.font = '9px serif';
     ctx.fillStyle = '#777';
     ctx.textAlign = 'center';
-    ctx.fillText('D' + (j + 1), xAt(j), padT + plotH + 15);
+    ctx.fillText(labels[j], xAt(j), padT + plotH + 15);
   }
 
   ctx.font = 'bold 10px serif';
   ctx.fillStyle = '#333';
   ctx.textAlign = 'left';
-  ctx.fillText('$94', xAt(n - 1) + 7, yAt(prices[n - 1]) + 4);
+  ctx.fillText('$147', xAt(5) + 5, yAt(prices[5]) - 6);
+  ctx.fillText('$94', xAt(n - 1) + 5, yAt(prices[n - 1]) + 4);
 })();
 </script>
 
