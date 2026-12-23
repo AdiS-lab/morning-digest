@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morocco names first ambassador to Israel. Eisenkot hails appointment. - December 14, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../2026-12-14.html">back to December 14</a> · <a href="../../index.html">home</a></p>
+
+<h1>Morocco names first ambassador to Israel. Eisenkot, whose family is from Morocco, calls it an exciting moment.</h1>
+
+<h2>The appointment</h2>
+
+<p>King Mohammed VI of Morocco appointed career diplomat Zineb Bentahila as Morocco's first resident ambassador to Israel on Monday. Bentahila previously served in Morocco's Washington mission. The appointment marks a formal upgrade in the relationship that began with normalization in December 2020 under the Abraham Accords. Morocco and Israel had operated through lower-level diplomatic representation for the previous six years.</p>
+
+<p>Israeli Prime Minister Gadi Eisenkot, who was sworn into office on December 10, welcomed the appointment in a brief statement. Eisenkot said it was "an exciting event for all citizens of Israel, particularly for those with roots in Morocco." <b>His family immigrated to Israel from Morocco in the 1950s, as did roughly 250,000 other Moroccan Jews during that decade.</b> Israel has not yet confirmed its own ambassador appointment to Rabat. Morocco's normalization agreement was brokered with US recognition of Moroccan sovereignty over Western Sahara as a component of the deal.</p>
+
+<canvas id="accords-timeline" width="620" height="250" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('accords-timeline');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 620, H = 250;
+  const lineY = 110;
+  const pad = { left: 40, right: 30 };
+
+  rc.line(pad.left, lineY, W - pad.right, lineY, { stroke: '#333', roughness: 0.5 });
+
+  const events = [
+    { x: 80,  year: '2020', label: 'UAE and\nBahrain\nnormalize', above: true, highlight: false },
+    { x: 190, year: 'Sep 2020', label: 'Sudan\nnormalizes', above: false, highlight: false },
+    { x: 300, year: 'Dec 2020', label: 'Morocco\nnormalizes', above: true, highlight: true },
+    { x: 420, year: 'Sep 2023', label: 'Morocco-Israel\nembassies\nreaffirmed', above: false, highlight: false },
+    { x: 530, year: 'Dec 2026', label: 'Morocco\nappoints\nambassador', above: true, highlight: true },
+  ];
+
+  events.forEach(e => {
+    rc.circle(e.x, lineY, e.highlight ? 14 : 10, {
+      fill: e.highlight ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.22)',
+      fillStyle: 'solid', stroke: '#333', roughness: 0.5,
+    });
+    const lines = e.label.split('\n');
+    if (e.above) {
+      rc.line(e.x, lineY - 7, e.x, lineY - 32, { stroke: '#555', roughness: 0.4 });
+      ctx.font = 'bold 9px serif';
+      ctx.fillStyle = '#888';
+      ctx.textAlign = 'center';
+      ctx.fillText(e.year, e.x, lineY - 48 - lines.length * 13);
+      lines.forEach((ln, i) => {
+        ctx.font = e.highlight ? 'bold 10px serif' : '10px serif';
+        ctx.fillStyle = e.highlight ? '#111' : '#333';
+        ctx.textAlign = 'center';
+        ctx.fillText(ln, e.x, lineY - 46 + i * 13 - lines.length * 13 + 13);
+      });
+    } else {
+      rc.line(e.x, lineY + 7, e.x, lineY + 32, { stroke: '#555', roughness: 0.4 });
+      lines.forEach((ln, i) => {
+        ctx.font = e.highlight ? 'bold 10px serif' : '10px serif';
+        ctx.fillStyle = e.highlight ? '#111' : '#333';
+        ctx.textAlign = 'center';
+        ctx.fillText(ln, e.x, lineY + 46 + i * 13);
+      });
+      ctx.font = 'bold 9px serif';
+      ctx.fillStyle = '#888';
+      ctx.textAlign = 'center';
+      ctx.fillText(e.year, e.x, lineY + 46 + lines.length * 13 + 10);
+    }
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Abraham Accords normalization milestones involving Morocco and Israel, 2020 to 2026.', pad.left, H - 8);
+})();
+</script>
+
+<h2>Abraham Accords and regional context</h2>
+
+<p>Morocco's normalization with Israel in December 2020 was part of a series of agreements brokered by the Trump administration that also included the United Arab Emirates, Bahrain, and Sudan. The accords were the first Arab-Israeli normalization agreements since Jordan signed a peace treaty in 1994. Saudi Arabia did not join the accords, though back-channel security cooperation between Riyadh and Jerusalem had deepened significantly by 2025.</p>
+
+<p>The appointment of a resident ambassador is a standard diplomatic step that Morocco had not taken for the first six years of the relationship, citing public opinion and sensitivity around the Palestinian question. Eisenkot's government has signaled an interest in deepening the accords and has moved quickly on several normalization items in its first days in office. Israel has not yet confirmed its own ambassador appointment to Rabat, though officials said one would follow shortly.</p>
+
+<canvas id="accords-table" width="560" height="210" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('accords-table');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 560, H = 210;
+
+  const headers = ['Country', 'Year', 'Resident ambassador'];
+  const rows = [
+    ['Egypt', '1979', 'Yes (since 1980)'],
+    ['Jordan', '1994', 'Yes (since 1995)'],
+    ['UAE', '2020', 'Yes (since 2021)'],
+    ['Bahrain', '2020', 'Yes (since 2021)'],
+    ['Sudan', '2020', 'Agreement only'],
+    ['Morocco', '2020', 'Dec 2026 (new)'],
+  ];
+
+  const colW = [160, 90, 270];
+  const rowH = 26;
+  const startX = 20, startY = 15;
+
+  let cx = startX;
+  headers.forEach((h, i) => {
+    rc.rectangle(cx, startY, colW[i], rowH, {
+      fill: 'rgba(0,0,0,0.12)', fillStyle: 'solid', stroke: '#333', roughness: 0.5,
+    });
+    ctx.font = 'bold 11px serif';
+    ctx.fillStyle = '#222';
+    ctx.textAlign = 'left';
+    ctx.fillText(h, cx + 8, startY + rowH / 2 + 4);
+    cx += colW[i];
+  });
+
+  rows.forEach((row, ri) => {
+    cx = startX;
+    const y = startY + (ri + 1) * rowH;
+    const isMorocco = ri === 5;
+    row.forEach((cell, ci) => {
+      rc.rectangle(cx, y, colW[ci], rowH, {
+        fill: isMorocco ? 'rgba(0,0,0,0.08)' : 'rgba(0,0,0,0.0)',
+        fillStyle: 'solid', stroke: '#ccc', roughness: 0.4,
+      });
+      ctx.font = isMorocco ? 'bold 11px serif' : '11px serif';
+      ctx.fillStyle = '#333';
+      ctx.textAlign = 'left';
+      ctx.fillText(cell, cx + 8, y + rowH / 2 + 4);
+      cx += colW[ci];
+    });
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Arab states with formal diplomatic relations with Israel and resident ambassador status.', startX, H - 8);
+})();
+</script>
+
+<p>See also: <a href="../2026-12-11/trump-eisenkot.html">Dec 11: Trump invites Eisenkot to White House. Netanyahu vows opposition.</a></p>
+<p>See also: <a href="../2026-12-10/eisenkot-pm.html">Dec 10: Eisenkot sworn in as prime minister after Knesset approves government 58 to 50.</a></p>
+
+<p><a href="https://www.reuters.com/world/middle-east/" target="_blank">Reuters: Middle East</a></p>
+
+<p><a href="../2026-12-14.html">back to December 14</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from AP, Reuters, BBC, Al Jazeera. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

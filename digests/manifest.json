@@ -12,6 +12,198 @@
   ],
   "digests": [
     {
+      "date": "2026-12-21",
+      "file": "2026-12/2026-12-21.html",
+      "summary": "Iran extends its Hormuz strike corridor to over 500 miles on day 30, hitting a bulk carrier and tanker and claiming four more tanker explosions and two mine strikes, as Iran and Russia discuss joint Gulf security architecture. A drone strike on the Mawasir market in Nyala, South Darfur kills at least 43 civilians including 10 children, with 150+ wounded. The UN Security Council names Catherine Pollard caretaker leader after 11 failed votes to succeed Guterres, whose term ends December 31, making her the first woman to head the UN. Ukraine strikes the Ilsky oil refinery in Russia's Krasnodar region, causing multiple fires. A targeted explosion in a Tehran suburb kills two people.",
+      "stories": [
+        {
+          "headline": "Iran strikes bulk carrier and tanker in Strait of Hormuz. Strike corridor reaches Iraqi coast. Day 30.",
+          "file": "2026-12/2026-12-21/hormuz-day30.html",
+          "tags": ["iran", "hormuz", "blockade", "shipping", "oil", "navy", "us-military", "escalation", "irgc", "russia", "iraq", "mines"]
+        },
+        {
+          "headline": "Drone strike on market in Nyala kills at least 43 civilians. South Darfur.",
+          "file": "2026-12/2026-12-21/sudan-nyala.html",
+          "tags": ["sudan", "darfur", "nyala", "rsf", "drone", "civilians", "humanitarian", "war", "un"]
+        },
+        {
+          "headline": "UN Security Council names Catherine Pollard caretaker leader. First woman to head the UN.",
+          "file": "2026-12/2026-12-21/un-pollard.html",
+          "tags": ["united-nations", "guterres", "pollard", "security-council", "leadership", "multilateral", "guyana"]
+        },
+        {
+          "headline": "Ukraine strikes Ilsky oil refinery in Russia's Krasnodar region. Multiple fires reported.",
+          "file": "2026-12/2026-12-21/ukraine-krasnodar.html",
+          "tags": ["ukraine", "russia", "krasnodar", "oil-refinery", "drones", "strikes", "infrastructure", "crimea"]
+        },
+        {
+          "headline": "Two killed in explosion in Tehran suburb. Iranian media calls it a targeted assassination.",
+          "file": "2026-12/2026-12-21/tehran-assassination.html",
+          "tags": ["iran", "tehran", "assassination", "explosion", "irgc", "security", "conflict"]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "file": "2026-12/2026-12-20.html",
+      "summary": "Israel sees its largest anti-government protests since Prime Minister Eisenkot took office, with 43 police injured and 45 arrested as Netanyahu loyalists block highways. Ukraine strikes the Crimean Bridge rail section with roughly 200 munitions, with Ukraine declaring the railway unfit for transport. Iran resumes Hormuz shipping harassment on day 29 after a weather closure lifts Sunday morning, with 12 vessels still stuck since December 1. Bangladesh deploys thousands of security forces after Hasina supporters clash with police, killing eight, in Gopalganj and Madaripur. India and Pakistan summon each other's diplomats over a border killing in Punjab.",
+      "stories": [
+        {
+          "headline": "Thousands protest in Israel in largest rally since Eisenkot took office. Forty-three officers injured.",
+          "file": "2026-12/2026-12-20/israel-protests.html",
+          "tags": ["israel", "protests", "eisenkot", "netanyahu", "tel-aviv", "police", "coalition", "knesset", "hostages"]
+        },
+        {
+          "headline": "Ukraine strikes Crimean Bridge rail section with 200 munitions. Railway declared unfit for transport.",
+          "file": "2026-12/2026-12-20/ukraine-crimea-bridge.html",
+          "tags": ["ukraine", "russia", "crimea", "kerch-bridge", "drones", "missiles", "logistics", "infrastructure"]
+        },
+        {
+          "headline": "Iran harassment of Hormuz shipping continues after weather closure lifts. Day 29.",
+          "file": "2026-12/2026-12-20/hormuz-day29.html",
+          "tags": ["iran", "hormuz", "blockade", "shipping", "oil", "navy", "us-military", "escalation", "irgc", "weather"]
+        },
+        {
+          "headline": "Eight killed in Bangladesh as security forces clash with Hasina supporters. Thousands of troops deployed.",
+          "file": "2026-12/2026-12-20/bangladesh-hasina.html",
+          "tags": ["bangladesh", "hasina", "awami-league", "protests", "tarique-rahman", "gopalganj", "security-forces"]
+        },
+        {
+          "headline": "India and Pakistan summon each other's diplomats over border killing in Punjab.",
+          "file": "2026-12/2026-12-20/india-pakistan-border.html",
+          "tags": ["india", "pakistan", "border", "diplomacy", "punjab", "bsf", "kashmir", "south-asia"]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "file": "2026-12/2026-12-19.html",
+      "summary": "Iran launches 33 anti-ship cruise missiles in seven hours in the Strait of Hormuz on day 28, with two tankers hitting mines and Iran's security council citing orders to break the U.S. naval blockade. Romania blames Russia for drone strikes on three merchant ships in Romanian territorial waters, with an F-16 shooting down a drone. Trump threatens to withdraw U.S. troops from South Korea unless a trade and cost deal is reached, and plans to meet Kim Jong Un in 2027. Saudi-led strikes kill at least seven in Sanaa as Houthis claim retaliatory strikes on Saudi power stations in Jazan. France deploys 70,000 police for cost-of-living protests that draw 73,000 marchers and result in 650 arrests.",
+      "stories": [
+        {
+          "headline": "Iran fires 33 missiles at shipping in seven hours. Two tankers hit mines. Day 28.",
+          "file": "2026-12/2026-12-19/hormuz-day28.html",
+          "tags": ["iran", "hormuz", "blockade", "shipping", "oil", "navy", "us-military", "escalation", "irgc", "mines"]
+        },
+        {
+          "headline": "Romania blames Russia for drone strikes on three ships in Black Sea. F-16 shoots down drone.",
+          "file": "2026-12/2026-12-19/romania-blacksea.html",
+          "tags": ["romania", "russia", "black-sea", "drones", "nato", "shipping", "ukraine", "escalation"]
+        },
+        {
+          "headline": "Trump threatens to pull U.S. troops from South Korea unless trade deal is reached. Plans Kim meeting in 2027.",
+          "file": "2026-12/2026-12-19/trump-korea-troops.html",
+          "tags": ["trump", "south-korea", "us-military", "trade", "kim-jong-un", "north-korea", "alliance", "pentagon"]
+        },
+        {
+          "headline": "Saudi-led strikes kill at least seven in Sanaa. Houthis hit Saudi power stations.",
+          "file": "2026-12/2026-12-19/yemen-saudi.html",
+          "tags": ["yemen", "houthis", "saudi-arabia", "sanaa", "strikes", "jazan", "red-sea", "middle-east"]
+        },
+        {
+          "headline": "France deploys 70,000 police for cost-of-living protests. Seventy-three thousand march. 650 arrested.",
+          "file": "2026-12/2026-12-19/france-protests.html",
+          "tags": ["france", "protests", "cost-of-living", "yellow-vests", "police", "macron", "social-unrest"]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "file": "2026-12/2026-12-18.html",
+      "summary": "Iran threatens to attack U.S. Navy vessels directly as the Hormuz blockade enters day 27 and oil prices rise. Ukraine strikes the Kerch Bridge linking Crimea to Russia and Zelensky proposes extending a holiday ceasefire through January 8. WHO Director-General Tedros arrives in Congo and calls for a six-month truce to fight an Ebola outbreak that has killed more than 6,700 people. The UN Security Council adopts a French-drafted resolution setting a phased UNIFIL withdrawal from Lebanon by end of 2027, with Russia and China abstaining. At least 15 migrants die in a shipwreck off Lampedusa.",
+      "stories": [
+        {
+          "headline": "Iran threatens to strike U.S. warships in the Strait of Hormuz. Day 27.",
+          "file": "2026-12/2026-12-18/hormuz-day27.html",
+          "tags": ["iran", "hormuz", "blockade", "shipping", "oil", "navy", "us-military", "escalation", "irgc"]
+        },
+        {
+          "headline": "Ukraine strikes Kerch Bridge. Zelensky proposes extended holiday ceasefire through January 8.",
+          "file": "2026-12/2026-12-18/kerch-ceasefire.html",
+          "tags": ["ukraine", "russia", "crimea", "kerch-bridge", "ceasefire", "zelensky", "trump", "witkoff"]
+        },
+        {
+          "headline": "WHO Director-General arrives in Congo. Calls for six-month truce to fight Ebola.",
+          "file": "2026-12/2026-12-18/congo-ebola.html",
+          "tags": ["congo", "drc", "ebola", "who", "tedros", "health", "africa", "m23", "ceasefire"]
+        },
+        {
+          "headline": "UN Security Council sets phased UNIFIL withdrawal from Lebanon by end of 2027. Russia and China abstain.",
+          "file": "2026-12/2026-12-18/unifil-lebanon.html",
+          "tags": ["lebanon", "unifil", "un", "security-council", "france", "israel", "peacekeeping", "middle-east"]
+        },
+        {
+          "headline": "At least 15 migrants die in shipwreck off Lampedusa.",
+          "file": "2026-12/2026-12-18/mediterranean-migrants.html",
+          "tags": ["migrants", "mediterranean", "lampedusa", "italy", "shipwreck", "frontex", "iom", "libya"]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "file": "2026-12/2026-12-17.html",
+      "summary": "Iran strikes eight oil tankers in a single day in the Strait of Hormuz, the highest one-day total since the crisis began, with the IRGC declaring a new era of maritime control. Congress votes 415-5 and 98-1 to override Trump's veto of the Epstein Files Transparency Act, the first successful override of his second term. The Philippines Senate convicts Vice President Sara Duterte 15-4-1, removing her from office and barring her from public office permanently. Israel kills four Nepali UN peacekeepers with an artillery shell that strikes an UNDOF post in the Syria-Israel demilitarized zone. British Prime Minister Burnham proposes abolishing the House of Lords and replacing it with an elected Senate of the Nations and Regions.",
+      "stories": [
+        {
+          "headline": "Iran strikes eight tankers in one day. Highest single-day total. IRGC declares new era of maritime control. Day 26.",
+          "file": "2026-12/2026-12-17/hormuz-day26.html",
+          "tags": ["iran", "hormuz", "blockade", "shipping", "oil", "navy", "us-military", "escalation"]
+        },
+        {
+          "headline": "Congress overrides Trump veto of Epstein Files Transparency Act. First successful override of his second term.",
+          "file": "2026-12/2026-12-17/epstein-veto.html",
+          "tags": ["trump", "epstein", "congress", "veto-override", "doj", "transparency", "senate", "house"]
+        },
+        {
+          "headline": "Philippines Senate convicts Vice President Sara Duterte. Removed from office, barred from public office for life.",
+          "file": "2026-12/2026-12-17/duterte-conviction.html",
+          "tags": ["philippines", "duterte", "impeachment", "conviction", "marcos", "senate", "corruption"]
+        },
+        {
+          "headline": "Israel kills four Nepali UN peacekeepers in Syria. Artillery shell hits UNDOF observation post in demilitarized zone.",
+          "file": "2026-12/2026-12-17/nepal-undof.html",
+          "tags": ["israel", "syria", "un", "peacekeepers", "nepal", "golan", "undof", "artillery"]
+        },
+        {
+          "headline": "UK proposes abolishing House of Lords. Would replace with elected Senate of Nations and Regions.",
+          "file": "2026-12/2026-12-17/uk-lords.html",
+          "tags": ["uk", "house-of-lords", "burnham", "parliament", "reform", "senate", "devolution"]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "file": "2026-12/2026-12-16.html",
+      "summary": "Iran escalates attacks in the Strait of Hormuz, declaring a new phase of management after four tankers catch fire on day 25. The G20 closes with the Doral Declaration, the first communique to omit climate change, with no mention of Ukraine and without Brazil's endorsement. France's Macron calls for an unbroken ceasefire from December 24 to January 8 and urges an armistice. North Korea fires ballistic missiles toward the Yellow Sea for the third time in a week. The India coal mine death toll rises to 18 with up to 55 still trapped.",
+      "stories": [
+        {
+          "headline": "Iran escalates Hormuz attacks. Four tankers on fire. Declares new phase of management. Day 25.",
+          "file": "2026-12/2026-12-16/hormuz-day25.html",
+          "tags": ["iran", "hormuz", "blockade", "shipping", "oil", "navy", "us-military", "escalation"]
+        },
+        {
+          "headline": "G20 closes with Doral Declaration. Climate and Ukraine omitted for the first time. Brazil refuses to sign.",
+          "file": "2026-12/2026-12-16/g20-doral.html",
+          "tags": ["g20", "trump", "doral", "climate", "ukraine", "trade", "brazil", "declaration", "miami"]
+        },
+        {
+          "headline": "Macron calls for unbroken Ukraine ceasefire December 24 to January 8, pushes for armistice.",
+          "file": "2026-12/2026-12-16/macron-armistice.html",
+          "tags": ["ukraine", "russia", "ceasefire", "armistice", "macron", "france", "christmas", "new-year", "sanctions"]
+        },
+        {
+          "headline": "North Korea fires ballistic missiles toward Yellow Sea. Third weapons test this week.",
+          "file": "2026-12/2026-12-16/north-korea-missiles.html",
+          "tags": ["north-korea", "missile", "yellow-sea", "nuclear", "south-korea", "weapons-test"]
+        },
+        {
+          "headline": "India coal mine death toll rises to 18. Up to 55 workers still trapped underground.",
+          "file": "2026-12/2026-12-16/india-mine.html",
+          "tags": ["india", "mine", "accident", "west-bengal", "asansol", "disaster", "coal"]
+        }
+      ]
+    },
+    {
       "date": "2026-12-15",
       "file": "2026-12/2026-12-15.html",
       "summary": "Trump hosts G20 leaders at his Doral resort in Miami, signing trade deals with India and Vietnam while Putin joins by video and clashes with European leaders over Ukraine. Ukraine and Russia swap 500 prisoners of war each at the Belarus border in the largest exchange of the war. Iran's foreign minister says Tehran is ready to return to Pakistan ceasefire terms and that the Strait of Hormuz could reopen within 48 hours. Israel's new Prime Minister Eisenkot launches an independent commission of inquiry into October 7 intelligence failures. An explosion at a coal mine near Asansol, India traps dozens of workers underground.",
@@ -40,6 +232,70 @@
           "headline": "Explosion at coal mine near Asansol, India traps dozens underground. Rescue teams deployed.",
           "file": "2026-12/2026-12-15/india-mine.html",
           "tags": ["india", "mine", "accident", "west-bengal", "asansol", "disaster"]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "file": "2026-12/2026-12-14.html",
+      "summary": "The G20 summit opened in Miami with Trump and Modi announcing a $500 billion US-India trade deal on day one. Russia announced three 48-hour holiday ceasefires in Ukraine covering Western Christmas, New Year, and Orthodox Christmas, warning of retaliation if violated. Three oil tankers hit mines in the Strait of Hormuz and caught fire on day 23 of the blockade, as Iran issued orders to strike US ships. Iran's IRGC claimed a drone attack on Ali Al Salem Air Base in Kuwait, which Kuwait condemned as a violation of its sovereignty. Morocco named its first ambassador to Israel, with Prime Minister Eisenkot welcoming the move.",
+      "stories": [
+        {
+          "headline": "G20 opens in Miami. Trump and Modi announce $500 billion US-India trade deal. Xi attends in person. Putin by video.",
+          "file": "2026-12/2026-12-14/g20-day1.html",
+          "tags": ["g20", "trump", "modi", "india", "trade", "xi", "china", "putin", "russia", "ukraine", "miami"]
+        },
+        {
+          "headline": "Russia announces three holiday ceasefires in Ukraine. Covers Christmas, New Year, Orthodox Christmas. Warns of response if violated.",
+          "file": "2026-12/2026-12-14/russia-ceasefires.html",
+          "tags": ["ukraine", "russia", "ceasefire", "christmas", "new-year", "war", "putin", "zelensky"]
+        },
+        {
+          "headline": "Three tankers hit mines in Hormuz and catch fire. Iran issues orders to strike US ships. Day 23 of blockade.",
+          "file": "2026-12/2026-12-14/hormuz-day23.html",
+          "tags": ["iran", "hormuz", "blockade", "shipping", "oil", "mines", "navy", "us-military"]
+        },
+        {
+          "headline": "Iran claims drone attack on US-used air base in Kuwait. Kuwait condemns attack as violation of sovereignty.",
+          "file": "2026-12/2026-12-14/iran-kuwait-base.html",
+          "tags": ["iran", "kuwait", "drone", "us-military", "air-base", "escalation", "gulf", "hormuz"]
+        },
+        {
+          "headline": "Morocco names first ambassador to Israel. Eisenkot, whose family is from Morocco, hails appointment.",
+          "file": "2026-12/2026-12-14/morocco-israel.html",
+          "tags": ["morocco", "israel", "eisenkot", "diplomacy", "abraham-accords", "ambassador", "normalization"]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "file": "2026-12/2026-12-13.html",
+      "summary": "Iran's Hormuz blockade enters day 22 as Saudi Arabia's defense minister meets Trump in Florida urging de-escalation, with ship transits averaging four per day. Belgium's ruling coalition collapses after PM Bart De Wever fails to secure agreement on 13 billion euros in budget cuts. Houthi forces claim five attacks on Saudi Arabia including Jeddah port and an oil pipeline, with a drone intercepted near Riyadh. Zelensky warns Western allies not to normalize Russia while fighting continues despite the holiday ceasefire framework. Canada and India sign a bilateral trade agreement on the sidelines of the G20 in Miami.",
+      "stories": [
+        {
+          "headline": "Hormuz blockade enters day 22. Saudi defense minister meets Trump urging de-escalation. Ship transits at four per day.",
+          "file": "2026-12/2026-12-13/hormuz-day22.html",
+          "tags": ["iran", "hormuz", "blockade", "shipping", "oil", "energy", "saudi-arabia", "trump", "diplomacy"]
+        },
+        {
+          "headline": "Belgian coalition collapses. PM De Wever resigns after parties fail to agree on 13 billion euro in budget cuts.",
+          "file": "2026-12/2026-12-13/belgium-falls.html",
+          "tags": ["belgium", "politics", "government", "eu", "budget", "coalition", "europe"]
+        },
+        {
+          "headline": "Houthis claim five attacks on Saudi Arabia including Jeddah port and pipeline. Drone intercepted near Riyadh.",
+          "file": "2026-12/2026-12-13/houthi-jeddah.html",
+          "tags": ["yemen", "houthi", "saudi-arabia", "jeddah", "riyadh", "uav", "air-defense", "iran"]
+        },
+        {
+          "headline": "Zelensky warns allies not to normalize Russia while attacks continue. Holiday ceasefire framework in effect.",
+          "file": "2026-12/2026-12-13/ukraine-warning.html",
+          "tags": ["ukraine", "russia", "ceasefire", "zelensky", "trump", "war", "europe", "diplomacy"]
+        },
+        {
+          "headline": "Canada and India sign bilateral trade agreement on G20 sidelines. Tariffs cut on majority of goods.",
+          "file": "2026-12/2026-12-13/canada-india.html",
+          "tags": ["canada", "india", "trade", "g20", "tariffs", "diplomacy", "economy"]
         }
       ]
     },

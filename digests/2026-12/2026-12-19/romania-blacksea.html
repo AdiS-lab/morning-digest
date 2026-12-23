@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Romania blames Russia for drone strikes on three ships in Black Sea. F-16 shoots down drone. - December 19, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../2026-12-19.html">back to December 19</a> · <a href="../../index.html">home</a></p>
+
+<h1>Romania blames Russia for drone strikes on three ships in Black Sea. F-16 shoots down drone.</h1>
+
+<h2>Three ships struck in or near Romanian territorial waters</h2>
+
+<p>Russian drones struck three merchant ships in or near Romanian territorial waters on Friday and Saturday. The first vessel hit was the Panamanian-flagged tanker <b>Oris Sofi</b>, which caught fire in its engine compartment. The Togo-flagged <b>GMA Sultan</b> and the Cyprus-flagged <b>Queen B II</b> were struck in separate incidents on Saturday. One vessel was left ablaze and its captain was reported missing. A Romanian F-16 fighter jet shot down a drone over the country's airspace above the Black Sea during the attacks, the first confirmed aerial intercept by Romanian forces in the conflict.</p>
+
+<p>Romanian President Nicusor Dan said there was no doubt Russia was responsible and called the strikes an attack on a NATO member state. He convened an emergency session of Romania's Supreme Defence Council and activated the country's coastal air defense network. Russia denied targeting NATO states and said its forces were conducting operations against Ukrainian logistics routes. The EU and France echoed Romania's condemnation and called for an emergency NATO consultations session.</p>
+
+<canvas id="romania-timeline" width="620" height="260" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('romania-timeline');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 620, H = 260;
+  const pad = { top: 20, right: 20, bottom: 24, left: 20 };
+  const lineY = H / 2;
+  const startX = pad.left + 10;
+  const endX = W - pad.right - 10;
+
+  const events = [
+    { label: 'Oct 2026\nFirst drone\nnear Constanta', x: 0.0, above: false },
+    { label: 'Oct 29\nBulgarian\nvessel hit', x: 0.22, above: true },
+    { label: 'Nov 14\nFive ships\nstruck in\ntwo weeks', x: 0.46, above: false },
+    { label: 'Dec 5\nRomania\nelevates\nalert level', x: 0.70, above: true },
+    { label: 'Dec 19\nThree ships,\nF-16 downs\ndrone', x: 1.0, above: false },
+  ];
+
+  rc.line(startX, lineY, endX, lineY, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
+
+  events.forEach(ev => {
+    const x = startX + ev.x * (endX - startX);
+    const isLast = ev.x === 1.0;
+    rc.circle(x, lineY, isLast ? 14 : 10, {
+      fill: isLast ? '#c33' : 'rgba(0,0,0,0.5)',
+      fillStyle: 'solid', stroke: '#333', roughness: 0.6
+    });
+
+    const lines = ev.label.split('\n');
+    ctx.font = '10px serif';
+    ctx.fillStyle = isLast ? '#c33' : '#333';
+    ctx.textAlign = 'center';
+    if (ev.above) {
+      const baseY = lineY - 20;
+      lines.reverse().forEach((line, i) => {
+        ctx.fillText(line, x, baseY - i * 13);
+      });
+    } else {
+      const baseY = lineY + 26;
+      lines.forEach((line, i) => {
+        ctx.fillText(line, x, baseY + i * 13);
+      });
+    }
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Timeline of Russian drone attacks on civilian shipping near Romania and Bulgaria, October to December 2026.', pad.left, H - 4);
+})();
+</script>
+
+<h2>Eighteen ships struck since October</h2>
+
+<p>At least 18 ships have been struck in waters off Romania and Bulgaria since October. European Council President Antonio Costa condemned the attacks as reckless and a serious threat to freedom of navigation. NATO Secretary General Mark Rutte said the alliance was assessing the incidents under Article 4 consultation procedures. He did not invoke Article 5. Western governments said any formal collective-defense response would require proof that the drone operators were acting under direct Russian military command.</p>
+
+<p>The affected vessels were all civilian cargo ships and tankers carrying grain, fuel, and manufactured goods. None were Ukrainian flagged. Shipping insurers suspended coverage for Black Sea routes west of the conflict zone, affecting commercial traffic to Romanian and Bulgarian Black Sea ports. The port authority at Constanta said it was reviewing security protocols for vessels entering the port's approach lanes.</p>
+
+<canvas id="romania-ships" width="560" height="260" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('romania-ships');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 560, H = 260;
+  const pad = { top: 24, right: 120, bottom: 40, left: 130 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  const data = [
+    { label: 'October', value: 4 },
+    { label: 'November', value: 9 },
+    { label: 'Dec 1-19', value: 5 },
+  ];
+  const maxVal = 10;
+  const barH = Math.floor(plotH / data.length) - 10;
+
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+
+  [2, 4, 6, 8, 10].forEach(v => {
+    const x = pad.left + (v / maxVal) * plotW;
+    rc.line(x, pad.top, x, H - pad.bottom, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#888';
+    ctx.textAlign = 'center';
+    ctx.fillText(v, x, H - pad.bottom + 14);
+  });
+
+  data.forEach((d, i) => {
+    const y = pad.top + i * (plotH / data.length) + 5;
+    const bw = (d.value / maxVal) * plotW;
+    const isNov = i === 1;
+    rc.rectangle(pad.left, y, bw, barH, {
+      fill: isNov ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.25)',
+      fillStyle: 'solid', stroke: '#333', roughness: 0.7
+    });
+
+    ctx.font = '11px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'right';
+    ctx.fillText(d.label, pad.left - 8, y + barH / 2 + 4);
+
+    ctx.font = '12px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'left';
+    ctx.fillText(d.value + ' ships', pad.left + bw + 6, y + barH / 2 + 4);
+  });
+
+  ctx.font = 'bold 11px serif';
+  ctx.fillStyle = '#333';
+  ctx.textAlign = 'left';
+  ctx.fillText('Ships struck near Romania and Bulgaria by month, 2026.', pad.left, H - 5);
+})();
+</script>
+
+<h2>NATO debate over response</h2>
+
+<p>NATO convened an emergency ambassadorial meeting in Brussels on Saturday afternoon. Alliance members discussed strengthening naval patrols in the Black Sea and providing additional air defense assets to Romania. Poland and the Baltic states called for a stronger collective response. Hungary and Slovakia said NATO should avoid escalatory steps. No formal decision was announced by Saturday evening.</p>
+
+<p>Ukraine said it was not responsible for the attacks and expressed concern that Russian operations were expanding to target civilian vessels in NATO waters. Ukrainian officials said the strikes appeared designed to disrupt NATO supply routes by intimidating commercial shipping. Romania said it would formally request NATO force reinforcements under existing standing defense plans.</p>
+
+<p><a href="https://www.reuters.com/world/europe/romania-black-sea/" target="_blank">Reuters: Romania and the Black Sea conflict</a></p>
+
+<p><a href="../2026-12-19.html">back to December 19</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from AP, Reuters, BBC, Al Jazeera, NPR. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

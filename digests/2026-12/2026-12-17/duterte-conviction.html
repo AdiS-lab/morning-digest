@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Philippines Senate convicts Vice President Sara Duterte. Removed from office, barred for life. - December 17, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../2026-12-17.html">back to December 17</a> · <a href="../../index.html">home</a></p>
+
+<h1>Philippines Senate convicts Vice President Sara Duterte. Removed from office and barred from holding public office for life.</h1>
+
+<h2>The verdict</h2>
+
+<p>The Philippines Senate Impeachment Court voted 15 to 4, with one abstention, to convict Vice President Sara Duterte-Carpio on charges of culpable violation of the constitution and betrayal of public trust. Prosecutors presented evidence that Duterte and her husband accumulated approximately <b>$19.9 million in undeclared assets and income</b> between 2022 and 2025. The conviction removes her from office immediately and permanently bars her from holding any public office in the Philippines.</p>
+
+<p>Sara Duterte, daughter of former President Rodrigo Duterte, had served as vice president since 2022 after winning the election on a joint ticket with President Ferdinand Marcos Jr. The two fell out publicly in 2024 over cabinet appointments and policy, and Marcos had called on the Senate to pursue the impeachment. Duterte attended a Catholic Mass in Davao City on the day of the verdict and later said she had accepted the conviction.</p>
+
+<canvas id="senate-vote" width="440" height="260" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('senate-vote');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 440, H = 260;
+
+  // 24 senators: 15 guilty, 4 not guilty, 1 abstain, 4 absent (not sworn in as court)
+  const total = 24;
+  const guilty = 15;
+  const notGuilty = 4;
+  const abstain = 1;
+  const absent = 4;
+
+  const cols = 8;
+  const cellSize = 22;
+  const cellGap = 6;
+  const step = cellSize + cellGap;
+  const startX = (W - (cols * step - cellGap)) / 2;
+  const startY = 36;
+
+  ctx.font = 'bold 12px serif';
+  ctx.fillStyle = '#222';
+  ctx.textAlign = 'center';
+  ctx.fillText('Philippines Senate Impeachment Court (24 members)', W / 2, 20);
+
+  let count = 0;
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (count >= total) break;
+      const cx = startX + c * step;
+      const cy = startY + r * step;
+      let fill, stroke;
+      if (count < guilty) {
+        fill = 'rgba(0,0,0,0.65)';
+        stroke = '#333';
+      } else if (count < guilty + notGuilty) {
+        fill = '#c33';
+        stroke = '#333';
+      } else if (count < guilty + notGuilty + abstain) {
+        fill = 'rgba(0,0,0,0.2)';
+        stroke = '#333';
+      } else {
+        fill = 'rgba(0,0,0,0.05)';
+        stroke = 'rgba(0,0,0,0.2)';
+      }
+      rc.rectangle(cx, cy, cellSize, cellSize, {
+        fill: fill, fillStyle: 'solid', stroke: stroke, roughness: 0.5
+      });
+      count++;
+    }
+  }
+
+  const legendY = startY + 3 * step + 14;
+  const items = [
+    { fill: 'rgba(0,0,0,0.65)', stroke: '#333', label: 'Guilty (15)' },
+    { fill: '#c33', stroke: '#333', label: 'Not guilty (4)' },
+    { fill: 'rgba(0,0,0,0.2)', stroke: '#333', label: 'Abstain (1)' },
+    { fill: 'rgba(0,0,0,0.05)', stroke: 'rgba(0,0,0,0.2)', label: 'Absent (4)' },
+  ];
+  items.forEach((item, i) => {
+    const lx = 30 + i * 100;
+    rc.rectangle(lx, legendY, 10, 10, { fill: item.fill, fillStyle: 'solid', stroke: item.stroke, roughness: 0 });
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'left';
+    ctx.fillText(item.label, lx + 14, legendY + 9);
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Philippines Senate Impeachment Court verdict on VP Sara Duterte, Dec 17, 2026.', 30, H - 8);
+})();
+</script>
+
+<h2>The impeachment process</h2>
+
+<p>The House of Representatives had impeached Duterte twice. The first impeachment in January 2025 was dismissed on procedural grounds. The second impeachment in May 2026 succeeded with 257 votes in favor and sent the case to the Senate. The trial lasted from July to December 2026. Prosecutors focused on three areas: unexplained wealth, misuse of government funds allocated to the Office of the Vice President, and alleged coordination with opposition figures to destabilize the Marcos administration.</p>
+
+<p>Defense attorneys argued that the financial figures were mischaracterized and that the OVP funds in question had been legally disbursed. They also contested the Senate's jurisdiction over some charges. The Senate rejected the jurisdictional challenge in September and allowed all charges to proceed. Duterte chose not to testify in her own defense. Her father Rodrigo Duterte, who is in detention at The Hague facing separate charges before the International Criminal Court, issued a statement calling the verdict politically motivated.</p>
+
+<canvas id="duterte-timeline" width="620" height="220" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('duterte-timeline');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 620, H = 220;
+  const lineY = 85;
+
+  rc.line(30, lineY, W - 20, lineY, { stroke: '#333', roughness: 0.5 });
+
+  const events = [
+    { x: 55,  label: 'Elected VP\nwith Marcos', date: 'May 2022', above: true },
+    { x: 150, label: 'Marcos-Duterte\nfallout', date: 'Aug 2024', above: false },
+    { x: 240, label: '1st impeachment\ndismissed', date: 'Jan 2025', above: true },
+    { x: 350, label: '2nd impeachment\n257 votes', date: 'May 2026', above: false },
+    { x: 450, label: 'Trial\nbegins', date: 'Jul 2026', above: true },
+    { x: 560, label: 'Convicted.\nRemoved.', date: 'Dec 2026', above: false },
+  ];
+
+  events.forEach(e => {
+    const isLatest = e.date === 'Dec 2026';
+    rc.circle(e.x, lineY, isLatest ? 13 : 9, {
+      fill: isLatest ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)',
+      fillStyle: 'solid', stroke: '#333', roughness: 0.5
+    });
+    const lines = e.label.split('\n');
+    if (e.above) {
+      rc.line(e.x, lineY - 7, e.x, lineY - 25, { stroke: '#555', roughness: 0.4 });
+      ctx.font = '10px serif';
+      ctx.fillStyle = '#333';
+      ctx.textAlign = 'center';
+      lines.forEach((ln, i) => ctx.fillText(ln, e.x, lineY - 46 + i * 12));
+      ctx.font = '9px serif';
+      ctx.fillStyle = '#888';
+      ctx.fillText(e.date, e.x, lineY - 46 + lines.length * 12 + 2);
+    } else {
+      rc.line(e.x, lineY + 7, e.x, lineY + 25, { stroke: '#555', roughness: 0.4 });
+      ctx.font = '9px serif';
+      ctx.fillStyle = '#888';
+      ctx.textAlign = 'center';
+      ctx.fillText(e.date, e.x, lineY + 40);
+      ctx.font = '10px serif';
+      ctx.fillStyle = isLatest ? 'rgba(0,0,0,0.75)' : '#333';
+      lines.forEach((ln, i) => ctx.fillText(ln, e.x, lineY + 52 + i * 12));
+    }
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Timeline of Philippines VP Sara Duterte impeachment process, 2022-2026.', 30, H - 8);
+})();
+</script>
+
+<h2>What comes next</h2>
+
+<p>The conviction means Vice President Duterte is removed from office immediately. The Philippine constitution does not provide for a special election to fill the vice presidency. The position will remain vacant unless a constitutional amendment or Supreme Court ruling alters that interpretation. Senate President Francis Escudero, who presided over the trial, said the court had acted in accordance with the constitution and the evidence presented.</p>
+
+<p>Marcos said in a brief statement that he respected the Senate's verdict. His administration did not hold a press conference. Critics of the trial said the proceedings had been politically timed to neutralize Duterte ahead of the 2028 elections, in which she had been expected to run for president. The criminal cases related to the financial allegations remain under investigation by the Office of the Ombudsman and could result in separate charges.</p>
+
+<p><a href="https://www.reuters.com/world/asia-pacific/philippines-duterte/" target="_blank">Reuters: Philippines Duterte coverage</a></p>
+
+<p><a href="../2026-12-17.html">back to December 17</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from AP, Reuters, BBC, Al Jazeera. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

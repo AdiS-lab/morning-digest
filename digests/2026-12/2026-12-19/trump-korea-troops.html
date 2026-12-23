@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trump threatens to pull U.S. troops from South Korea unless trade deal is reached. Plans Kim meeting in 2027. - December 19, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../2026-12-19.html">back to December 19</a> · <a href="../../index.html">home</a></p>
+
+<h1>Trump threatens to pull U.S. troops from South Korea unless trade deal is reached. Plans Kim meeting in 2027.</h1>
+
+<h2>Mar-a-Lago meeting raises alliance concerns</h2>
+
+<p>President Trump told South Korean President <b>Lee Jae-myung</b> at Mar-a-Lago on Friday that the United States would withdraw its approximately 45,000 troops from the Korean Peninsula unless Seoul agreed to close a trade deficit Trump placed at $90 billion and to increase its contribution to hosting costs for U.S. forces. Trump said the arrangement was unfair to U.S. taxpayers and that he expected a deal quickly. South Korea's presidential office said Trump's remarks appeared aimed at trade negotiations rather than signaling a change in security posture.</p>
+
+<p>The Pentagon denied a Wall Street Journal report that the administration was actively planning a troop drawdown, calling the report untrue. South Korea's defense ministry said no talks had been held with U.S. counterparts on withdrawal. South Korea's foreign ministry said it was seeking clarification through diplomatic channels. The alliance, formalized in 1953 after the Korean War, has kept U.S. forces on the peninsula continuously since then.</p>
+
+<canvas id="korea-trade" width="580" height="300" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('korea-trade');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 580, H = 300;
+  const pad = { top: 24, right: 100, bottom: 40, left: 150 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  const data = [
+    { label: 'China', value: 280 },
+    { label: 'EU', value: 200 },
+    { label: 'Mexico', value: 170 },
+    { label: 'Vietnam', value: 125 },
+    { label: 'South Korea', value: 90 },
+    { label: 'Japan', value: 68 },
+  ];
+  const maxVal = 300;
+  const barH = Math.floor(plotH / data.length) - 8;
+
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+
+  [100, 200, 300].forEach(v => {
+    const x = pad.left + (v / maxVal) * plotW;
+    rc.line(x, pad.top, x, H - pad.bottom, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#888';
+    ctx.textAlign = 'center';
+    ctx.fillText('$' + v + 'B', x, H - pad.bottom + 14);
+  });
+
+  data.forEach((d, i) => {
+    const y = pad.top + i * (plotH / data.length) + 4;
+    const bw = (d.value / maxVal) * plotW;
+    const isKorea = d.label === 'South Korea';
+    rc.rectangle(pad.left, y, bw, barH, {
+      fill: isKorea ? '#2255aa' : 'rgba(0,0,0,0.25)',
+      fillStyle: 'solid', stroke: '#333', roughness: 0.7
+    });
+
+    ctx.font = isKorea ? 'bold 11px serif' : '11px serif';
+    ctx.fillStyle = isKorea ? '#2255aa' : '#333';
+    ctx.textAlign = 'right';
+    ctx.fillText(d.label, pad.left - 8, y + barH / 2 + 4);
+
+    ctx.font = '11px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'left';
+    ctx.fillText('$' + d.value + 'B', pad.left + bw + 6, y + barH / 2 + 4);
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('U.S. goods trade deficit with selected partners, 2025 (Trump administration figures).', pad.left, H - 5);
+})();
+</script>
+
+<h2>Kim meeting announced for 2027</h2>
+
+<p>Trump also announced that he intended to meet North Korean leader <b>Kim Jong Un</b> sometime in 2027. Trump said he believed direct dialogue had made progress during his first term and that a resumption of talks could address both denuclearization and broader regional stability. The White House did not announce a venue, format, or timeline beyond the 2027 reference. South Korea's foreign ministry said it had not been consulted about the planned meeting.</p>
+
+<p>North Korea has conducted three ballistic missile tests this week. Pyongyang did not publicly respond to Trump's announcement. Former U.S. officials said Trump's concurrent troop-withdrawal threat and diplomatic overture toward Kim created conflicting signals for Seoul. South Korea's Constitutional Court is set to hear oral arguments on the impeachment of acting President Han Duck-soo on January 14.</p>
+
+<canvas id="korea-troops" width="560" height="260" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('korea-troops');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 560, H = 260;
+  const pad = { top: 30, right: 30, bottom: 50, left: 60 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  const data = [
+    { label: 'Japan', value: 54 },
+    { label: 'S. Korea', value: 45 },
+    { label: 'Germany', value: 35 },
+    { label: 'Italy', value: 13 },
+    { label: 'UK', value: 9 },
+    { label: 'Bahrain', value: 7 },
+  ];
+  const maxVal = 60;
+  const barW = Math.floor(plotW / data.length) - 10;
+
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+
+  [20, 40, 60].forEach(v => {
+    const y = pad.top + (1 - v / maxVal) * plotH;
+    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#888';
+    ctx.textAlign = 'right';
+    ctx.fillText(v + 'k', pad.left - 5, y + 4);
+  });
+
+  data.forEach((d, i) => {
+    const x = pad.left + i * (plotW / data.length) + 5;
+    const bh = (d.value / maxVal) * plotH;
+    const y = pad.top + plotH - bh;
+    const isKorea = d.label === 'S. Korea';
+    rc.rectangle(x, y, barW, bh, {
+      fill: isKorea ? '#2255aa' : 'rgba(0,0,0,0.25)',
+      fillStyle: 'solid', stroke: '#333', roughness: 0.7
+    });
+
+    ctx.font = isKorea ? 'bold 10px serif' : '10px serif';
+    ctx.fillStyle = isKorea ? '#2255aa' : '#555';
+    ctx.textAlign = 'center';
+    ctx.fillText(d.label, x + barW / 2, H - pad.bottom + 14);
+
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'center';
+    ctx.fillText(d.value + 'k', x + barW / 2, y - 5);
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Approximate U.S. military personnel stationed abroad by host country, 2026.', pad.left, H - 5);
+})();
+</script>
+
+<h2>Domestic politics in Seoul</h2>
+
+<p>South Korea is operating under an acting government following the impeachment of President Han Duck-soo by the National Assembly last week. The Constitutional Court's January 14 hearing date means the country faces a potential leadership vacuum at the same moment Trump is pressing for trade and burden-sharing concessions. Senior South Korean officials said any formal negotiation on hosting costs would need to await a resolution of the constitutional situation.</p>
+
+<p>Opposition figures in Seoul said Trump was exploiting South Korea's political instability. Ruling party lawmakers said the government should prepare a comprehensive offer on trade and defense spending to preempt further pressure. The South Korean won fell against the dollar on news of Trump's remarks before recovering partially by Saturday afternoon.</p>
+
+<p>See also: <a href="../2026-12-16/north-korea-missiles.html">Dec 16: North Korea fires ballistic missiles toward Yellow Sea. Third weapons test this week.</a></p>
+<p>See also: <a href="../2026-12-01/kim-xi-summit.html">Dec 1: Kim Jong Un meets Xi Jinping in Beijing. Joint statement calls for U.S. troop withdrawal.</a></p>
+<p>See also: <a href="../../2026-11/2026-11-20/korea-han-ducksoo.html">Nov 20: South Korea's Supreme Court overturns Han Duck-soo sentence. Case sent back.</a></p>
+
+<p><a href="https://www.reuters.com/world/asia-pacific/south-korea/" target="_blank">Reuters: South Korea coverage</a></p>
+
+<p><a href="../2026-12-19.html">back to December 19</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from AP, Reuters, BBC, Al Jazeera, NPR. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

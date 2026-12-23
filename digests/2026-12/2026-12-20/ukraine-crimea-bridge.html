@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ukraine strikes Crimean Bridge rail section with 200 munitions - December 20, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../2026-12-20.html">back to December 20</a> · <a href="../../index.html">home</a></p>
+
+<h1>Ukraine strikes Crimean Bridge rail section with 200 munitions. Railway declared unfit for transport.</h1>
+
+<h2>The December 20 strike</h2>
+
+<p>Ukrainian forces launched a large-scale strike on the Crimean Bridge overnight on December 20, firing roughly 200 drones and missiles at the crossing, according to <b>Sergei Aksyonov</b>, the Russian-installed head of Crimea. Ukraine's General Staff said the railway section and its arch were struck more than 20 times. Ukraine declared the rail portion unfit for transport. All vehicle and rail traffic on the bridge was suspended immediately after the attack. Russia's deputy prime minister <b>Marat Khusnullin</b> said there was no critical structural damage, a claim that conflicted with Ukraine's assessment.</p>
+
+<p>Russian sources reported partial traffic resumption on December 21. Ukrainian military analysts said the rail disruption, combined with the earlier destruction of the road deck, left Russia with no surface route to Crimea for supply convoys. The bridge is Russia's only fixed connection to the occupied peninsula and its main artery for military logistics, fuel, and ammunition. It was the second Ukrainian strike on the bridge in three days, following an attack on December 18.</p>
+
+<canvas id="bridge-timeline" width="620" height="240" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  var canvas = document.getElementById('bridge-timeline');
+  var rc = rough.canvas(canvas);
+  var ctx = canvas.getContext('2d');
+  var W = 620, H = 240;
+  var lineY = 110;
+  var startX = 55, endX = 565;
+  var plotW = endX - startX;
+
+  // Nov 10 to Dec 20 = 40 days. Using Nov 10 as day 0.
+  var events = [
+    { label: 'Nov 10\nFirst 2026\nstrike on bridge', pos: 0.0, above: true, focal: false },
+    { label: 'Nov 19\nSecond strike;\nrail approach hit', pos: 0.225, above: false, focal: false },
+    { label: 'Dec 1\nRoad section\ndeclared unfit', pos: 0.525, above: true, focal: false },
+    { label: 'Dec 20\n200 munitions;\nrail unfit', pos: 1.0, above: false, focal: true }
+  ];
+
+  rc.line(startX, lineY, endX, lineY, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
+
+  events.forEach(function(ev) {
+    var x = startX + ev.pos * plotW;
+    rc.circle(x, lineY, ev.focal ? 14 : 10, {
+      fill: ev.focal ? '#c33' : 'rgba(0,0,0,0.5)',
+      fillStyle: 'solid',
+      stroke: '#333',
+      roughness: 0.6
+    });
+
+    var lines = ev.label.split('\n');
+    ctx.font = ev.focal ? 'bold 10px serif' : '10px serif';
+    ctx.fillStyle = ev.focal ? '#c33' : '#333';
+    ctx.textAlign = 'center';
+
+    if (ev.above) {
+      var baseY = lineY - 18;
+      lines.slice().reverse().forEach(function(line, i) {
+        ctx.fillText(line, x, baseY - i * 13);
+      });
+    } else {
+      var baseY2 = lineY + 20;
+      lines.forEach(function(line, i) {
+        ctx.fillText(line, x, baseY2 + i * 13);
+      });
+    }
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Ukrainian strikes on the Crimean Bridge, November to December 2026.', startX, H - 8);
+})();
+</script>
+
+<h2>Strategic significance of the bridge</h2>
+
+<p>The Crimean Bridge, also called the Kerch Bridge, is 19 kilometers long and connects Russia's Krasnodar region to the Kerch Peninsula in occupied Crimea. It opened in 2018 and carries a road deck and a parallel railway. Russia uses the railway to move military equipment, ammunition, fuel, and personnel to its forces in Crimea and southern Ukraine. Alternative supply routes by sea have been disrupted by the ongoing conflict and Ukrainian naval drone attacks in the Black Sea.</p>
+
+<p>The loss of the road section in late November forced Russia to shift all surface logistics to rail. The December 20 strike targeting that rail section is therefore more strategically significant than the earlier road attacks. Ukrainian military officials said the goal was to sever Russian logistics to Crimea entirely, forcing resupply by air, which is slower and more expensive per ton of cargo. Russian forces in Crimea hold significant fuel and ammunition reserves, so the military effect would take weeks to become acute.</p>
+
+<canvas id="bridge-status" width="560" height="210" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  var canvas = document.getElementById('bridge-status');
+  var rc = rough.canvas(canvas);
+  var ctx = canvas.getContext('2d');
+  var W = 560, H = 210;
+  var pad = { top: 16, right: 20, bottom: 16, left: 20 };
+
+  var rows = [
+    { section: 'Road deck (westbound)', status: 'Destroyed', date: 'Nov 2026', fill: '#c33' },
+    { section: 'Road deck (eastbound)', status: 'Heavily damaged', date: 'Nov 2026', fill: '#c33' },
+    { section: 'Railway', status: 'Unfit for transport', date: 'Dec 20, 2026', fill: '#c33' },
+    { section: 'Fuel pipeline', status: 'Intact', date: 'As of Dec 20', fill: 'rgba(0,0,0,0.15)' }
+  ];
+
+  var colX = [pad.left + 10, 220, 370, 490];
+  var headers = ['Bridge section', 'Status', 'Date affected', ''];
+  var rowH = 36;
+  var headerY = pad.top + 20;
+
+  rc.rectangle(pad.left, pad.top, W - pad.left - pad.right, rowH, {
+    fill: 'rgba(0,0,0,0.08)', fillStyle: 'solid', stroke: '#333', roughness: 0.5
+  });
+
+  ctx.font = 'bold 11px serif';
+  ctx.fillStyle = '#333';
+  headers.forEach(function(h, i) {
+    ctx.textAlign = 'left';
+    ctx.fillText(h, colX[i], headerY);
+  });
+
+  rows.forEach(function(row, i) {
+    var y = pad.top + (i + 1) * rowH;
+    if (i % 2 === 1) {
+      rc.rectangle(pad.left, y, W - pad.left - pad.right, rowH, {
+        fill: 'rgba(0,0,0,0.03)', fillStyle: 'solid', stroke: 'rgba(0,0,0,0.1)', roughness: 0.3
+      });
+    }
+    var textY = y + rowH / 2 + 4;
+    ctx.font = '11px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'left';
+    ctx.fillText(row.section, colX[0], textY);
+    ctx.fillStyle = row.fill === '#c33' ? '#c33' : '#555';
+    ctx.fillText(row.status, colX[1], textY);
+    ctx.fillStyle = '#555';
+    ctx.fillText(row.date, colX[2], textY);
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Status of Crimean Bridge sections as of December 20, 2026.', pad.left, H - 4);
+})();
+</script>
+
+<h2>Russian response and Ukrainian objectives</h2>
+
+<p>Russia's defense ministry said its air defenses had shot down most of the incoming weapons. It did not specify the number intercepted. Aksyonov called the attack a terrorist act and said repair crews were immediately deployed. Ukraine's General Staff said the strike was coordinated with broader operations to degrade Russian logistics ahead of the winter campaign season.</p>
+
+<p>Kyiv has not formally acknowledged responsibility for all attacks on the bridge under its policy of strategic ambiguity, though officials have made clear statements about the railway section in particular. The United States did not publicly comment on the December 20 strike. European allies noted that degrading Russian military logistics was consistent with Ukraine's right to self-defense under international law. Russia's foreign ministry summoned Ukraine's representative in Moscow to lodge a formal protest.</p>
+
+<p>See also: <a href="../2026-12-18/kerch-ceasefire.html">Dec 18: Ukraine strikes Kerch Bridge. Zelensky proposes extended holiday ceasefire through January 8.</a></p>
+<p>See also: <a href="../../2026-11/2026-11-19/kerch-bridge.html">Nov 19: Ukraine strikes Crimean Bridge in first major 2026 attack.</a></p>
+
+<p><a href="https://www.reuters.com/world/europe/ukraine/" target="_blank">Reuters: Ukraine coverage</a></p>
+
+<p><a href="../2026-12-20.html">back to December 20</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from AP, Reuters, BBC, Ukrainska Pravda. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

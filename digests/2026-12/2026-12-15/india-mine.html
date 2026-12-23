@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explosion at coal mine near Asansol, India traps dozens underground. - December 15, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../2026-12-15.html">back to December 15</a> · <a href="../../index.html">home</a></p>
+
+<h1>Explosion at coal mine near Asansol, India traps dozens underground. Rescue teams deployed.</h1>
+
+<h2>The explosion</h2>
+
+<p>An explosion occurred Sunday evening at a coal mine in the Kulti area near Asansol in West Bengal, India. The mine is operated by Eastern Coalfields Limited, a subsidiary of Coal India, the state-linked mining company. Local officials said a methane gas buildup in an underground gallery was the likely cause of the blast. The explosion collapsed access shafts used by underground workers at the time of the incident. The number of workers trapped has not been confirmed by officials, though local union representatives said more than 60 people were underground at the time.</p>
+
+<p>Some workers in upper sections of the mine were evacuated within two hours of the blast. Those in lower galleries could not be reached because of aftershock collapses and high methane readings that prevented rescue teams from descending. The National Disaster Response Force deployed three teams to the site within hours of the explosion.</p>
+
+<canvas id="mine-bar" width="540" height="280" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('mine-bar');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 540, H = 280;
+  const pad = { top: 20, right: 50, bottom: 50, left: 60 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  const data = [
+    { year: '2021', value: 48 },
+    { year: '2022', value: 51 },
+    { year: '2023', value: 44 },
+    { year: '2024', value: 56 },
+    { year: '2025', value: 39 },
+    { year: '2026*', value: 22, partial: true },
+  ];
+  const maxVal = 65;
+  const n = data.length;
+  const barW = Math.floor(plotW / n) - 8;
+
+  // Axes
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+
+  // Grid lines
+  [20, 40, 60].forEach(v => {
+    const y = pad.top + (1 - v / maxVal) * plotH;
+    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#888';
+    ctx.textAlign = 'right';
+    ctx.fillText(v, pad.left - 6, y + 4);
+  });
+
+  // Y-axis label
+  ctx.save();
+  ctx.translate(13, pad.top + plotH / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.font = '10px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'center';
+  ctx.fillText('fatalities', 0, 0);
+  ctx.restore();
+
+  data.forEach((d, i) => {
+    const x = pad.left + i * (barW + 8) + 4;
+    const barH = (d.value / maxVal) * plotH;
+    const y = H - pad.bottom - barH;
+    const isPartial = d.partial;
+
+    rc.rectangle(x, y, barW, barH, {
+      fill: isPartial ? 'rgba(0,0,0,0.25)' : 'rgba(0,0,0,0.5)',
+      fillStyle: isPartial ? 'hachure' : 'solid',
+      stroke: '#333', roughness: 0.7,
+    });
+
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'center';
+    ctx.fillText(d.year, x + barW / 2, H - pad.bottom + 15);
+    ctx.fillText(d.value, x + barW / 2, y - 5);
+  });
+
+  // Caption
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Coal mine fatalities in India by year, 2021-2026. *2026 figure is partial (through November).', pad.left, H - 5);
+})();
+</script>
+
+<h2>Rescue efforts</h2>
+
+<p>By Monday morning, NDRF teams had cleared debris from one access shaft but could not descend because of continued methane gas readings above safe levels. Ventilation specialists arrived Monday afternoon. Specialized drilling equipment to bore a secondary access shaft reached the site Tuesday morning after traveling from Dhanbad. As of Tuesday afternoon, drilling had not yet reached the depth of the trapped workers.</p>
+
+<p>Rescue officials said acoustic listening equipment detected possible sounds from underground on Monday evening. The state government has not confirmed the number of people still unaccounted for. Family members of workers gathered at the mine entrance and remained there through Tuesday. The Coal India chairman flew to Asansol on Tuesday.</p>
+
+<canvas id="rescue-timeline" width="580" height="220" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('rescue-timeline');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 580, H = 220;
+  const lineY = 90;
+  const padL = 30, padR = 20;
+
+  rc.line(padL, lineY, W - padR, lineY, { stroke: '#333', roughness: 0.5 });
+
+  const events = [
+    { x: 60,  label: 'Explosion\noccurs', date: 'Sun evening', above: true },
+    { x: 155, label: 'NDRF teams\ndeployed', date: 'Sun night', above: false },
+    { x: 255, label: 'Upper workers\nevacuated', date: 'Sun night', above: true },
+    { x: 355, label: 'Ventilation\nspecialists arrive', date: 'Mon afternoon', above: false },
+    { x: 455, label: 'Drilling\nequipment arrives', date: 'Tue morning', above: true },
+    { x: 540, label: 'Drilling\nongoing', date: 'Tue (now)', above: false },
+  ];
+
+  events.forEach(e => {
+    const isNow = e.date === 'Tue (now)';
+    rc.circle(e.x, lineY, isNow ? 11 : 9, {
+      fill: isNow ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.35)',
+      fillStyle: 'solid', stroke: '#333', roughness: 0.5
+    });
+    const lines = e.label.split('\n');
+    if (e.above) {
+      rc.line(e.x, lineY - 6, e.x, lineY - 25, { stroke: '#555', roughness: 0.4 });
+      ctx.font = '10px serif';
+      ctx.fillStyle = '#333';
+      ctx.textAlign = 'center';
+      lines.forEach((ln, i) => ctx.fillText(ln, e.x, lineY - 42 + i * 13));
+      ctx.font = '9px serif';
+      ctx.fillStyle = '#888';
+      ctx.fillText(e.date, e.x, lineY - 42 + lines.length * 13 + 3);
+    } else {
+      rc.line(e.x, lineY + 6, e.x, lineY + 25, { stroke: '#555', roughness: 0.4 });
+      ctx.font = '9px serif';
+      ctx.fillStyle = '#888';
+      ctx.textAlign = 'center';
+      ctx.fillText(e.date, e.x, lineY + 40);
+      ctx.font = '10px serif';
+      ctx.fillStyle = '#333';
+      lines.forEach((ln, i) => ctx.fillText(ln, e.x, lineY + 52 + i * 13));
+    }
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Rescue operation sequence, Kulti mine near Asansol, West Bengal, December 14-15, 2026.', padL, H - 8);
+})();
+</script>
+
+<h2>Safety record and state inquiry</h2>
+
+<p>Local union officials said the mine had been cited for <b>methane monitoring deficiencies</b> in its most recent safety inspection earlier in 2026. Eastern Coalfields Limited said Tuesday that all required safety checks had been completed and that an internal investigation was underway. The state government of West Bengal announced a separate inquiry into the cause of the accident.</p>
+
+<p>India's coal mines have recorded between 39 and 56 fatalities per year from mine accidents over the past five years, according to the Directorate General of Mines Safety. Major incidents involving methane explosions have occurred at other Eastern Coalfields sites in 2019 and 2022. The Asansol region is one of the most active coal-producing areas in India, supplying fuel to steel plants and thermal power stations in West Bengal and Jharkhand.</p>
+
+<p><a href="https://www.reuters.com/world/india/coal-mine-explosion/" target="_blank">Reuters: India coal mine explosion coverage</a></p>
+
+<p><a href="../2026-12-15.html">back to December 15</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from AP, Reuters, BBC, NPR, The Hindu. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

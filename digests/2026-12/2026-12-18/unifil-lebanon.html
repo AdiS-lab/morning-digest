@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UN Security Council sets phased UNIFIL withdrawal from Lebanon by end of 2027. - December 18, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../2026-12-18.html">back to December 18</a> · <a href="../../index.html">home</a></p>
+
+<h1>UN Security Council sets phased UNIFIL withdrawal from Lebanon by end of 2027. Russia and China abstain.</h1>
+
+<h2>Resolution passes 13 to 0 with two abstentions</h2>
+
+<p>The UN Security Council voted 13 to 0, with Russia and China abstaining, to adopt a French-drafted resolution establishing a phased, security-dependent withdrawal of the UN Interim Force in Lebanon over the course of 2027. The resolution extends UNIFIL's mandate past its December 31 expiry while setting the conditions under which the force will draw down as the Lebanese Armed Forces extend their presence in southern Lebanon. France said the compromise avoided an abrupt end to a mission that has operated in southern Lebanon since 1978.</p>
+
+<p>Russia and China said they abstained because they viewed the resolution as prejudging the outcome of UNIFIL's mission rather than simply renewing its mandate on existing terms. The United States, United Kingdom, and France voted in favor. No permanent member vetoed the resolution. The vote was described by diplomats as the product of three weeks of negotiations between Paris and Washington over the pace and conditions of any withdrawal.</p>
+
+<canvas id="unsc-vote" width="540" height="200" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('unsc-vote');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 540, H = 200;
+  const cx = W / 2;
+  const cy = H / 2 - 10;
+  const r = 68;
+
+  // 15 total SC members: 13 for, 0 against, 2 abstain
+  // Draw as arc segments
+  const total = 15;
+  const inFavor = 13;
+  const abstain = 2;
+  const against = 0;
+
+  const startAngle = -Math.PI / 2;
+  const inFavorAngle = (inFavor / total) * 2 * Math.PI;
+  const abstainAngle = (abstain / total) * 2 * Math.PI;
+
+  // In favor arc
+  const arc1end = startAngle + inFavorAngle;
+  for (let a = startAngle; a < arc1end - 0.01; a += 0.08) {
+    const a2 = Math.min(a + 0.08, arc1end);
+    const x1 = cx + r * Math.cos(a);
+    const y1 = cy + r * Math.sin(a);
+    const x2 = cx + r * Math.cos(a2);
+    const y2 = cy + r * Math.sin(a2);
+    rc.line(x1, y1, x2, y2, { stroke: '#2a8c46', strokeWidth: 20, roughness: 0.3 });
+  }
+
+  // Abstain arc
+  const arc2end = arc1end + abstainAngle;
+  for (let a = arc1end; a < arc2end - 0.01; a += 0.08) {
+    const a2 = Math.min(a + 0.08, arc2end);
+    const x1 = cx + r * Math.cos(a);
+    const y1 = cy + r * Math.sin(a);
+    const x2 = cx + r * Math.cos(a2);
+    const y2 = cy + r * Math.sin(a2);
+    rc.line(x1, y1, x2, y2, { stroke: 'rgba(0,0,0,0.35)', strokeWidth: 20, roughness: 0.3 });
+  }
+
+  // Center label
+  ctx.font = 'bold 22px serif';
+  ctx.fillStyle = '#333';
+  ctx.textAlign = 'center';
+  ctx.fillText('13 / 0 / 2', cx, cy + 7);
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'center';
+  ctx.fillText('for / against / abstain', cx, cy + 22);
+
+  // Legend
+  const lx = cx + r + 30;
+  rc.rectangle(lx, cy - 40, 14, 14, { fill: '#2a8c46', fillStyle: 'solid', stroke: '#333', roughness: 0.5 });
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#333';
+  ctx.textAlign = 'left';
+  ctx.fillText('In favor (13)', lx + 20, cy - 29);
+
+  rc.rectangle(lx, cy - 18, 14, 14, { fill: 'rgba(0,0,0,0.35)', fillStyle: 'solid', stroke: '#333', roughness: 0.5 });
+  ctx.fillText('Abstain (2: Russia, China)', lx + 20, cy - 7);
+
+  rc.rectangle(lx, cy + 4, 14, 14, { fill: 'rgba(0,0,0,0.08)', fillStyle: 'solid', stroke: '#333', roughness: 0.5 });
+  ctx.fillText('Against (0)', lx + 20, cy + 15);
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('UN Security Council vote on UNIFIL resolution, December 18, 2026. 15 members total.', 20, H - 5);
+})();
+</script>
+
+<h2>Terms of the resolution</h2>
+
+<p>The resolution requires the Lebanese Armed Forces to extend their presence south of the Litani River as a precondition for each phase of UNIFIL's withdrawal. The Security Council is required to assess progress by March 31, 2027, and to decide by that date what form of international support Lebanon will need after UNIFIL leaves. France said the phased approach was designed to prevent a security vacuum in southern Lebanon.</p>
+
+<p>Israel had pressed for an immediate end to UNIFIL's mandate after tensions with the force during the 2025 conflict in Lebanon, during which Israeli forces briefly detained UNIFIL personnel. Israel said the force had failed to prevent Hezbollah from rearming in its area of operations. Lebanon's government said it accepted the resolution and would work to meet the security conditions required for each withdrawal phase. Hezbollah did not comment publicly.</p>
+
+<canvas id="unifil-timeline" width="620" height="250" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('unifil-timeline');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 620, H = 250;
+  const pad = { top: 20, right: 20, bottom: 20, left: 20 };
+  const lineY = H / 2;
+  const startX = pad.left + 10;
+  const endX = W - pad.right - 10;
+
+  const events = [
+    { label: '1978\nUNIFIL\nestablished\nSC Res 425', x: 0.0, above: true },
+    { label: '2006\nMandate\nexpanded,\n15,000 troops', x: 0.3, above: false },
+    { label: '2025\nIsrael-Lebanon\nconflict,\nUNIFIL\ntensions', x: 0.65, above: true },
+    { label: 'Dec 2026\nPhased\nwithdrawal\nset for 2027', x: 0.85, above: false },
+    { label: 'End 2027\nFull\nwithdrawal\ntarget', x: 1.0, above: true },
+  ];
+
+  rc.line(startX, lineY, endX, lineY, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
+
+  events.forEach(ev => {
+    const x = startX + ev.x * (endX - startX);
+    const isFuture = ev.x === 1.0;
+    const isCurrent = ev.x === 0.85;
+    rc.circle(x, lineY, (isFuture || isCurrent) ? 14 : 10, {
+      fill: isCurrent ? '#c33' : isFuture ? 'rgba(0,0,0,0.2)' : 'rgba(0,0,0,0.5)',
+      fillStyle: 'solid', stroke: '#333', roughness: 0.6
+    });
+
+    const lines = ev.label.split('\n');
+    ctx.font = isFuture ? 'italic 10px serif' : '10px serif';
+    ctx.fillStyle = isCurrent ? '#c33' : isFuture ? '#888' : '#333';
+    ctx.textAlign = 'center';
+    if (ev.above) {
+      const baseY = lineY - 22;
+      lines.reverse().forEach((line, i) => {
+        ctx.fillText(line, x, baseY - i * 13);
+      });
+    } else {
+      const baseY = lineY + 26;
+      lines.forEach((line, i) => {
+        ctx.fillText(line, x, baseY + i * 13);
+      });
+    }
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('UNIFIL history. End 2027 withdrawal target is conditional on Lebanese Armed Forces deployment south of Litani.', pad.left, H - 4);
+})();
+</script>
+
+<h2>Background and what comes next</h2>
+
+<p>UNIFIL has operated in southern Lebanon since it was established by UN Security Council Resolution 425 in 1978, following an Israeli invasion in response to Palestinian armed group attacks across the border. Its mandate was substantially expanded after the 2006 Israel-Hezbollah war, when it grew to roughly 15,000 troops from 50 countries. Its mission has always included monitoring a buffer zone between the Litani River and the Israeli border.</p>
+
+<p>The resolution also called on the Security Council to decide by March 31, 2027, on what form of international support Lebanon will need after UNIFIL leaves. France said it expected that some form of monitoring mission would continue after UNIFIL's withdrawal. The United States said it supported the resolution because it tied any drawdown to Lebanese security progress rather than setting a fixed date. The 10,000 or so UNIFIL troops currently deployed will remain in place pending the phased conditions being met.</p>
+
+<p>See also: <a href="../2026-12-17/nepal-undof.html">Dec 17: Israel kills four Nepali UN peacekeepers in Syria-Israel demilitarized zone.</a></p>
+<p>See also: <a href="../2026-12-11/trump-eisenkot.html">Dec 11: Trump invites new Israeli Prime Minister Eisenkot to the White House.</a></p>
+
+<p><a href="https://www.reuters.com/world/middle-east/unifil/" target="_blank">Reuters: UNIFIL coverage</a></p>
+
+<p><a href="../2026-12-18.html">back to December 18</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from AP, Reuters, BBC, Al Jazeera, UN News. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

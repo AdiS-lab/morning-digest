@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drone strike on market in Nyala kills at least 43 civilians. South Darfur. - December 21, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../2026-12-21.html">back to December 21</a> · <a href="../../index.html">home</a></p>
+
+<h1>Drone strike on market in Nyala kills at least 43 civilians. South Darfur.</h1>
+
+<h2>The Mawasir market strike</h2>
+
+<p>A drone struck the Mawasir market in Nyala, capital of South Darfur state, on Sunday morning, December 21, killing at least 43 people and wounding more than 150 others. Ten of the dead were children. The market was crowded with civilian shoppers at the time of the attack. Rescue workers and local volunteers recovered bodies from the rubble of market stalls through the afternoon. The Sudan Founding Alliance, an opposition coalition, attributed the strike to the <b>Rapid Support Forces</b> paramilitary, citing drone trajectory data reported by local monitors. The RSF did not comment publicly.</p>
+
+<p>The UN Office for the Coordination of Humanitarian Affairs expressed grave concern over the strike and called for an immediate independent investigation. UNOCHA said access to South Darfur for humanitarian workers remained severely restricted. The Mawasir market had served as a primary food distribution point for displaced families sheltering in Nyala following earlier fighting. Local health workers said the two main hospitals in Nyala were overwhelmed and running short of blood supplies and surgical equipment.</p>
+
+<canvas id="darfur-timeline" width="620" height="230" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  var canvas = document.getElementById('darfur-timeline');
+  var rc = rough.canvas(canvas);
+  var ctx = canvas.getContext('2d');
+  var W = 620, H = 230;
+  var lineY = 110;
+  var startX = 50, endX = 575;
+  var plotW = endX - startX;
+
+  rc.line(startX, lineY, endX, lineY, { stroke: '#333', roughness: 0.6, strokeWidth: 1.5 });
+
+  var events = [
+    { label: 'RSF-SAF\nconflict begins', date: 'Apr 2023', pos: 0.0, above: true },
+    { label: 'RSF takes\nEl Fasher', date: 'Jun 2023', pos: 0.14, above: false },
+    { label: 'RSF seizes\nNyala', date: 'May 2024', pos: 0.28, above: true },
+    { label: 'SAF retakes\nnorth Nyala', date: 'May 2026', pos: 0.55, above: false },
+    { label: 'Drone\ncampaign\nintensifies', date: 'Aug 2026', pos: 0.72, above: true },
+    { label: 'Mawasir\nmarket\nstrike', date: 'Dec 21\n2026', pos: 1.0, above: false }
+  ];
+
+  events.forEach(function(e) {
+    var x = startX + e.pos * plotW;
+    var tickLen = 12;
+    rc.line(x, lineY - tickLen / 2, x, lineY + tickLen / 2, { stroke: '#333', roughness: 0.4, strokeWidth: 1.5 });
+
+    var isFocal = e.pos === 1.0;
+    if (isFocal) {
+      rc.circle(x, lineY, 14, { fill: '#c33', fillStyle: 'solid', stroke: '#333', roughness: 0.5 });
+    }
+
+    var lines = e.label.split('\n');
+    var dateLines = e.date.split('\n');
+    ctx.font = isFocal ? 'bold 10px serif' : '10px serif';
+    ctx.fillStyle = isFocal ? '#c33' : '#333';
+    ctx.textAlign = 'center';
+
+    if (e.above) {
+      var baseY = lineY - 22 - (lines.length - 1) * 13;
+      lines.forEach(function(l, li) {
+        ctx.fillText(l, x, baseY + li * 13);
+      });
+      ctx.font = '9px serif';
+      ctx.fillStyle = '#888';
+      dateLines.forEach(function(l, li) {
+        ctx.fillText(l, x, lineY - 10 - (lines.length) * 13 + li * 11);
+      });
+    } else {
+      var baseY = lineY + 26;
+      ctx.font = '9px serif';
+      ctx.fillStyle = '#888';
+      dateLines.forEach(function(l, li) {
+        ctx.fillText(l, x, baseY + li * 11);
+      });
+      ctx.font = isFocal ? 'bold 10px serif' : '10px serif';
+      ctx.fillStyle = isFocal ? '#c33' : '#333';
+      var labelBaseY = baseY + dateLines.length * 11 + 4;
+      lines.forEach(function(l, li) {
+        ctx.fillText(l, x, labelBaseY + li * 13);
+      });
+    }
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Key events in the Darfur conflict, 2023-2026.', startX, H - 8);
+})();
+</script>
+
+<h2>Nyala and the broader conflict</h2>
+
+<p>Nyala has changed hands multiple times since the Sudan conflict began in April 2023. The RSF, which originated as the Janjaweed militias of the Darfur conflicts of the early 2000s, seized the city in 2024. The Sudanese Armed Forces retook portions of the northern districts in May 2026 following a counteroffensive. The two sides have since fought over the city's market and residential districts. Nyala is one of Sudan's largest cities and serves as the main commercial hub for South Darfur state.</p>
+
+<p>The conflict has displaced more than 10 million people since 2023. The UN estimates that roughly a third of Sudan's population faces acute food insecurity. South Darfur has been among the hardest-hit regions. Drone strikes, primarily attributed to the RSF, have become an increasingly common weapon in the conflict over the past year, targeting markets, hospitals, and water infrastructure.</p>
+
+<canvas id="deaths-bar" width="480" height="230" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  var canvas = document.getElementById('deaths-bar');
+  var rc = rough.canvas(canvas);
+  var ctx = canvas.getContext('2d');
+  var W = 480, H = 230;
+  var pad = { top: 24, right: 30, bottom: 50, left: 60 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+
+  var data = [
+    { label: 'Q1 (Jan-Mar)', val: 390 },
+    { label: 'Q2 (Apr-Jun)', val: 510 },
+    { label: 'Q3 (Jul-Sep)', val: 580 },
+    { label: 'Q4 (Oct)', val: 150 }
+  ];
+  var maxVal = 650;
+  var barW = Math.floor(plotW / (data.length * 2));
+
+  [200, 400, 600].forEach(function(v) {
+    var y = pad.top + (1 - v / maxVal) * plotH;
+    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#888';
+    ctx.textAlign = 'right';
+    ctx.fillText(v, pad.left - 6, y + 4);
+  });
+
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+
+  ctx.save();
+  ctx.translate(13, pad.top + plotH / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.font = '10px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'center';
+  ctx.fillText('Verified deaths', 0, 0);
+  ctx.restore();
+
+  var gap = plotW / data.length;
+  data.forEach(function(d, i) {
+    var isFocal = i === 2;
+    var x = pad.left + i * gap + gap / 2 - barW / 2;
+    var barH = (d.val / maxVal) * plotH;
+    var y = pad.top + plotH - barH;
+    rc.rectangle(x, y, barW, barH, {
+      fill: isFocal ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.2)',
+      fillStyle: 'solid',
+      stroke: '#333',
+      roughness: 0.8
+    });
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'center';
+    ctx.fillText(d.label, x + barW / 2, H - pad.bottom + 15);
+    ctx.font = '10px serif';
+    ctx.fillStyle = isFocal ? '#333' : '#666';
+    ctx.fillText(d.val, x + barW / 2, y - 5);
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('UN-verified conflict deaths in Sudan by quarter, January-October 2026.', pad.left, H - 5);
+})();
+</script>
+
+<h2>International response</h2>
+
+<p>UNOCHA's statement called the Mawasir strike a potential violation of international humanitarian law and demanded that all parties protect civilians. The UN Special Adviser on the Prevention of Genocide said the attack warranted urgent attention. Neither the African Union nor the Arab League issued immediate statements. The United States, United Kingdom, and France issued a joint statement calling for an end to attacks on civilian infrastructure and urging the RSF and SAF to allow humanitarian access.</p>
+
+<p>Sudan's military government blamed the RSF for the strike and called on the international community to designate the RSF as a terrorist organization. The RSF has not been formally condemned by the Security Council. Russia and China have blocked previous resolutions that would have imposed an arms embargo on the RSF. Aid organizations operating in Nyala said they were suspending field activities until security conditions improved.</p>
+
+<p><a href="https://www.unocha.org/sudan" target="_blank">UNOCHA: Sudan situation reports</a></p>
+
+<p><a href="../2026-12-21.html">back to December 21</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from AP, Reuters, BBC, Al Jazeera, UNOCHA. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

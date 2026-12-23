@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two killed in explosion in Tehran suburb. Iranian media calls it a targeted assassination. - December 21, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../2026-12-21.html">back to December 21</a> · <a href="../../index.html">home</a></p>
+
+<h1>Two killed in explosion in Tehran suburb. Iranian media calls it a targeted assassination.</h1>
+
+<h2>The December 21 explosion</h2>
+
+<p>A pickup truck exploded in a suburb of Tehran on Sunday morning, December 21, killing two people and injuring several others. Iranian state media described the blast as a targeted assassination, suggesting the explosion was not accidental. The vehicle detonated on a residential street in the Pardis district, east of central Tehran. Security services cordoned off the area and launched an investigation. The identities of the two victims had not been released as of Sunday evening. Authorities did not immediately name any suspects or indicate what connection, if any, the victims had to government or military structures.</p>
+
+<p>Iran's Ministry of Intelligence said it was treating the incident as a deliberate act and that security forces had deployed additional personnel in the area. No group claimed responsibility. Iran has seen a series of similar incidents since the start of the Hormuz blockade in November 2026, with at least five targeted killings or attempted killings of figures connected to the Revolutionary Guard, the nuclear program, or the country's missile development infrastructure. Iranian authorities have attributed those killings to Israeli intelligence and to U.S.-supported networks, without providing public evidence in most cases.</p>
+
+<canvas id="kill-table" width="560" height="230" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  var canvas = document.getElementById('kill-table');
+  var rc = rough.canvas(canvas);
+  var ctx = canvas.getContext('2d');
+  var W = 560, H = 230;
+
+  var headers = ['Month', 'Location', 'Method', 'Alleged affiliation'];
+  var colWidths = [70, 120, 130, 180];
+  var rows = [
+    ['Feb 2026', 'Tehran',       'Vehicle bomb',       'IRGC Quds Force'],
+    ['Apr 2026', 'Mashhad',      'Shooting',           'Nuclear scientist'],
+    ['Jun 2026', 'Tehran',       'Motorcycle bomb',    'Missile engineer'],
+    ['Sep 2026', 'Isfahan',      'Explosion',          'Aerospace researcher'],
+    ['Dec 21',   'Tehran suburb','Vehicle explosion',  'Unknown (2 killed)']
+  ];
+
+  var rowH = 30;
+  var startX = 20;
+  var startY = 15;
+  var totalW = colWidths.reduce(function(a, b) { return a + b; }, 0);
+  var totalH = (rows.length + 1) * rowH;
+
+  rc.rectangle(startX, startY, totalW, totalH, { stroke: '#333', roughness: 0.6, fillStyle: 'solid', fill: 'rgba(0,0,0,0)' });
+
+  var x = startX;
+  colWidths.forEach(function(cw, ci) {
+    if (ci > 0) {
+      rc.line(x, startY, x, startY + totalH, { stroke: '#333', roughness: 0.4 });
+    }
+    ctx.font = 'bold 10px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'left';
+    ctx.fillText(headers[ci], x + 7, startY + rowH * 0.65);
+    x += cw;
+  });
+
+  rc.line(startX, startY + rowH, startX + totalW, startY + rowH, { stroke: '#333', roughness: 0.5 });
+
+  rows.forEach(function(row, ri) {
+    var y = startY + (ri + 1) * rowH;
+    var isFocal = ri === rows.length - 1;
+    if (isFocal) {
+      rc.rectangle(startX, y, totalW, rowH, { fill: 'rgba(0,0,0,0.07)', fillStyle: 'solid', stroke: 'none', roughness: 0 });
+    }
+    rc.line(startX, y + rowH, startX + totalW, y + rowH, { stroke: 'rgba(0,0,0,0.12)', roughness: 0.3 });
+    var cx = startX;
+    row.forEach(function(cell, ci) {
+      ctx.font = isFocal ? 'bold 10px serif' : '10px serif';
+      ctx.fillStyle = '#333';
+      ctx.textAlign = 'left';
+      ctx.fillText(cell, cx + 7, y + rowH * 0.65);
+      cx += colWidths[ci];
+    });
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Selected targeted killings in Iran, 2026. Affiliation as alleged by Iranian state media.', startX, startY + totalH + 16);
+})();
+</script>
+
+<h2>Pattern of targeted killings in 2026</h2>
+
+<p>The 2026 killings follow a pattern seen in Iran since at least 2010, when a series of targeted assassinations struck nuclear scientists including <b>Masoud Alimohammadi</b> and <b>Mostafa Ahmadi Roshan</b>. The 2026 campaign is concentrated on figures connected to Iran's ability to sustain the Hormuz blockade, including IRGC commanders overseeing the naval operation and engineers linked to the drone and missile programs used to strike shipping. Iran has significantly expanded its use of these programs since November 22. Israel and the United States have both declined to confirm or deny involvement in any specific killing.</p>
+
+<p>Iran's security establishment has taken protective measures in response, including restricting movement of senior IRGC officers, relocating certain nuclear program personnel, and stepping up counterintelligence sweeps in Tehran and Isfahan. Despite these measures, attacks have continued at a pace of roughly one per month. The December 21 explosion raised the possibility that the campaign is expanding to target lower-level figures or that perpetrators are adjusting tactics to avoid detection.</p>
+
+<canvas id="category-bar" width="520" height="210" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  var canvas = document.getElementById('category-bar');
+  var rc = rough.canvas(canvas);
+  var ctx = canvas.getContext('2d');
+  var W = 520, H = 210;
+  var pad = { top: 20, right: 30, bottom: 50, left: 170 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+
+  var data = [
+    { label: 'IRGC commanders',     val: 3 },
+    { label: 'Missile engineers',   val: 2 },
+    { label: 'Nuclear scientists',  val: 2 },
+    { label: 'Intelligence officials', val: 1 },
+    { label: 'Unknown / unconfirmed', val: 2 }
+  ];
+  var maxVal = 4;
+  var barH = 22;
+  var totalBarSpace = data.length * barH;
+  var gap = (plotH - totalBarSpace) / (data.length + 1);
+
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+
+  [0, 1, 2, 3, 4].forEach(function(v) {
+    var x = pad.left + (v / maxVal) * plotW;
+    rc.line(x, pad.top, x, H - pad.bottom, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '10px serif'; ctx.fillStyle = '#888'; ctx.textAlign = 'center';
+    ctx.fillText(v, x, H - pad.bottom + 15);
+  });
+
+  ctx.font = '10px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'center';
+  ctx.fillText('Incidents in 2026', pad.left + plotW / 2, H - 8);
+
+  data.forEach(function(d, i) {
+    var isFocal = i === 0;
+    var y = pad.top + gap + i * (barH + gap);
+    var bW = (d.val / maxVal) * plotW;
+    rc.rectangle(pad.left, y, bW, barH, {
+      fill: isFocal ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.2)',
+      fillStyle: 'solid', stroke: '#333', roughness: 0.8
+    });
+    ctx.font = '10px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'right';
+    ctx.fillText(d.label, pad.left - 8, y + barH / 2 + 4);
+    ctx.textAlign = 'left'; ctx.fillStyle = isFocal ? '#333' : '#555';
+    ctx.fillText(d.val, pad.left + bW + 7, y + barH / 2 + 4);
+  });
+})();
+</script>
+
+<h2>Iran's response and diplomatic context</h2>
+
+<p>Iran's foreign ministry issued a statement Sunday evening calling the killings a form of state terrorism and demanding that the Security Council address what it described as a systematic campaign against Iranian citizens. The statement was largely symbolic, given the Security Council's current dysfunction. Iran has previously brought assassination complaints to the Security Council without result, as the United States and others have blocked resolutions condemning the killings.</p>
+
+<p>The timing of the December 21 explosion, on the same day as Iran's ambassador to Russia discussed a joint security framework for the Gulf, is likely to reinforce hardline positions within the IRGC and among factions that oppose any negotiated end to the Hormuz blockade. Iranian analysts cited by the BBC said each targeted killing strengthens the hand of those inside the security establishment who argue that diplomacy with the West is not viable while covert operations continue.</p>
+
+<p>See also: <a href="../2026-11-17/iran-dirty-bomb.html">Nov 17: Iran threatens dirty bomb use. IRGC nuclear program in focus.</a></p>
+
+<p><a href="https://www.bbc.com/news/world/middle_east" target="_blank">BBC News: Middle East</a></p>
+
+<p><a href="../2026-12-21.html">back to December 21</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from AP, Reuters, BBC, Iranian state media. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trump hosts G20 at Doral. Signs deals with India and Vietnam. - December 15, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../2026-12-15.html">back to December 15</a> · <a href="../../index.html">home</a></p>
+
+<h1>Trump hosts G20 at Doral. Signs deals with India and Vietnam. Putin joins by video, clashes with Europe over Ukraine.</h1>
+
+<h2>Day two at Trump National Doral</h2>
+
+<p>The G20 Leaders' Summit continued Tuesday at Trump National Doral Miami. Twenty heads of state were present on the second day. Trump held a bilateral meeting with Vietnamese Prime Minister Pham Minh Chinh in the morning and signed a trade framework agreement. Russian President Vladimir Putin participated by secure video link in the afternoon session, the first time a Russian head of government has joined a G20 in that format. Trump held a bilateral dinner with Chinese President Xi Jinping on Tuesday evening in an adjacent clubhouse.</p>
+
+<p>The summit produced no joint communique on climate. European delegations pressed for language on the Strait of Hormuz energy crisis and the war in Ukraine. The United States and China blocked both items. South African President Cyril Ramaphosa did not attend after Trump barred his delegation over South Africa's land expropriation policy. Mexico left the summit without a bilateral trade arrangement after negotiations stalled on steel tariffs.</p>
+
+<canvas id="g20-table" width="620" height="225" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('g20-table');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 620, H = 225;
+
+  const colX = [30, 195, 345, 555];
+  const rowH = 28;
+  const startY = 24;
+
+  const headers = ['Country / Leader', 'Format', 'Outcome'];
+  const rows = [
+    ['India / Modi', 'Bilateral meeting', 'Trade deal signed ($500B framework)'],
+    ['Vietnam / Chinh', 'Bilateral meeting', 'Trade deal signed (phase one)'],
+    ['China / Xi Jinping', 'Bilateral dinner', 'AI chip talks opened, no deal'],
+    ['Mexico / Sheinbaum', 'Sidelines meeting', 'No deal reached'],
+    ['Russia / Putin', 'Video link', 'Clashed with European delegates'],
+  ];
+
+  const totalW = colX[3] - colX[0];
+  const numRows = rows.length;
+
+  // Header background
+  rc.rectangle(colX[0], startY, totalW, rowH, {
+    fill: 'rgba(0,0,0,0.12)', fillStyle: 'solid', stroke: '#333', roughness: 0.5
+  });
+
+  // Header column dividers
+  [colX[1], colX[2]].forEach(x => {
+    rc.line(x, startY, x, startY + rowH, { stroke: '#555', roughness: 0.4 });
+  });
+
+  // Header text
+  headers.forEach((h, i) => {
+    ctx.font = 'bold 10px serif';
+    ctx.fillStyle = '#222';
+    ctx.textAlign = 'left';
+    ctx.fillText(h, colX[i] + 6, startY + rowH / 2 + 4);
+  });
+
+  // Data rows
+  rows.forEach((row, ri) => {
+    const y = startY + (ri + 1) * rowH;
+    // Alternate light shading
+    if (ri % 2 === 0) {
+      rc.rectangle(colX[0], y, totalW, rowH, {
+        fill: 'rgba(0,0,0,0.03)', fillStyle: 'solid', stroke: 'none', roughness: 0
+      });
+    }
+    // Row separator
+    rc.line(colX[0], y, colX[3], y, { stroke: 'rgba(0,0,0,0.18)', roughness: 0.3 });
+    // Column dividers
+    [colX[1], colX[2]].forEach(x => {
+      rc.line(x, y, x, y + rowH, { stroke: 'rgba(0,0,0,0.1)', roughness: 0.3 });
+    });
+    // Cell text
+    row.forEach((cell, ci) => {
+      ctx.font = ci === 0 ? 'bold 10px serif' : '10px serif';
+      ctx.fillStyle = '#333';
+      ctx.textAlign = 'left';
+      ctx.fillText(cell, colX[ci] + 6, y + rowH / 2 + 4);
+    });
+  });
+
+  // Outer border
+  rc.rectangle(colX[0], startY, totalW, rowH * (numRows + 1), {
+    stroke: '#333', roughness: 0.6, fill: 'transparent'
+  });
+
+  // Caption
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Bilateral meetings and outcomes at G20 Doral, December 14-15, 2026.', colX[0], H - 6);
+})();
+</script>
+
+<h2>Bilateral deals signed</h2>
+
+<p>The <b>US-India trade deal</b> announced Monday was formalized as a framework agreement Tuesday. It covers goods, services, and digital trade, eliminating tariffs on more than 60 percent of goods traded between the two countries. The deal requires ratification by the Indian parliament and approval by the US Congress. The <b>US-Vietnam deal</b> covers electronics, apparel, and agricultural goods and is described by both sides as a phase one agreement. It can take effect through executive order on the US side within 90 days.</p>
+
+<p>US goods trade with India totaled roughly $174 billion in 2025. US goods trade with Vietnam totaled about $127 billion. Trump said he expected both deals to double two-way trade within five years. Business groups in Washington and New Delhi welcomed the announcements.</p>
+
+<canvas id="trade-line" width="560" height="270" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('trade-line');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 560, H = 270;
+  const pad = { top: 20, right: 30, bottom: 50, left: 65 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  const data = [
+    { year: '2020', value: 88 },
+    { year: '2021', value: 114 },
+    { year: '2022', value: 129 },
+    { year: '2023', value: 163 },
+    { year: '2024', value: 172 },
+    { year: '2025', value: 174 },
+  ];
+  const maxVal = 200;
+  const n = data.length;
+
+  // Grid lines
+  [50, 100, 150, 200].forEach(v => {
+    const y = pad.top + (1 - v / maxVal) * plotH;
+    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#888';
+    ctx.textAlign = 'right';
+    ctx.fillText('$' + v + 'B', pad.left - 6, y + 4);
+  });
+
+  // Axes
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+
+  // Y-axis label
+  ctx.save();
+  ctx.translate(14, pad.top + plotH / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.font = '10px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'center';
+  ctx.fillText('USD billions', 0, 0);
+  ctx.restore();
+
+  // Points and line
+  const pts = data.map((d, i) => ({
+    x: pad.left + (i / (n - 1)) * plotW,
+    y: pad.top + (1 - d.value / maxVal) * plotH,
+  }));
+
+  for (let i = 0; i < pts.length - 1; i++) {
+    rc.line(pts[i].x, pts[i].y, pts[i + 1].x, pts[i + 1].y, { stroke: 'rgba(0,0,0,0.6)', roughness: 0.4, strokeWidth: 1.8 });
+  }
+
+  pts.forEach((p, i) => {
+    const isLast = i === pts.length - 1;
+    rc.circle(p.x, p.y, isLast ? 10 : 7, {
+      fill: isLast ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.3)',
+      fillStyle: 'solid', stroke: '#333', roughness: 0.5
+    });
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'center';
+    ctx.fillText(data[i].year, p.x, H - pad.bottom + 16);
+    // Value label above point
+    ctx.fillText('$' + data[i].value + 'B', p.x, p.y - 10);
+  });
+
+  // Caption
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('US-India total goods trade by year (est.). The 2026 deal targets $500B within five years.', pad.left, H - 5);
+})();
+</script>
+
+<h2>Putin's video appearance and European reaction</h2>
+
+<p>Putin's video address was the first by a Russian head of government at a G20 since Russia's full-scale invasion of Ukraine in 2022. He said Russia had not invaded Ukraine and characterized the conflict as a Western provocation. German Chancellor Friedrich Merz and French President Emmanuel Macron each asked the chair for the floor to respond. Trump did not comment publicly during the session. South Korea and Japan issued written statements afterward calling the remarks unacceptable.</p>
+
+<p>Trump said he expected an AI chip agreement with China to be reached before year's end. No such deal was concluded at Doral. The summit closes Wednesday morning. The next regular G20 summit is scheduled in Jakarta in 2027.</p>
+
+<p>See also: <a href="../2026-12-14/g20-day1.html">Dec 14: G20 opens in Miami. Trump and Modi announce $500 billion US-India trade deal.</a></p>
+<p>See also: <a href="../2026-12-13/canada-india.html">Dec 13: Canada and India sign bilateral trade agreement on G20 sidelines.</a></p>
+
+<p><a href="https://www.reuters.com/world/g20/" target="_blank">Reuters: G20 summit coverage</a></p>
+
+<p><a href="../2026-12-15.html">back to December 15</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from AP, Reuters, BBC, NPR, Al Jazeera. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

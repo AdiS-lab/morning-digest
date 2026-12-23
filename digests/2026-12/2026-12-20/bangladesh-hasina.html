@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eight killed in Bangladesh as security forces clash with Hasina supporters - December 20, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../2026-12-20.html">back to December 20</a> · <a href="../../index.html">home</a></p>
+
+<h1>Eight killed in Bangladesh as security forces clash with Hasina supporters. Thousands of troops deployed.</h1>
+
+<h2>Clashes in Gopalganj and Madaripur</h2>
+
+<p>At least eight people were killed and more than 50 injured on Saturday, December 20, in clashes between supporters of ousted prime minister <b>Sheikh Hasina</b> and security forces in central Bangladesh. The violence was concentrated in Gopalganj and Madaripur districts. Protesters blocked highways in support of Hasina's publicly announced plan to return from exile in India by the end of December. Gopalganj is Hasina's ancestral home and an Awami League stronghold. Police used tear gas and batons to disperse the blockades, and gunshots were reported in Gopalganj town center, though the government did not confirm police firing live rounds.</p>
+
+<p>The government of Prime Minister <b>Tarique Rahman</b> deployed thousands of additional security personnel to the affected districts on Sunday. Mobile internet service was suspended in both districts. Awami League officials announced nearly a week of protests and mourning over the deaths. The government attributed the violence to Awami League provocateurs and said security forces had acted with proportional restraint to protect lives and essential highway links.</p>
+
+<canvas id="hasina-timeline" width="620" height="250" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  var canvas = document.getElementById('hasina-timeline');
+  var rc = rough.canvas(canvas);
+  var ctx = canvas.getContext('2d');
+  var W = 620, H = 250;
+  var lineY = 110;
+  var startX = 60, endX = 560;
+  var plotW = endX - startX;
+
+  // Aug 2024 to Dec 2026 = 28 months. Using Aug 2024 as 0.
+  // Jun 2025 = 10 months = 10/28 = 0.357
+  // Dec 2026 = 28/28 = 1.0
+  var events = [
+    { label: 'Aug 2024\nFlees to India\nafter student protests', pos: 0.0, above: true, focal: false },
+    { label: 'Jun 2025\nTarique Rahman\ntakes office as PM', pos: 0.357, above: false, focal: false },
+    { label: 'Nov 2026\nTells AP she will\nreturn in December', pos: 0.893, above: true, focal: false },
+    { label: 'Dec 20, 2026\nSupporters clash\nwith security forces', pos: 1.0, above: false, focal: true }
+  ];
+
+  rc.line(startX, lineY, endX, lineY, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
+
+  events.forEach(function(ev) {
+    var x = startX + ev.pos * plotW;
+    rc.circle(x, lineY, ev.focal ? 14 : 10, {
+      fill: ev.focal ? '#c33' : 'rgba(0,0,0,0.5)',
+      fillStyle: 'solid',
+      stroke: '#333',
+      roughness: 0.6
+    });
+
+    var lines = ev.label.split('\n');
+    ctx.font = ev.focal ? 'bold 10px serif' : '10px serif';
+    ctx.fillStyle = ev.focal ? '#c33' : '#333';
+
+    if (ev.above) {
+      var baseY = lineY - 18;
+      lines.slice().reverse().forEach(function(line, i) {
+        var align = ev.pos === 0.0 ? 'left' : 'center';
+        ctx.textAlign = align;
+        var drawX = ev.pos === 0.0 ? x : x;
+        ctx.fillText(line, drawX, baseY - i * 13);
+      });
+    } else {
+      var baseY2 = lineY + 20;
+      lines.forEach(function(line, i) {
+        var align = ev.pos === 1.0 ? 'right' : 'center';
+        ctx.textAlign = align;
+        ctx.fillText(line, x, baseY2 + i * 13);
+      });
+    }
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Sheikh Hasina: from exile to December 2026 unrest.', startX, H - 8);
+})();
+</script>
+
+<h2>Hasina's return bid and the government's refusal</h2>
+
+<p>Hasina told the Associated Press in November that she would return to Bangladesh in December at any cost. She has been in India since August 2024, when a student-led uprising over public sector job quotas escalated into a broader protest movement that forced her to flee by helicopter. The Tarique Rahman government subsequently charged her with crimes including murder, corruption, and crimes against humanity in connection with the security crackdown that killed hundreds of protesters in 2024.</p>
+
+<p>The government rejected Hasina's request for a seat on a state airline flight to Dhaka. It also declined to issue her a new passport or national identity card, both of which had expired or been revoked. Without these documents, Hasina cannot legally board a commercial international flight. India has not publicly stated whether it would permit or facilitate her departure. Hasina has not been extradited despite several formal requests from Dhaka, and her presence in India has been a recurring irritant in bilateral relations.</p>
+
+<canvas id="district-bar" width="560" height="230" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  var canvas = document.getElementById('district-bar');
+  var rc = rough.canvas(canvas);
+  var ctx = canvas.getContext('2d');
+  var W = 560, H = 230;
+  var pad = { top: 20, right: 50, bottom: 50, left: 110 };
+  var plotW = W - pad.left - pad.right;
+  var plotH = H - pad.top - pad.bottom;
+
+  var data = [
+    { label: 'Gopalganj', injured: 32, focal: true },
+    { label: 'Madaripur', injured: 14, focal: false },
+    { label: 'Narail', injured: 5, focal: false },
+    { label: 'Faridpur', injured: 4, focal: false }
+  ];
+  var maxVal = 32;
+  var barH = 26;
+  var totalBarSpace = data.length * barH;
+  var gap = (plotH - totalBarSpace) / (data.length + 1);
+
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+
+  [0, 10, 20, 30].forEach(function(v) {
+    var x = pad.left + (v / maxVal) * plotW;
+    rc.line(x, pad.top, x, H - pad.bottom, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#888';
+    ctx.textAlign = 'center';
+    ctx.fillText(v, x, H - pad.bottom + 15);
+  });
+
+  ctx.font = '10px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'center';
+  ctx.fillText('Reported injuries by district (approximate)', pad.left + plotW / 2, H - 5);
+
+  data.forEach(function(d, i) {
+    var y = pad.top + gap + i * (barH + gap);
+    var barW = (d.injured / maxVal) * plotW;
+    rc.rectangle(pad.left, y, barW, barH, {
+      fill: d.focal ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.2)',
+      fillStyle: 'solid',
+      stroke: '#333',
+      roughness: 0.8
+    });
+    ctx.font = '11px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'right';
+    ctx.fillText(d.label, pad.left - 6, y + barH / 2 + 4);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = d.focal ? '#333' : '#555';
+    ctx.fillText(d.injured, pad.left + barW + 6, y + barH / 2 + 4);
+  });
+})();
+</script>
+
+<h2>Political context and outlook</h2>
+
+<p>The Awami League, Hasina's party, was banned from contesting the June 2025 elections that brought Tarique Rahman to power. Rahman is the son of former prime minister Khaleda Zia and was himself living in exile in London before returning to lead the transitional government. His Bangladesh Nationalist Party won a sweeping majority in those elections, which independent monitors called generally free but noted concerns about Awami League exclusion. The League has since operated as an extra-parliamentary opposition.</p>
+
+<p>Hasina's support base remains strong in rural districts such as Gopalganj, where her family has deep roots, but the party has struggled to maintain organizational capacity since the 2024 crackdown. Analysts said the December protests reflected genuine popular support for her return but also deliberate organizational effort by the League's local apparatus. The government said it would review crowd management protocols ahead of further anticipated demonstrations. No date had been set for any dialogue between the government and Awami League representatives.</p>
+
+<p><a href="https://www.reuters.com/world/asia-pacific/bangladesh/" target="_blank">Reuters: Bangladesh coverage</a></p>
+
+<p><a href="../2026-12-20.html">back to December 20</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from AP, Reuters, BBC, Prothom Alo, Daily Star Bangladesh. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

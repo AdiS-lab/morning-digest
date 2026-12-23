@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gunman kills security guard at Milwaukee mosque in targeted attack. - December 12, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../2026-12-12.html">back to December 12</a> · <a href="../../index.html">home</a></p>
+
+<h1>Gunman kills security guard at Milwaukee mosque in targeted attack. Suspect wore ballistic armor with swastika symbol.</h1>
+
+<h2>The attack</h2>
+
+<p>A 19-year-old man opened fire outside a mosque in Milwaukee on Friday night, killing security guard Dawud Alston, 21, and wounding a second person. Alston was volunteering his first shift at the mosque when he was shot. Police arrived within minutes and shot and killed the attacker at the scene. <b>The suspect was wearing ballistic body armor marked with a swastika.</b> Police said the attack appeared targeted at the Muslim community.</p>
+
+<p>The mosque is in a residential neighborhood on Milwaukee's north side. The attack occurred shortly after evening prayers. The wounded person was treated at a nearby hospital and was released Saturday. Alston, a Milwaukee resident, had recently completed a security training course and had volunteered after the mosque asked community members for help following earlier threats.</p>
+
+<canvas id="timeline-attack" width="590" height="210" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('timeline-attack');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 590, H = 210;
+  const lineY = 95;
+  const padL = 30, padR = 20;
+
+  rc.line(padL, lineY, W - padR, lineY, { stroke: '#333', roughness: 0.5 });
+
+  const events = [
+    { x: 80,  label: 'Friday evening', sub: 'Evening prayers\nend; Alston at\nentrance post', above: true },
+    { x: 230, label: 'Friday night', sub: 'Gunman opens\nfire; Alston\nshot', above: false },
+    { x: 370, label: 'Within minutes', sub: 'Police arrive;\ngunman shot\nand killed', above: true },
+    { x: 510, label: 'Saturday', sub: 'FBI opens\nhate crime\ninvestigation', above: false },
+  ];
+
+  events.forEach(e => {
+    const isShot = e.sub.includes('opens');
+    rc.circle(e.x, lineY, isShot ? 11 : 9, {
+      fill: isShot ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.25)',
+      fillStyle: 'solid', stroke: '#333', roughness: 0.5,
+    });
+
+    if (e.above) {
+      ctx.font = 'bold 10px serif';
+      ctx.fillStyle = '#333';
+      ctx.textAlign = 'center';
+      ctx.fillText(e.label, e.x, lineY - 58);
+      e.sub.split('\n').forEach((line, i) => {
+        ctx.font = '10px serif';
+        ctx.fillStyle = '#555';
+        ctx.fillText(line, e.x, lineY - 44 + i * 13);
+      });
+      rc.line(e.x, lineY - 5, e.x, lineY - 20, { stroke: '#999', roughness: 0.4 });
+    } else {
+      ctx.font = 'bold 10px serif';
+      ctx.fillStyle = '#333';
+      ctx.textAlign = 'center';
+      ctx.fillText(e.label, e.x, lineY + 24);
+      e.sub.split('\n').forEach((line, i) => {
+        ctx.font = '10px serif';
+        ctx.fillStyle = '#555';
+        ctx.fillText(line, e.x, lineY + 36 + i * 13);
+      });
+      rc.line(e.x, lineY + 5, e.x, lineY + 16, { stroke: '#999', roughness: 0.4 });
+    }
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Sequence of events, Friday night through Saturday morning, December 2026.', padL, H - 8);
+})();
+</script>
+
+<h2>Investigations and community response</h2>
+
+<p>Federal law enforcement opened a hate crime investigation on Saturday. The Council on American-Islamic Relations called on the Justice Department to open a parallel domestic terrorism investigation. The FBI's Milwaukee field office said it was reviewing the suspect's online activity and communications. The suspect's identity was not released by Saturday evening pending notification of next of kin.</p>
+
+<p>The Milwaukee mosque said it would open its doors on Saturday and urged members not to give in to fear. Local officials held a vigil for Alston on Saturday evening. Mayor Cavalier Johnson called the attack "a targeted act of hate" and said the city would increase police presence at religious sites. The mosque said donations had come in from across the country following news of the attack.</p>
+
+<canvas id="hate-crime-bar" width="540" height="230" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('hate-crime-bar');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 540, H = 230;
+  const pad = { top: 24, right: 30, bottom: 48, left: 56 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  // FBI hate crime offenses targeting religion, US, by year (approximate reported figures)
+  const data = [
+    { year: '2020', value: 1110 },
+    { year: '2021', value: 1297 },
+    { year: '2022', value: 1343 },
+    { year: '2023', value: 1431 },
+    { year: '2024', value: 1388 },
+    { year: '2025', value: 1420 },
+  ];
+
+  const maxVal = 1600;
+  const n = data.length;
+  const barW = Math.floor(plotW / (n * 1.5));
+  const step = plotW / n;
+
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+
+  [400, 800, 1200, 1600].forEach(v => {
+    const y = H - pad.bottom - (v / maxVal) * plotH;
+    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#888';
+    ctx.textAlign = 'right';
+    ctx.fillText(v.toLocaleString(), pad.left - 5, y + 4);
+  });
+
+  data.forEach((d, i) => {
+    const x = pad.left + i * step + step / 2 - barW / 2;
+    const bh = (d.value / maxVal) * plotH;
+    const y = H - pad.bottom - bh;
+    rc.rectangle(x, y, barW, bh, {
+      fill: 'rgba(0,0,0,0.25)',
+      fillStyle: 'solid', stroke: '#333', roughness: 0.7,
+    });
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#555';
+    ctx.textAlign = 'center';
+    ctx.fillText(d.year, x + barW / 2, H - pad.bottom + 14);
+  });
+
+  ctx.font = '10px serif';
+  ctx.fillStyle = '#555';
+  ctx.textAlign = 'center';
+  ctx.fillText('Year', pad.left + plotW / 2, H - pad.bottom + 32);
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('FBI-reported religion-based hate crime offenses in the United States, 2020-2025.', pad.left, H - 5);
+})();
+</script>
+
+<h2>Background</h2>
+
+<p>Anti-Muslim hate crimes have been tracked by the FBI since 2001. Religion-based hate crime offenses have risen gradually over the past several years, according to federal reports. The Milwaukee mosque had received threats in the months before the attack and had been in contact with local police about security concerns. It had brought in volunteer guards as a precaution.</p>
+
+<p>Dawud Alston was 21 years old and a member of the mosque community. The mosque said he had completed a security certification course in November and had offered to help after the congregation discussed the threats it had received. His family said he was attending college and wanted to serve his community.</p>
+
+<p><a href="https://www.reuters.com/world/us/" target="_blank">Reuters: United States</a></p>
+
+<p><a href="../2026-12-12.html">back to December 12</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from AP, Reuters, NBC News, NPR. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

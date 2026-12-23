@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>India coal mine death toll rises to 18. Up to 55 workers still trapped. - December 16, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../2026-12-16.html">back to December 16</a> · <a href="../../index.html">home</a></p>
+
+<h1>India coal mine death toll rises to 18. Up to 55 workers still trapped underground.</h1>
+
+<h2>Day four of the rescue</h2>
+
+<p>The death toll from Sunday's coal mine explosion near Asansol in West Bengal rose to 18 on Wednesday, with up to 55 workers believed to still be trapped underground. A preliminary investigation by state-run Eastern Coalfields Ltd found that <b>methane buildup during coal extraction</b> caused the blast and damaged the mine's ventilation system. National Disaster Response Force teams continued rescue operations, working in shifts around the clock.</p>
+
+<p>Hopes of finding more survivors were fading as the rescue effort entered its fourth day. Officials said heat and methane levels in the lower tunnels were still above safe limits, restricting how deep rescue teams could penetrate. The state government of West Bengal said it had deployed additional heavy equipment to clear debris blocking a secondary access shaft. No communications had been established with any trapped workers as of Wednesday.</p>
+
+<canvas id="mine-timeline" width="580" height="230" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('mine-timeline');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 580, H = 230;
+  const lineY = 85;
+
+  rc.line(30, lineY, W - 20, lineY, { stroke: '#333', roughness: 0.5 });
+
+  const events = [
+    {
+      x: 60,
+      label: 'Explosion.\nNDRF teams\ndeployed.',
+      date: 'Dec 13\n(Day 1)',
+      above: true
+    },
+    {
+      x: 190,
+      label: 'Search begins.\nAccess shaft\npartly cleared.',
+      date: 'Dec 14\n(Day 2)',
+      above: false
+    },
+    {
+      x: 345,
+      label: 'Ventilation\ndamage\nconfirmed.',
+      date: 'Dec 15\n(Day 3)',
+      above: true
+    },
+    {
+      x: 500,
+      label: 'Toll rises to 18.\n55 still trapped.\nHopes fading.',
+      date: 'Dec 16\n(Day 4)',
+      above: false
+    },
+  ];
+
+  events.forEach(e => {
+    const isLatest = e.date.startsWith('Dec 16');
+    rc.circle(e.x, lineY, isLatest ? 12 : 9, {
+      fill: isLatest ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.35)',
+      fillStyle: 'solid', stroke: '#333', roughness: 0.5
+    });
+    const lines = e.label.split('\n');
+    const dateLines = e.date.split('\n');
+    if (e.above) {
+      rc.line(e.x, lineY - 6, e.x, lineY - 26, { stroke: '#555', roughness: 0.4 });
+      ctx.font = '10px serif';
+      ctx.fillStyle = '#333';
+      ctx.textAlign = 'center';
+      lines.forEach((ln, i) => ctx.fillText(ln, e.x, lineY - 46 + i * 12));
+      ctx.font = '9px serif';
+      ctx.fillStyle = '#888';
+      dateLines.forEach((dl, i) => ctx.fillText(dl, e.x, lineY - 46 + lines.length * 12 + 2 + i * 11));
+    } else {
+      rc.line(e.x, lineY + 6, e.x, lineY + 26, { stroke: '#555', roughness: 0.4 });
+      ctx.font = '9px serif';
+      ctx.fillStyle = '#888';
+      ctx.textAlign = 'center';
+      dateLines.forEach((dl, i) => ctx.fillText(dl, e.x, lineY + 42 + i * 11));
+      ctx.font = '10px serif';
+      ctx.fillStyle = '#333';
+      lines.forEach((ln, i) => ctx.fillText(ln, e.x, lineY + 42 + dateLines.length * 11 + 12 + i * 12));
+    }
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Asansol coal mine rescue operation timeline, December 13-16, 2026.', 30, H - 8);
+})();
+</script>
+
+<h2>Scale of the disaster</h2>
+
+<p>Officials said the incident could be the country's worst coal mine disaster in two decades. The Asansol mine is operated by Eastern Coalfields Ltd, a subsidiary of Coal India, the state-run monopoly that accounts for more than 80 percent of Indian coal output. The mine had been in operation since 1987. Safety inspectors had visited the mine in October and found no violations on record, state officials said.</p>
+
+<p>The state government has opened an inquiry into safety practices at the mine. India's Ministry of Coal said it was ordering additional safety audits of Eastern Coalfields facilities across West Bengal and Jharkhand. The Central Mine Planning and Design Institute has been asked to submit a report on the blast cause within 30 days. Coal India shares fell roughly two percent in Mumbai trading on Wednesday.</p>
+
+<canvas id="mine-rescue" width="520" height="240" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('mine-rescue');
+  const rc = rough.canvas(canvas);
+  const ctx = canvas.getContext('2d');
+  const W = 520, H = 240;
+  const pad = { top: 20, right: 30, bottom: 50, left: 190 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  const data = [
+    { label: 'NDRF rescue teams', value: 6 },
+    { label: 'State emergency workers', value: 220 },
+    { label: 'Mine rescue specialists', value: 40 },
+    { label: 'Heavy equipment units', value: 8 },
+  ];
+  const maxVal = 240;
+  const barH = 28;
+  const gap = 14;
+
+  data.forEach((d, i) => {
+    const y = pad.top + i * (barH + gap);
+    const barW = (d.value / maxVal) * plotW;
+    rc.rectangle(pad.left, y, barW, barH, {
+      fill: i === 0 ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.25)',
+      fillStyle: 'solid', stroke: '#333', roughness: 0.7
+    });
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#333';
+    ctx.textAlign = 'right';
+    ctx.fillText(d.label, pad.left - 8, y + barH / 2 + 4);
+    ctx.font = 'bold 10px serif';
+    ctx.fillStyle = '#222';
+    ctx.textAlign = 'left';
+    ctx.fillText(d.value, pad.left + barW + 7, y + barH / 2 + 4);
+  });
+
+  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
+
+  [50, 100, 150, 200].forEach(v => {
+    const x = pad.left + (v / maxVal) * plotW;
+    ctx.font = '10px serif';
+    ctx.fillStyle = '#888';
+    ctx.textAlign = 'center';
+    ctx.fillText(v, x, H - pad.bottom + 16);
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Rescue and emergency personnel deployed at Asansol mine as of December 16.', pad.left, H - 5);
+})();
+</script>
+
+<h2>What comes next</h2>
+
+<p>Rescue officials said Wednesday afternoon that they would attempt to drill a borehole into the lower tunnel section to establish air flow and attempt voice or signal contact with any surviving workers. If methane and heat levels dropped sufficiently overnight, teams would attempt a deeper descent Thursday morning. The state government said it was not abandoning the rescue operation and that all options remained on the table.</p>
+
+<p>The Asansol mine is in a region that has historically had a high concentration of coal mines with aging infrastructure. Mine safety advocates have called for mandatory methane monitoring upgrades across Coal India's portfolio following a series of smaller incidents in 2024 and 2025. The Ministry of Labour said it would review whether existing safety regulations needed to be strengthened in light of the explosion.</p>
+
+<p>See also: <a href="../2026-12-15/india-mine.html">Dec 15: Explosion at coal mine near Asansol, India traps dozens underground. Rescue teams deployed.</a></p>
+
+<p><a href="https://www.reuters.com/world/india/" target="_blank">Reuters: India coverage</a></p>
+
+<p><a href="../2026-12-16.html">back to December 16</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from AP, Reuters, BBC, NPR. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

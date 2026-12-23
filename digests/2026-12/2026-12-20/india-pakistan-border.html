@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>India and Pakistan summon each other's diplomats over border killing in Punjab - December 20, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+
+<p><a href="../2026-12-20.html">back to December 20</a> · <a href="../../index.html">home</a></p>
+
+<h1>India and Pakistan summon each other's diplomats over border killing in Punjab.</h1>
+
+<h2>The border incident</h2>
+
+<p>India and Pakistan summoned each other's senior diplomatic representatives on Saturday after a shooting along their shared border in Punjab. Pakistan's Foreign Ministry said a farmer was killed Thursday by India's Border Security Force near Kasur district in Pakistan's eastern Punjab province. Islamabad described the fire as unprovoked and said the victim was an unarmed civilian working in fields near the border fence. New Delhi said the man was an armed intruder who had crossed into Indian territory carrying a consignment of narcotics, and that the BSF acted in accordance with its standard operating procedures.</p>
+
+<p>Both sides lodged formal protests with the other's diplomatic representatives. Pakistan's foreign ministry said the use of lethal force against what it described as an unarmed civilian was wholly unjustified and contrary to international law, and that it expected a full investigation and accountability. India's foreign ministry did not publicly address Pakistan's characterization of the incident. The border in this area is marked by a fence and floodlit at night. BSF personnel regularly confront cross-border smugglers, particularly in the Kasur and Ferozepur sectors.</p>
+
+<canvas id="tensions-timeline" width="620" height="250" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  var canvas = document.getElementById('tensions-timeline');
+  var rc = rough.canvas(canvas);
+  var ctx = canvas.getContext('2d');
+  var W = 620, H = 250;
+  var lineY = 110;
+  var startX = 60, endX = 560;
+  var plotW = endX - startX;
+
+  // Apr 2025 to Dec 2026 = 20 months. Apr=0, Jul=0.15, Dec 2026=1.0
+  var events = [
+    { label: 'Apr 2025\nFour-day military\nconfrontation', pos: 0.0, above: true, focal: false },
+    { label: 'Jul 2025\nMilitant attack\nin Kashmir, 26 killed', pos: 0.15, above: false, focal: false },
+    { label: 'Mar 2026\nBilateral talks\nbegin in Dubai', pos: 0.55, above: true, focal: false },
+    { label: 'Dec 20, 2026\nBorder killing;\ndiplomats summoned', pos: 1.0, above: false, focal: true }
+  ];
+
+  rc.line(startX, lineY, endX, lineY, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
+
+  events.forEach(function(ev) {
+    var x = startX + ev.pos * plotW;
+    rc.circle(x, lineY, ev.focal ? 14 : 10, {
+      fill: ev.focal ? '#c33' : 'rgba(0,0,0,0.5)',
+      fillStyle: 'solid',
+      stroke: '#333',
+      roughness: 0.6
+    });
+
+    var lines = ev.label.split('\n');
+    ctx.font = ev.focal ? 'bold 10px serif' : '10px serif';
+    ctx.fillStyle = ev.focal ? '#c33' : '#333';
+
+    if (ev.above) {
+      var baseY = lineY - 18;
+      lines.slice().reverse().forEach(function(line, i) {
+        ctx.textAlign = ev.pos === 0.0 ? 'left' : 'center';
+        ctx.fillText(line, x, baseY - i * 13);
+      });
+    } else {
+      var baseY2 = lineY + 20;
+      lines.forEach(function(line, i) {
+        ctx.textAlign = ev.pos === 1.0 ? 'right' : 'center';
+        ctx.fillText(line, x, baseY2 + i * 13);
+      });
+    }
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('India-Pakistan escalation milestones, April 2025 to December 2026.', startX, H - 8);
+})();
+</script>
+
+<h2>Disputed accounts and diplomatic fallout</h2>
+
+<p>The divergent descriptions of the incident reflect a recurring pattern in India-Pakistan border confrontations. Pakistan routinely characterizes BSF shootings of individuals crossing the fence as extrajudicial killings of civilians. India routinely characterizes the same individuals as smugglers or militants and says its forces acted lawfully. The National Human Rights Commission of Pakistan called for an independent investigation. India's National Human Rights Commission did not issue a statement.</p>
+
+<p>The diplomatic summons did not trigger emergency consultations or a request for a ceasefire along the border. The two countries have maintained a ceasefire along the Line of Control in Kashmir and the international border in Punjab since February 2021, with only sporadic violations. The Kasur district is known as a primary corridor for narcotics smuggling, particularly heroin, moving from Pakistan's Punjab province into India. BSF officials have reported hundreds of such cross-border smuggling attempts in the district each year.</p>
+
+<canvas id="incidents-table" width="580" height="230" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+  var canvas = document.getElementById('incidents-table');
+  var rc = rough.canvas(canvas);
+  var ctx = canvas.getContext('2d');
+  var W = 580, H = 230;
+  var pad = { top: 14, right: 16, bottom: 16, left: 16 };
+
+  var rows = [
+    { date: 'Apr 2025', location: 'Line of Control, Kashmir', event: 'Four-day military standoff', response: 'Hotline talks' },
+    { date: 'Jul 2025', location: 'Pahalgam, Kashmir', event: 'Militant attack, 26 tourists killed', response: 'Talks suspended' },
+    { date: 'Oct 2025', location: 'Sialkot sector', event: 'BSF shooting, 2 killed', response: 'Note verbale' },
+    { date: 'Dec 2026', location: 'Kasur, Punjab', event: 'BSF kills 1 farmer/smuggler', response: 'Mutual summons' }
+  ];
+
+  var colX = [pad.left + 6, 100, 240, 420];
+  var colW = [90, 136, 176, 144];
+  var headers = ['Date', 'Location', 'Incident', 'Response'];
+  var rowH = 36;
+
+  rc.rectangle(pad.left, pad.top, W - pad.left - pad.right, rowH, {
+    fill: 'rgba(0,0,0,0.08)', fillStyle: 'solid', stroke: '#333', roughness: 0.5
+  });
+
+  ctx.font = 'bold 11px serif';
+  ctx.fillStyle = '#333';
+  headers.forEach(function(h, i) {
+    ctx.textAlign = 'left';
+    ctx.fillText(h, colX[i], pad.top + 23);
+  });
+
+  rows.forEach(function(row, i) {
+    var y = pad.top + (i + 1) * rowH;
+    if (i % 2 === 1) {
+      rc.rectangle(pad.left, y, W - pad.left - pad.right, rowH, {
+        fill: 'rgba(0,0,0,0.03)', fillStyle: 'solid', stroke: 'rgba(0,0,0,0.1)', roughness: 0.3
+      });
+    }
+    var isFocal = i === rows.length - 1;
+    var textY = y + rowH / 2 + 4;
+    ctx.font = isFocal ? 'bold 10px serif' : '10px serif';
+    ctx.fillStyle = isFocal ? '#c33' : '#333';
+    ctx.textAlign = 'left';
+    ctx.fillText(row.date, colX[0], textY);
+    ctx.fillStyle = isFocal ? '#c33' : '#555';
+    ctx.fillText(row.location, colX[1], textY);
+    ctx.fillText(row.event, colX[2], textY);
+    ctx.fillText(row.response, colX[3], textY);
+  });
+
+  ctx.font = '11px serif';
+  ctx.fillStyle = '#666';
+  ctx.textAlign = 'left';
+  ctx.fillText('Selected India-Pakistan border and security incidents, 2025-2026.', pad.left, H - 4);
+})();
+</script>
+
+<h2>Broader context of India-Pakistan relations</h2>
+
+<p>Relations between the two nuclear-armed neighbors have remained strained since a four-day military confrontation in April 2025, described by analysts as the worst clash in decades, in which both sides exchanged artillery fire along the Line of Control and mobilized armored units. A subsequent militant attack on tourists in Pahalgam, Indian Kashmir, that killed 26 people further increased tensions and led to the suspension of several bilateral dialogue tracks. Talks quietly resumed in Dubai in March 2026 but have made limited progress.</p>
+
+<p>The two countries share a 3,323-kilometer international border in addition to the contested Line of Control in Kashmir. Border shooting incidents, while individually low-intensity, contribute to a cycle of diplomatic protest and counter-protest that analysts say makes it harder to build the trust needed to address larger outstanding disputes. Neither government indicated that the December 20 incident would affect the Dubai dialogue track. Pakistan's foreign minister said he expected the matter to be resolved at the technical level between border security authorities.</p>
+
+<p><a href="https://www.reuters.com/world/india/" target="_blank">Reuters: India coverage</a></p>
+
+<p><a href="../2026-12-20.html">back to December 20</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from AP, Reuters, BBC, Dawn, The Hindu. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>
