@@ -14,7 +14,7 @@
 
 <h2>The three ceasefire windows</h2>
 
-<p>Russia's Defense Ministry announced Monday that it would observe three separate 48-hour ceasefires in Ukraine during the upcoming holiday period. The first pause covers Western Christmas, running from December 24 at 06:00 Moscow time through December 26. The second covers New Year, from December 31 through January 2. The third covers Orthodox Christmas, from January 6 through January 8. The ministry said all artillery, missile strikes, airstrikes, and drone operations would be suspended during each pause. Ground forces were instructed to hold current positions.</p>
+<p>Russia's Defense Ministry announced Monday that it would observe three separate 48-hour ceasefires in Ukraine during the upcoming holiday period. The first pause covers Western Christmas, running from December 24 through December 26. The second covers New Year, from December 31 through January 2. The third covers Orthodox Christmas, from January 6 through January 8. The ministry said all artillery, missile strikes, airstrikes, and drone operations would be suspended during each pause.</p>
 
 <p>The ministry warned that any Ukrainian violation of a ceasefire window would trigger "an adequate and proportional response." It did not define what would constitute a violation. Ukraine did not comment on the announcement Monday. Western officials noted that Russia has declared similar holiday pauses in previous years and not always observed them in full.</p>
 
@@ -99,65 +99,43 @@
 
 <h2>Ukraine's response and UK assessment</h2>
 
-<p>Ukrainian officials did not immediately comment on Monday's announcement. President Zelensky had previously said Ukraine would not reject any ceasefire offer outright but would not accept terms that formalize Russian territorial gains. Trump had announced in December 11 that Putin had agreed in principle to the holiday pauses. The formal Defense Ministry announcement Monday added specific dates and operational details not in Trump's earlier statement.</p>
+<p>Ukrainian officials did not immediately comment on Monday's announcement. President Zelensky had previously said Ukraine would not reject any ceasefire offer outright but would not accept terms that formalize Russian territorial gains. Trump said on December 11 that Putin had agreed to pauses over New Year and Orthodox Christmas. A Western Christmas pause was still under discussion then. Monday's Defense Ministry announcement included all three.</p>
 
 <p>UK military intelligence assessed Monday that Russia does not seek direct conflict with NATO but is planning to increase the tempo of missile and drone strikes on Ukraine's energy infrastructure in 2027. The assessment said Russia's holiday ceasefire declarations in previous years had been used in part to rotate and resupply front-line units. Ukraine's military said drone and missile activity continued overnight Sunday into Monday, before the ceasefire announcement was made.</p>
 
-<canvas id="ceasefire-compare" width="560" height="240" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="ceasefire-compare" width="580" height="150" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
   const canvas = document.getElementById('ceasefire-compare');
   const rc = rough.canvas(canvas);
   const ctx = canvas.getContext('2d');
-  const W = 560, H = 240;
-  const pad = { top: 24, right: 20, bottom: 55, left: 60 };
-  const plotW = W - pad.left - pad.right;
-  const plotH = H - pad.top - pad.bottom;
-
-  const data = [
-    { label: 'Orthodox Xmas\n2024', days: 1 },
-    { label: 'Orthodox Xmas\n2025', days: 1 },
-    { label: 'W. Xmas\n2026', days: 2 },
-    { label: 'New Year\n2026-27', days: 2 },
-    { label: 'Orth. Xmas\n2027', days: 2 },
+  const colW = [140, 130, 150, 130];
+  const rowH = 28;
+  const rows = [
+    ['Window', 'Dates', 'Dec 11 (Trump)', 'Dec 14 (Russia)'],
+    ['Western Christmas', 'Dec 24 to 26', 'Under discussion', 'Announced'],
+    ['New Year', 'Dec 31 to Jan 2', 'Agreed', 'Announced'],
+    ['Orthodox Christmas', 'Jan 6 to 8', 'Agreed', 'Announced'],
   ];
-  const maxDays = 3;
-  const barW = Math.floor(plotW / data.length) - 8;
 
-  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-
-  [1, 2, 3].forEach(d => {
-    const y = H - pad.bottom - (d / maxDays) * plotH;
-    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
-    ctx.font = '10px serif';
-    ctx.fillStyle = '#888';
-    ctx.textAlign = 'right';
-    ctx.fillText(d + 'd', pad.left - 5, y + 4);
-  });
-
-  data.forEach((d, i) => {
-    const x = pad.left + i * (barW + 8);
-    const bH = (d.days / maxDays) * plotH;
-    const y = H - pad.bottom - bH;
-    const isNew = i >= 2;
-    rc.rectangle(x, y, barW, bH, {
-      fill: isNew ? 'rgba(0,0,0,0.55)' : 'rgba(0,0,0,0.2)',
-      fillStyle: 'solid', stroke: '#333', roughness: 0.6,
-    });
-    const lines = d.label.split('\n');
-    lines.forEach((ln, li) => {
-      ctx.font = '9px serif';
-      ctx.fillStyle = '#444';
-      ctx.textAlign = 'center';
-      ctx.fillText(ln, x + barW / 2, H - pad.bottom + 14 + li * 12);
+  rows.forEach((row, ri) => {
+    let x = 15;
+    const y = 15 + ri * rowH;
+    row.forEach((cell, ci) => {
+      rc.rectangle(x, y, colW[ci], rowH, {
+        fill: ri === 0 ? 'rgba(0,0,0,0.12)' : undefined,
+        fillStyle: 'solid', stroke: ri === 0 ? '#333' : '#ccc', roughness: 0.5,
+      });
+      ctx.font = ri === 0 ? 'bold 11px serif' : '11px serif';
+      ctx.fillStyle = '#333';
+      ctx.fillText(cell, x + 8, y + rowH / 2 + 4);
+      x += colW[ci];
     });
   });
 
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('Duration of Russian declared holiday ceasefires by window. Darker bars are 2026-27 announcements.', pad.left, H - 5);
+  ctx.fillText('Status of each holiday pause, December 11 and December 14.', 15, 150 - 8);
 })();
 </script>
 

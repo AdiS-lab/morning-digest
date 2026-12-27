@@ -68,8 +68,8 @@
   rc.circle(xS(15), yS(174), 8, { fill: '#c33', fillStyle: 'solid', stroke: '#c33', roughness: 0.5 });
   ctx.font = '10px serif';
   ctx.fillStyle = '#c33';
-  ctx.textAlign = 'left';
-  ctx.fillText('174 (Day 15)', xS(15) + 8, yS(174) + 4);
+  ctx.textAlign = 'right';
+  ctx.fillText('174 (Day 15)', xS(15) - 8, yS(174) - 8);
 
   // Y axis label
   ctx.save();
@@ -106,7 +106,7 @@
   // Daily tanker throughput comparison (million barrels/day)
   const routes = [
     { label: 'Strait of Hormuz (pre-blockade)', val: 20 },
-    { label: 'Trans-Arabian Pipeline (capacity)', val: 5 },
+    { label: 'Saudi East-West Pipeline (capacity)', val: 5 },
     { label: 'Suez Canal (oil)', val: 3.5 },
     { label: 'Bab el-Mandeb Strait', val: 6.2 },
     { label: 'Turkish Straits (Bosphorus)', val: 2.4 },
@@ -150,7 +150,7 @@
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
-  ctx.fillText('Major oil shipping chokepoints by daily throughput (million barrels/day, approximate).', 10, H - 8);
+  ctx.fillText('Major oil routes by daily flow or capacity (million barrels/day, approximate).', 10, H - 8);
 })();
 </script>
 

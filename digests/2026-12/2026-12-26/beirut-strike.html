@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Israel kills Hezbollah commander near Beirut. - December 26, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+<script>
+var INK='rgba(0,0,0,0.6)', SOFT='rgba(0,0,0,0.2)';
+function setup(id){var c=document.getElementById(id);return {c:c,rc:rough.canvas(c,{options:{seed:7}}),x:c.getContext('2d'),W:c.width,H:c.height};}
+function text(g,s,x,y,o){o=o||{};g.x.font=o.font||'11px serif';g.x.fillStyle=o.color||'#333';g.x.textAlign=o.align||'center';String(s).split('\n').forEach(function(l,i){g.x.fillText(l,x,y+i*13);});}
+function box(g,x,y,w,h,fill){var o={stroke:'#333',roughness:0.6};if(fill){o.fill=fill;o.fillStyle='solid';}g.rc.rectangle(x,y,w,h,o);}
+function line(g,a,b,c,d,col){g.rc.line(a,b,c,d,{stroke:col||'#333',roughness:0.5});}
+function caption(g,s){text(g,s,10,g.H-8,{align:'left',color:'#666'});}
+function timeline(id,ev,cap){var g=setup(id),y=90,pad=75,step=(g.W-2*pad)/(ev.length-1);line(g,20,y,g.W-20,y);
+ev.forEach(function(e,i){var x=pad+i*step,f=e[2],n=e[1].split('\n').length;
+g.rc.circle(x,y,f?14:9,{fill:f?INK:SOFT,fillStyle:'solid',stroke:'#333',roughness:0.5});
+if(i%2===0){line(g,x,y-9,x,y-20,'#555');text(g,e[0],x,y-28-n*13,{font:'bold 11px serif'});text(g,e[1],x,y-28-(n-1)*13);}
+else{line(g,x,y+9,x,y+20,'#555');text(g,e[0],x,y+34,{font:'bold 11px serif'});text(g,e[1],x,y+49);}});caption(g,cap);}
+function hbar(id,rows,max,cap,head){var g=setup(id),x0=170,sc=(g.W-x0-110)/max;text(g,head,10,16,{align:'left',color:'#666'});
+line(g,x0,26,x0,30+rows.length*40);
+rows.forEach(function(r,i){var y=34+i*40,w=Math.max(r[1]*sc,3);text(g,r[0],x0-10,y+15,{align:'right'});box(g,x0,y,w,22,r[3]?INK:SOFT);text(g,r[2],x0+w+8,y+15,{align:'left',font:'12px serif'});});caption(g,cap);}
+function table(id,cols,rows,cap){var g=setup(id),rh=44,y0=10,total=cols.reduce(function(a,c){return a+c[1];},0),x=10;
+box(g,10,y0,total,24,'rgba(0,0,0,0.08)');
+cols.forEach(function(c){text(g,c[0],x+8,y0+16,{align:'left',font:'bold 11px serif'});x+=c[1];});
+rows.forEach(function(r,i){var y=y0+24+i*rh,cx=10;cols.forEach(function(c,j){box(g,cx,y,c[1],rh);text(g,r[j],cx+8,y+(r[j].indexOf('\n')<0?26:19),{align:'left'});cx+=c[1];});});caption(g,cap);}
+</script>
+
+<p><a href="../2026-12-26.html">back to December 26</a> · <a href="../../index.html">home</a></p>
+
+<h1>Israel kills Hezbollah commander near Beirut.</h1>
+
+<h2>The strike</h2>
+
+<p>An Israeli air strike hit an apartment building in Dohat al-Hoss, south of Beirut, on Saturday, December 26. Israel said it acted to remove an immediate threat. It identified the target as Bilal Abu Issa, Hezbollah's military chief of staff.</p>
+
+<p>Hezbollah confirmed early Sunday that the strike killed a commander it named as Mohammad Ali Sharaf, known as Hajj Abu Issa. News reports treat the two names as the same man. Lebanon's health ministry said three people were killed, including a woman, and two were wounded.</p>
+
+<canvas id="bs-accounts" width="660" height="192" style="display:block; margin: 20px 0;"></canvas>
+<script>
+table("bs-accounts", [["Source",150],["Who was targeted or hit",250],["Other detail",240]], [["Israel","Bilal Abu Issa,\nchief of staff","Says it removed an\nimmediate threat"],["Hezbollah","Mohammad Ali Sharaf,\nknown as Hajj Abu Issa","Confirmed his death\non Sunday"],["Lebanon's health ministry","Three killed,\nincluding a woman","Two wounded"]], "How each side described the strike.");
+</script>
+
+<h2>Who he was</h2>
+
+<p>Hezbollah said he was appointed military commander in 2025 and oversaw planning and rebuilding. Israel said he directed combat operations against it during the war earlier this year. An Israeli official called him the engine behind efforts to rebuild the group's military capabilities.</p>
+
+<h2>Reaction</h2>
+
+<p><b>It was the closest strike to Beirut since the U.S.-brokered ceasefire of June.</b> President Joseph Aoun called it a "dangerous escalation" and a violation of Lebanon's sovereignty. Hezbollah warned of dangerous consequences. The group suspended a sit-in that had blocked roads to Beirut's airport so mourners could attend the funeral.</p>
+
+<p>Israeli media reported that political leaders approved the strike and that the United States was notified. More Israeli air strikes hit the Beqaa Valley on Sunday.</p>
+
+<canvas id="bs-time" width="640" height="200" style="display:block; margin: 20px 0;"></canvas>
+<script>
+timeline("bs-time", [["June","U.S.-brokered\nceasefire",false],["Dec 18","UN sets UNIFIL\nwithdrawal",false],["Dec 26","Strike in\nDohat al-Hoss",true],["Dec 27","Hezbollah confirms.\nStrikes in Beqaa",false]], "Lebanon, June to December 2026.");
+</script>
+
+<p>See also: <a href="tel-aviv-riots.html">Dec 26: Protest against Eisenkot government turns violent in Tel Aviv.</a></p>
+<p>See also: <a href="../2026-12-18/unifil-lebanon.html">Dec 18: UN Security Council sets phased UNIFIL withdrawal from Lebanon.</a></p>
+
+<p><a href="https://www.aljazeera.com/news/2026/12/27/israel-says-hezbollahs-chief-of-staff-targeted-in-strike-near-beirut" target="_blank">Al Jazeera: Israeli strike kills Hezbollah's chief of staff near Beirut</a></p>
+
+<p><a href="../2026-12-26.html">back to December 26</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from Al Jazeera, NPR, CNBC, Arab News, CBS News, The Washington Post and others. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

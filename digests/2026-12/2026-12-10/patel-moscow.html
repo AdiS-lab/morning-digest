@@ -33,16 +33,16 @@
 
   const events = [
     { x: 0.05, label: 'Mueller visits\nMoscow', sub: '2013', above: true },
-    { x: 0.35, label: 'Trump signs\nFBI reform', sub: '2025', above: false },
-    { x: 0.60, label: 'Patel confirmed\nas FBI Director', sub: 'Feb 2026', above: true },
-    { x: 0.82, label: 'Blanche confirms\nMoscow trip', sub: 'Dec 10, 2026', above: false },
+    { x: 0.35, label: 'Patel confirmed\nas FBI Director', sub: 'Feb 2025', above: false },
+    { x: 0.65, label: 'Patel meets\nFSB chief', sub: 'Dec 5-6, 2026', above: true },
+    { x: 0.90, label: 'Blanche confirms\nthe trip', sub: 'Dec 9, 2026', above: false },
   ];
 
   events.forEach(ev => {
     const x = pad.left + ev.x * plotW;
     const stemLen = 55;
     const stemY = ev.above ? lineY - stemLen : lineY + stemLen;
-    const isFocal = ev.x > 0.75;
+    const isFocal = ev.x === 0.65;
 
     rc.circle(x, lineY, 8, {
       fill: isFocal ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.2)',
@@ -70,7 +70,7 @@
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
-  ctx.fillText('Selected FBI-Russia contacts since 2013. Filled circles: notable events.', pad.left, H - 4);
+  ctx.fillText('From the last FBI director visit to this one. Dark circle: the Moscow meeting.', pad.left, H - 4);
 })();
 </script>
 
@@ -89,12 +89,12 @@
   const W = 580, H = 230;
   const startX = 20, startY = 20;
   const rowH = 32, colWidths = [130, 180, 230];
-  const headers = ['Year', 'Director', 'Purpose'];
+  const headers = ['Who', 'Position', 'What they said'];
   const rows = [
-    ['2013', 'Robert Mueller', 'Boston Marathon bombing coordination'],
-    ['2017', 'James Comey', 'Cyber threat briefing (Helsinki)'],
-    ['2019', 'Christopher Wray', 'Counterterrorism conference (Lyon)'],
-    ['2026', 'Kash Patel', 'Cybersecurity and counterterrorism'],
+    ['Todd Blanche', 'U.S. Attorney General', 'Cyber and counterterrorism talks'],
+    ['Patel office', 'FBI', 'No link to Ukraine talks'],
+    ['Mark Warner', 'Senate Intelligence', 'Committee was not briefed'],
+    ['FSB', 'Russian security service', 'Constructive and businesslike'],
   ];
 
   // Header
@@ -114,7 +114,7 @@
   rows.forEach((row, ri) => {
     cx = startX;
     const y = startY + (ri + 1) * rowH;
-    const isFocal = ri === rows.length - 1;
+    const isFocal = ri === 2;
     row.forEach((cell, ci) => {
       rc.rectangle(cx, y, colWidths[ci], rowH, {
         fill: isFocal ? 'rgba(0,0,0,0.12)' : 'rgba(0,0,0,0.0)',
@@ -131,7 +131,7 @@
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
-  ctx.fillText('Selected FBI director contacts with Russian counterparts, 2013-2026.', startX, startY + 5 * rowH + 18);
+  ctx.fillText('Statements on the visit. Shaded row: the congressional objection.', startX, startY + 5 * rowH + 18);
 })();
 </script>
 
@@ -139,7 +139,7 @@
 
 <p>Russia's FSB issued a brief statement saying the meeting was "constructive and businesslike" and that the two sides had discussed "issues of mutual interest." Kremlin spokesman Dmitry Peskov said the meeting was a positive sign but declined to characterize any specific outcomes. No joint statement was issued and no follow-up meetings were announced.</p>
 
-<p>The visit drew attention in Ukraine, where officials expressed concern that direct FBI-FSB contact could signal a broader U.S. willingness to normalize intelligence ties with Moscow. Eisenkot's incoming government in Israel, which had been briefed on the visit, made no public comment. See also: <a href="../../2026-11/2026-11-29/ukraine-ceasefire.html">Nov 29: Ukraine formally requests ceasefire framework. Russia says no talks without territorial concessions.</a></p>
+<p>The visit drew attention in Ukraine, where officials expressed concern that direct FBI-FSB contact could signal a broader U.S. willingness to normalize intelligence ties with Moscow. Eisenkot's incoming government in Israel, which had been briefed on the visit, made no public comment. See also: <a href="../../2026-11/2026-11-29/ukraine-ceasefire.html">Nov 29: Zelensky Offers Front-Line Ceasefire. Russia Fires 140 Drones.</a></p>
 
 <p><a href="https://www.reuters.com/world/us/" target="_blank">Reuters: United States</a></p>
 

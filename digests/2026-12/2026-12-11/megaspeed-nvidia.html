@@ -25,7 +25,7 @@
   const rc = rough.canvas(canvas);
   const ctx = canvas.getContext('2d');
   const W = 560, H = 210;
-  const pad = { top: 24, right: 60, bottom: 42, left: 115 };
+  const pad = { top: 24, right: 130, bottom: 42, left: 115 };
   const plotW = W - pad.left - pad.right;
   const maxVal = 9500;
 
@@ -68,7 +68,7 @@
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
-  ctx.fillText('FP8 inference TFLOPS. H100 is at the U.S. export control threshold. H200 and B200 exceed it.', pad.left, H - 5);
+  ctx.fillText('FP8 inference TFLOPS. H100 is at the U.S. export control threshold. H200 and B200 exceed it.', 14, H - 5);
 })();
 </script>
 
@@ -152,7 +152,7 @@
 
 <p>The United States has tightened export controls on advanced AI chips to China several times since 2022. The Commerce Department's current rules require export licenses for chips that exceed a compute threshold roughly equivalent to the Nvidia H100. Both the H200 and B200 chips named in the indictment exceed that threshold by a significant margin. The H200 provides roughly twice the FP8 inference performance of an H100. The B200 provides roughly four to five times the performance.</p>
 
-<p>The case follows a series of civil enforcement actions against companies accused of routing chips to China through third countries. This is the first case prosecutors have brought as a criminal indictment naming individuals directly. Prosecutors said at a press conference that the Justice Department intends to pursue similar cases. See also: <a href="../2026-12-05/huang-chipmaking.html">Dec 5: Jensen Huang pushes advanced chipmaking in U.S. and allied states amid tightened export controls.</a></p>
+<p>The case follows a series of civil enforcement actions against companies accused of routing chips to China through third countries. This is the first case prosecutors have brought as a criminal indictment naming individuals directly. Prosecutors said at a press conference that the Justice Department intends to pursue similar cases. See also: <a href="../2026-12-05/huang-chipmaking.html">Dec 5: Jensen Huang tells Senate that Nvidia chips were likely smuggled into China.</a></p>
 
 <p><a href="https://www.reuters.com/technology/" target="_blank">Reuters: Technology</a></p>
 

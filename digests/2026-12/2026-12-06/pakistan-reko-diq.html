@@ -89,7 +89,7 @@
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
-  ctx.fillText('Sequence of events at the Reko Diq mine, December 6, 2026.', 10, H - 6);
+  ctx.fillText('Sequence of events at the Reko Diq mine, Saturday, December 5, 2026.', 10, H - 6);
 })();
 </script>
 
@@ -99,73 +99,38 @@
 
 <p>Barrick announced a suspension of all operations at the site following the attack. The company said it would not resume work until Pakistani authorities could guarantee worker safety. Construction on the mine's first phase had been progressing ahead of schedule, with first production targeted for 2028.</p>
 
-<canvas id="vbar" width="600" height="240" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="ownership" width="600" height="150" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  const canvas = document.getElementById('vbar');
+  const canvas = document.getElementById('ownership');
   const rc = rough.canvas(canvas);
   const ctx = canvas.getContext('2d');
-  const W = 600, H = 240;
-  const pad = { top: 20, right: 30, bottom: 60, left: 60 };
 
-  // Reko Diq cumulative capital investment by year ($ billion, approximate)
-  const years = ['2023', '2024', '2025', '2026'];
-  const values = [0.4, 1.3, 2.9, 4.8];
-  const maxV = 6;
-  const plotW = W - pad.left - pad.right;
-  const plotH = H - pad.top - pad.bottom;
-  const barW = plotW / years.length * 0.5;
-  const gap = plotW / years.length;
+  const owners = [
+    { label: 'Barrick Gold', val: 50 },
+    { label: 'Pakistani federal state companies', val: 25 },
+    { label: 'Balochistan provincial government', val: 25 },
+  ];
+  const left = 220, plotW = 320;
 
-  // Axes
-  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-
-  // Y grid and labels
-  [1, 2, 3, 4, 5].forEach(v => {
-    const y = H - pad.bottom - (v / maxV) * plotH;
-    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
-    ctx.font = '10px serif';
-    ctx.fillStyle = '#666';
-    ctx.textAlign = 'right';
-    ctx.fillText('$' + v + 'B', pad.left - 6, y + 4);
-  });
-
-  // Bars
-  years.forEach((yr, i) => {
-    const x = pad.left + i * gap + gap * 0.25;
-    const barH = (values[i] / maxV) * plotH;
-    const y = H - pad.bottom - barH;
-    const isLatest = i === years.length - 1;
-
-    rc.rectangle(x, y, barW, barH, {
-      fill: isLatest ? 'rgba(0,0,0,0.55)' : 'rgba(0,0,0,0.2)',
-      fillStyle: 'solid',
-      stroke: '#333',
-      roughness: 0.7,
-    });
-
-    ctx.font = '11px serif';
+  owners.forEach((o, i) => {
+    const y = 15 + i * 34;
+    const w = o.val / 50 * plotW;
+    rc.rectangle(left, y, w, 24, { fill: i === 0 ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.2)', fillStyle: 'solid', stroke: '#333', roughness: 0.6 });
     ctx.fillStyle = '#333';
-    ctx.textAlign = 'center';
-    ctx.fillText(yr, x + barW / 2, H - pad.bottom + 16);
-    ctx.fillText('$' + values[i] + 'B', x + barW / 2, y - 5);
+    ctx.font = '11px serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(o.label, left - 8, y + 16);
+    ctx.font = '12px serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(o.val + '%', left + w + 8, y + 16);
   });
-
-  // Y axis label
-  ctx.save();
-  ctx.translate(14, H / 2);
-  ctx.rotate(-Math.PI / 2);
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#333';
-  ctx.textAlign = 'center';
-  ctx.fillText('Cumulative investment', 0, 0);
-  ctx.restore();
+  rc.line(left, 10, left, 115, { stroke: '#333', roughness: 0.5 });
 
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
-  ctx.fillText('Reko Diq project: estimated cumulative capital investment by year ($ billion, approximate).', pad.left, H - 6);
+  ctx.fillText('Who owns the Reko Diq project, by share.', 10, 140);
 })();
 </script>
 

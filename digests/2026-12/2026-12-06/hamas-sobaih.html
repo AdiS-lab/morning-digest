@@ -49,16 +49,16 @@
       ctx.font = 'bold 11px serif';
       ctx.fillStyle = '#333';
       ctx.textAlign = 'right';
-      ctx.fillText(ev.date, lineX - 65, ev.y + 4);
+      ctx.fillText(ev.date, lineX - 65, ev.y - 10);
       // Text further left - wrap manually
       ctx.font = '11px serif';
       ctx.fillStyle = '#555';
       ctx.textAlign = 'right';
       const words = ev.text.split(' ');
-      let line = '', lineY = ev.y - 8;
+      let line = '', lineY = ev.y + 4;
       words.forEach((w, wi) => {
         const test = line + (line ? ' ' : '') + w;
-        if (ctx.measureText(test).width > 130) {
+        if (ctx.measureText(test).width > 160) {
           ctx.fillText(line, lineX - 65, lineY);
           lineY += 14;
           line = w;
@@ -71,11 +71,11 @@
       ctx.font = 'bold 11px serif';
       ctx.fillStyle = ev.date === 'Dec 6' ? '#c33' : '#333';
       ctx.textAlign = 'left';
-      ctx.fillText(ev.date, lineX + 65, ev.y + 4);
+      ctx.fillText(ev.date, lineX + 65, ev.y - 10);
       ctx.font = '11px serif';
       ctx.fillStyle = '#555';
       const words = ev.text.split(' ');
-      let line = '', lineY = ev.y - 8;
+      let line = '', lineY = ev.y + 4;
       words.forEach((w, wi) => {
         const test = line + (line ? ' ' : '') + w;
         if (ctx.measureText(test).width > 230) {
@@ -123,7 +123,7 @@
     { phase: 'Phase 4', action: 'Transitional civilian authority established', status: 'Proposed' },
   ];
 
-  const colX = [10, 100, 360, 530];
+  const colX = [10, 100, 360, 500];
   const rowH = 36;
   const startY = 30;
 

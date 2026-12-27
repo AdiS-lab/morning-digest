@@ -18,14 +18,14 @@
 
 <p>Trump made the announcement from the White House on Friday afternoon. He said the call with Putin lasted approximately 90 minutes and covered both the ceasefire terms and a prisoner exchange that the two sides had agreed to in principle during earlier negotiations. No date was given for the prisoner exchange. <b>Trump described the calls as productive and said both leaders want to see the fighting stop, at least temporarily.</b></p>
 
-<canvas id="ceasefire-windows" width="520" height="250" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="ceasefire-windows" width="520" height="270" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
   const canvas = document.getElementById('ceasefire-windows');
   const rc = rough.canvas(canvas);
   const ctx = canvas.getContext('2d');
-  const W = 520, H = 250;
-  const pad = { top: 20, right: 30, bottom: 50, left: 120 };
+  const W = 520, H = 270;
+  const pad = { top: 20, right: 30, bottom: 70, left: 120 };
   const plotW = W - pad.left - pad.right;
   const maxDays = 32;
   const scaleX = plotW / maxDays;
@@ -121,8 +121,8 @@
   rc.line(padL, lineY, W - padR, lineY, { stroke: '#333', roughness: 0.5 });
 
   const events = [
-    { x: 90,  label: 'Dec 7', sub: 'Patel makes\nunannounced\ntrip to Moscow', above: true },
-    { x: 260, label: 'Dec 10', sub: 'Patel meets\nFSB chief\nBortnikov', above: false },
+    { x: 90,  label: 'Dec 5-6', sub: 'Patel visits\nMoscow, meets\nFSB chief', above: true },
+    { x: 260, label: 'Dec 9', sub: 'U.S. confirms\nPatel visit', above: false },
     { x: 460, label: 'Dec 11', sub: 'Trump-Putin call;\nceasefire agreed,\nZelensky confirms', above: true },
   ];
 
@@ -139,7 +139,7 @@
         ctx.fillStyle = '#555';
         ctx.fillText(line, e.x, lineY - 40 + i * 13);
       });
-      rc.line(e.x, lineY - 5, e.x, lineY - 18, { stroke: '#999', roughness: 0.4 });
+      rc.line(e.x, lineY - 5, e.x, lineY - 10, { stroke: '#999', roughness: 0.4 });
     } else {
       ctx.font = 'bold 10px serif';
       ctx.fillStyle = '#333';
@@ -150,14 +150,14 @@
         ctx.fillStyle = '#555';
         ctx.fillText(line, e.x, lineY + 36 + i * 13);
       });
-      rc.line(e.x, lineY + 5, e.x, lineY + 16, { stroke: '#999', roughness: 0.4 });
+      rc.line(e.x, lineY + 5, e.x, lineY + 11, { stroke: '#999', roughness: 0.4 });
     }
   });
 
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
-  ctx.fillText('Diplomatic events leading to the ceasefire announcement, December 7-11, 2026.', padL, H - 8);
+  ctx.fillText('Diplomatic events leading to the ceasefire announcement, December 5-11, 2026.', padL, H - 8);
 })();
 </script>
 

@@ -74,8 +74,8 @@
     rc.circle(pt.x, pt.y, 8, { fill: fillColor, fillStyle: 'solid', stroke: fillColor, roughness: 0.5 });
     ctx.font = isLast ? 'bold 11px serif' : '11px serif';
     ctx.fillStyle = isLast ? '#c33' : '#333';
-    ctx.textAlign = 'center';
-    ctx.fillText('$' + prices[i], pt.x, pt.y - 12);
+    ctx.textAlign = i === 0 ? 'left' : 'center';
+    ctx.fillText('$' + prices[i], i === 0 ? pt.x + 6 : pt.x, pt.y - 12);
   });
 
   ctx.save();
@@ -143,7 +143,7 @@
   });
 
   rc.line(col1W, padTop, col1W, padTop + headerH + rows.length * rowH, { stroke: '#333', roughness: 0.4 });
-  rc.rectangle(0, padTop, W, headerH + rows.length * rowH, { stroke: '#333', roughness: 0.5, fill: 'none' });
+  rc.rectangle(0, padTop, W, headerH + rows.length * rowH, { stroke: '#333', roughness: 0.5 });
 
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';

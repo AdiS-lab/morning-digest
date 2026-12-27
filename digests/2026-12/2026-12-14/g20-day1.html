@@ -75,7 +75,7 @@
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
-  ctx.fillText('Selected G20 economies by GDP (USD trillion, 2026 est.). Darker bars are US and India.', pad.left, H - 5);
+  ctx.fillText('Selected G20 economies by GDP (USD trillion, 2026 est.). Darker bars are US and India.', 20, H - 5);
 })();
 </script>
 
@@ -103,11 +103,10 @@
   rc.line(lineX1, lineY, lineX2, lineY, { stroke: '#333', roughness: 0.5 });
 
   const events = [
-    { x: 80,  label: 'Leaders arrive\nDoral', date: 'Morning', above: true },
-    { x: 200, label: 'Opening\nsession', date: '10 am', above: false },
-    { x: 320, label: 'Trump-Xi\nbilateral', date: 'Afternoon', above: true },
-    { x: 420, label: 'Trump-Modi\ntrade deal', date: '4 pm', above: false },
-    { x: 530, label: 'Mar-a-Lago\ndinner', date: 'Evening', above: true },
+    { x: 80,  label: 'Trump-Xi\nbilateral', above: true },
+    { x: 230, label: 'Opening\nsession', above: false },
+    { x: 380, label: 'Trump-Modi\ntrade deal', above: true },
+    { x: 530, label: 'Mar-a-Lago\ndinner', above: false },
   ];
 
   events.forEach(e => {
@@ -119,19 +118,13 @@
       ctx.fillStyle = '#333';
       ctx.textAlign = 'center';
       lines.forEach((ln, i) => ctx.fillText(ln, e.x, lineY - 48 + i * 13));
-      ctx.font = '9px serif';
-      ctx.fillStyle = '#888';
-      ctx.fillText(e.date, e.x, lineY - 72 + lines.length * 13);
     } else {
       rc.line(e.x, lineY + 5, e.x, lineY + 32, { stroke: '#555', roughness: 0.4 });
-      ctx.font = '9px serif';
-      ctx.fillStyle = '#888';
       ctx.textAlign = 'center';
-      ctx.fillText(e.date, e.x, lineY + 46);
       const lines = e.label.split('\n');
       ctx.font = '10px serif';
       ctx.fillStyle = '#333';
-      lines.forEach((ln, i) => ctx.fillText(ln, e.x, lineY + 58 + i * 13));
+      lines.forEach((ln, i) => ctx.fillText(ln, e.x, lineY + 48 + i * 13));
     }
   });
 

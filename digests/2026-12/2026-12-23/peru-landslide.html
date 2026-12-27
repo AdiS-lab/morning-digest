@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peru landslide death toll reaches 54. - December 23, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+<script>
+var INK='rgba(0,0,0,0.6)', SOFT='rgba(0,0,0,0.2)';
+function setup(id){var c=document.getElementById(id);return {rc:rough.canvas(c),x:c.getContext('2d'),W:c.width,H:c.height};}
+function text(g,s,x,y,o){o=o||{};g.x.font=o.font||'11px serif';g.x.fillStyle=o.color||'#333';g.x.textAlign=o.align||'center';String(s).split('\n').forEach(function(l,i){g.x.fillText(l,x,y+i*14);});}
+function box(g,x,y,w,h,fill){var o={stroke:'#333',roughness:0.6};if(fill){o.fill=fill;o.fillStyle='solid';}g.rc.rectangle(x,y,w,h,o);}
+function line(g,a,b,c,d,col){g.rc.line(a,b,c,d,{stroke:col||'#333',roughness:0.5});}
+function caption(g,s){text(g,s,10,g.H-8,{align:'left',color:'#666'});}
+function timeline(id,ev,cap){var g=setup(id),y=90,pad=75,step=(g.W-2*pad)/(ev.length-1);line(g,20,y,g.W-20,y);
+ev.forEach(function(e,i){var x=pad+i*step,up=i%2===0,f=e[2],n=e[1].split('\n').length;
+g.rc.circle(x,y,f?14:9,{fill:f?INK:SOFT,fillStyle:'solid',stroke:'#333',roughness:0.5});
+if(up){line(g,x,y-9,x,y-22,'#555');text(g,e[0],x,y-30-n*14,{font:'bold 11px serif'});text(g,e[1],x,y-30-(n-1)*14);}
+else{line(g,x,y+9,x,y+22,'#555');text(g,e[0],x,y+36,{font:'bold 11px serif'});text(g,e[1],x,y+51);}});caption(g,cap);}
+function table(id,cols,rows,cap,focus){var g=setup(id),top=12,h=40,x0=10,w=cols.reduce(function(a,c){return a+c;},0);
+rows.forEach(function(r,i){var y=top+i*h,x=x0;if(i===0||i===focus)g.rc.rectangle(x0,y,w,h,{fill:i===0?SOFT:'rgba(0,0,0,0.08)',fillStyle:'solid',stroke:'none',roughness:0.5});
+r.forEach(function(s,j){var n=s.split('\n').length;text(g,s,x+8,y+h/2+4-(n-1)*7,{align:'left',font:(i===0||j===0)?'bold 11px serif':'11px serif'});x+=cols[j];});});
+for(var i=0;i<=rows.length;i++)line(g,x0,top+i*h,x0+w,top+i*h,'#555');
+var x=x0;[0].concat(cols).forEach(function(c){x+=c;line(g,x,top,x,top+rows.length*h,'#555');});caption(g,cap);}
+function bars(id,rows,max,cap,head){var g=setup(id),x0=150,full=360;text(g,head,10,16,{align:'left',font:'bold 11px serif'});
+rows.forEach(function(r,i){var y=32+i*34,w=full*r[1]/max,end=w;
+if(r[4]){end=full*r[4]/max;g.rc.rectangle(x0+w,y,end-w,20,{stroke:'#333',roughness:0.6,fill:SOFT,fillStyle:'hachure'});}
+g.rc.rectangle(x0,y,w,20,{stroke:'#333',roughness:0.6,fill:r[3]?INK:SOFT,fillStyle:'solid'});
+text(g,r[0],x0-10,y+14,{align:'right'});text(g,r[2],x0+end+10,y+14,{align:'left',font:'12px serif'});});
+line(g,x0,26,x0,32+rows.length*34);caption(g,cap);}
+</script>
+
+<p><a href="../2026-12-23.html">back to December 23</a> · <a href="../../index.html">home</a></p>
+
+<h1>Peru landslide death toll reaches 54.</h1>
+
+<h2>The slide</h2>
+
+<p>A landslide hit the Interoceanic Highway in San Gaban, in Peru's Puno region, on Monday night. Mud and debris came down after days of heavy rain and swept vehicles into a river. It struck near Chacaneque, in Carabaya province.</p>
+
+<p>Authorities had confirmed 54 deaths by Wednesday. People were still missing. Later reports put the toll above 70, but official counts differed.</p>
+
+<p>The slide buried about 200 meters of road. Later reports said about 2.4 kilometers of highway were affected and 19 homes were destroyed.</p>
+
+<canvas id="road" width="640" height="180" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function(){var g=setup('road'),y=80;
+g.rc.line(70,y,285,y,{strokeWidth:3,stroke:'#333',roughness:0.8});g.rc.line(355,y,570,y,{strokeWidth:3,stroke:'#333',roughness:0.8});
+g.rc.polygon([[290,35],[350,35],[370,110],[270,110]],{fill:'rgba(0,0,0,0.5)',fillStyle:'solid',stroke:'#333',roughness:1.2});
+g.rc.circle(70,y,14,{fill:INK,fillStyle:'solid'});g.rc.circle(570,y,14,{fill:INK,fillStyle:'solid'});
+text(g,'Puno region\nhighlands',70,108);text(g,'Madre de Dios\nAmazon region',570,108);
+text(g,'Slide at San Gaban',320,24,{font:'bold 11px serif'});text(g,'Road link cut',320,132);
+caption(g,'Schematic of the blocked highway. Not a map and not to scale.');})();
+</script>
+
+<h2>Cut off</h2>
+
+<p>The slide cut the link between Puno and the Madre de Dios region. Later reports said more than 10,000 residents were left without water and electricity.</p>
+
+<p>Heavy rain tied to <b>El Niño</b> has battered the area. Slides had already struck the same highway in February. Searches for the missing continued.</p>
+
+<canvas id="when" width="640" height="200" style="display:block; margin: 20px 0;"></canvas>
+<script>
+timeline('when',[["February","Earlier slides\non highway",false],["Mon, Dec 21","Slide hits\nat night",true],["Wed, Dec 23","Toll confirmed\nat 54",false],["Dec 25","Reports put\ntoll above 70",false]],"Sequence of events. Spacing is not to scale.");
+</script>
+
+<p><a href="https://www.techtimes.com/articles/332943/20261223/peru-landslide-death-toll-hits-preliminary-54-highway-where-february-slides-already-struck.htm" target="_blank">TechTimes: Peru landslide death toll hits preliminary 54</a></p>
+
+<p><a href="../2026-12-23.html">back to December 23</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from TechTimes, TRT World, IBTimes, GSM Global News. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

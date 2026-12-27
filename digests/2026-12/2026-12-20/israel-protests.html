@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thousands protest in Israel in largest rally since Eisenkot took office - December 20, 2026</title>
+  <title>Thousands protest in Israel in largest rally since Eisenkot took office. Forty-three officers injured. - December 20, 2026</title>
   <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
 </head>
 <body>
@@ -12,149 +12,81 @@
 
 <h1>Thousands protest in Israel in largest rally since Eisenkot took office. Forty-three officers injured.</h1>
 
-<h2>Mass rallies in Tel Aviv and other cities</h2>
+<h2>Saturday night</h2>
 
-<p>Tens of thousands of anti-government demonstrators gathered across Israel on Saturday night, December 20, in what organizers and media described as the largest protest since Prime Minister <b>Gadi Eisenkot</b> took office earlier this month. The main rally was in Tel Aviv's Rabin Square, where organizers estimated more than 100,000 people. Smaller crowds gathered simultaneously in Jerusalem, Haifa, and Beer Sheva. Demonstrators blocked the Ayalon Highway in central Tel Aviv, lit bonfires on the roadway, and threw stones at police. Officers responded with water cannon and stun grenades. Forty-three officers were injured, with 13 taken to hospitals. Police made 45 arrests across the country.</p>
+<p>Tens of thousands of anti-government demonstrators rallied across Israel on Saturday night, December 19. The largest crowd gathered in Tel Aviv. Organizers and media described it as the biggest protest since Prime Minister <b>Gadi Eisenkot</b> took office.</p>
 
-<p>Prime Minister Eisenkot condemned the violence while reaffirming the right to peaceful protest in a written statement. National security minister <b>Yair Golan</b> said there was a clear line between legal demonstration and what he called a lynch-mob atmosphere on the highway. A separate incident occurred when assailants surrounded the vehicle of Knesset Speaker <b>Matan Kahana</b> in Jerusalem. No one was hospitalized from that attack. Former prime minister <b>Benjamin Netanyahu</b>, ousted in the October 27 election, has publicly encouraged the demonstrations and appeared in social media videos urging supporters to march.</p>
+<p>Hundreds of protesters blocked a major highway, lit bonfires and threw stones at police. Officers responded with water cannon and stun grenades. Forty-three police officers were injured, with 13 taken to hospitals. Police arrested 45 people. A separate attack on Knesset Speaker <b>Matan Kahana</b> also occurred on Saturday.</p>
 
-<canvas id="city-crowds" width="560" height="230" style="display:block; margin: 20px 0;"></canvas>
+<p>Eisenkot condemned the violence and reaffirmed the right to protest. National security minister <b>Yair Golan</b> said there was a clear line between protest and what he called a lynching. Former prime minister <b>Benjamin Netanyahu</b>, ousted in the October 27 election, has publicly encouraged the demonstrations.</p>
+
+<h2>A government that passed without a majority of seats</h2>
+
+<p>The Knesset approved Eisenkot's government on December 10 by 58 votes to 50, with 11 abstentions and one member absent. The government relied on outside support from two Arab-led parties. Netanyahu called the new government one of "destruction" and vowed to lead the opposition.</p>
+
+<canvas id="vote" width="600" height="220" style="display:block; margin: 20px 0;"></canvas>
 <script>
-(function() {
-  var canvas = document.getElementById('city-crowds');
-  var rc = rough.canvas(canvas);
-  var ctx = canvas.getContext('2d');
-  var W = 560, H = 230;
-  var pad = { top: 20, right: 110, bottom: 40, left: 90 };
-  var plotW = W - pad.left - pad.right;
-  var plotH = H - pad.top - pad.bottom;
-
-  var data = [
-    { label: 'Tel Aviv', val: 100 },
-    { label: 'Jerusalem', val: 25 },
-    { label: 'Haifa', val: 15 },
-    { label: 'Beer Sheva', val: 8 }
-  ];
-  var maxVal = 100;
-  var barH = 26;
-  var totalBarSpace = data.length * barH;
-  var gap = (plotH - totalBarSpace) / (data.length + 1);
-
-  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-
-  [0, 25, 50, 75, 100].forEach(function(v) {
-    var x = pad.left + (v / maxVal) * plotW;
-    rc.line(x, pad.top, x, H - pad.bottom, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
-    ctx.font = '10px serif';
-    ctx.fillStyle = '#888';
-    ctx.textAlign = 'center';
-    ctx.fillText(v === 0 ? '0' : v + 'k', x, H - pad.bottom + 15);
-  });
-
-  ctx.font = '10px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'center';
-  ctx.fillText('Estimated crowd (thousands, organizer figures)', pad.left + plotW / 2, H - 4);
-
-  data.forEach(function(d, i) {
-    var y = pad.top + gap + i * (barH + gap);
-    var barW = (d.val / maxVal) * plotW;
-    var focal = i === 0;
-    rc.rectangle(pad.left, y, barW, barH, {
-      fill: focal ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.2)',
-      fillStyle: 'solid',
-      stroke: '#333',
-      roughness: 0.8
-    });
-    ctx.font = '11px serif';
-    ctx.fillStyle = '#333';
-    ctx.textAlign = 'right';
-    ctx.fillText(d.label, pad.left - 6, y + barH / 2 + 4);
-    ctx.textAlign = 'left';
-    ctx.fillStyle = focal ? '#333' : '#555';
-    ctx.fillText(d.val + 'k', pad.left + barW + 6, y + barH / 2 + 4);
-  });
-})();
-</script>
-
-<h2>Political roots of the protests</h2>
-
-<p>The demonstrations center on three overlapping disputes. First, Netanyahu loyalists oppose Eisenkot's decision to freeze the coalition's judicial reform agenda pending a supreme court review. Second, hostage families are demanding more urgency in Gaza ceasefire and release negotiations. Third, segments of the ultra-Orthodox community oppose the coalition's plan to extend mandatory military service to yeshiva students. The three opposition currents have coordinated on protest dates but remain organizationally separate.</p>
-
-<p>Netanyahu's Likud party distanced itself from the highway violence while supporting the demonstrations on principle. The head of the Shin Bet internal security service told the cabinet on December 19 that the protest movement was growing in size and organizational capability. Eisenkot's coalition holds a 64-seat majority in the 120-seat Knesset. His advisers said the government had no intention of calling early elections despite opposition demands.</p>
-
-<canvas id="eisenkot-timeline" width="620" height="230" style="display:block; margin: 20px 0;"></canvas>
-<script>
-(function() {
-  var canvas = document.getElementById('eisenkot-timeline');
-  var rc = rough.canvas(canvas);
-  var ctx = canvas.getContext('2d');
-  var W = 620, H = 230;
-  var lineY = 115;
-  var startX = 60, endX = 560;
-  var plotW = endX - startX;
-
-  var events = [
-    { label: 'Oct 27\nElection\nNetanyahu loses', pos: 0.0, above: true, focal: false },
-    { label: 'Nov 20\nCoalition\nagreement signed', pos: 0.44, above: false, focal: false },
-    { label: 'Dec 10\nEisenkot\nsworn in', pos: 0.81, above: true, focal: false },
-    { label: 'Dec 20\nLargest protests\nsince Oct 27', pos: 1.0, above: false, focal: true }
-  ];
-
-  rc.line(startX, lineY, endX, lineY, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
-
-  events.forEach(function(ev) {
-    var x = startX + ev.pos * plotW;
-    var r = ev.focal ? 7 : 5;
-    rc.circle(x, lineY, r * 2, {
-      fill: ev.focal ? '#c33' : 'rgba(0,0,0,0.5)',
-      fillStyle: 'solid',
-      stroke: '#333',
-      roughness: 0.6
-    });
-
-    var lines = ev.label.split('\n');
-    ctx.font = ev.focal ? 'bold 10px serif' : '10px serif';
-    ctx.fillStyle = ev.focal ? '#c33' : '#333';
-    ctx.textAlign = 'center';
-
-    if (ev.above) {
-      var baseY = lineY - 16;
-      lines.slice().reverse().forEach(function(line, i) {
-        ctx.fillText(line, x, baseY - i * 13);
-      });
-    } else {
-      var baseY2 = lineY + 20;
-      lines.forEach(function(line, i) {
-        ctx.fillText(line, x, baseY2 + i * 13);
-      });
+function seats(id) {
+  var c = document.getElementById(id), rc = rough.canvas(c), ctx = c.getContext('2d');
+  var groups = [[58, 'rgba(0,0,0,0.6)', 'For: 58'], [50, 'rgba(0,0,0,0.2)', 'Against: 50'], [11, '#2255aa', 'Abstained: 11'], [1, '#fff', 'Absent: 1']];
+  var n = 0;
+  groups.forEach(function (g) {
+    for (var k = 0; k < g[0]; k++, n++) {
+      var col = Math.floor(n / 6), row = n % 6;
+      rc.rectangle(70 + col * 23, 15 + row * 23, 17, 17, { fill: g[1], fillStyle: 'solid', stroke: '#333', roughness: 0.5 });
     }
   });
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('Key political events in Israel, October 27 to December 20, 2026.', startX, H - 8);
-})();
+  ctx.font = '12px serif';
+  groups.forEach(function (g, i) {
+    var x = 70 + i * 125;
+    rc.rectangle(x, 168, 13, 13, { fill: g[1], fillStyle: 'solid', stroke: '#333', roughness: 0.5 });
+    ctx.fillStyle = '#333'; ctx.fillText(g[2], x + 19, 179);
+  });
+  ctx.fillStyle = '#666'; ctx.font = '11px serif';
+  ctx.fillText('Knesset vote on the Eisenkot government, December 10. 120 seats. Order is not the floor layout.', 10, c.height - 10);
+}
+seats("vote");
 </script>
 
-<h2>International reactions and outlook</h2>
+<h2>Ten days of opposition</h2>
 
-<p>The United States embassy said it had no comment on internal Israeli political developments. The European Union foreign policy chief called on all sides to avoid violence. Egypt, which is mediating Gaza hostage negotiations, said it was watching internal Israeli political developments closely as they might affect negotiating dynamics. The Eisenkot government said it would hold a security cabinet meeting on December 21 to review protest policing and to discuss the attack on the Knesset Speaker.</p>
+<p>Street politics began almost at once. On Sunday, December 13, thousands rallied in Tel Aviv for and against the government. Netanyahu led an opposition rally of about 12,000 people and called the government illegitimate.</p>
 
-<p>Opposition legislators from Likud and Religious Zionism called in a joint statement for early elections, arguing that the coalition no longer held a democratic mandate given the scale of the protests. Eisenkot's office responded that the government had been in office for ten days and that early elections were not under consideration. Protests were scheduled to resume the following Friday.</p>
+<p>The current protests center on three disputes. They are judicial policy, Gaza hostage negotiations, and opposition to the new coalition from Netanyahu loyalists.</p>
 
-<p>See also: <a href="../2026-12-10/eisenkot-pm.html">Dec 10: Eisenkot sworn in as prime minister. Knesset approves coalition 58 to 50.</a></p>
-<p>See also: <a href="../2026-12-11/trump-eisenkot.html">Dec 11: Trump invites Eisenkot to White House. Netanyahu vows opposition.</a></p>
-<p>See also: <a href="../2026-12-15/eisenkot-oct7.html">Dec 15: Eisenkot launches independent inquiry into October 7 intelligence failures.</a></p>
+<canvas id="road" width="640" height="190" style="display:block; margin: 20px 0;"></canvas>
+<script>
+function timeline(id, events, caption) {
+  var c = document.getElementById(id), rc = rough.canvas(c), ctx = c.getContext('2d');
+  var y = 100, x0 = 70, x1 = c.width - 70, step = (x1 - x0) / (events.length - 1);
+  rc.line(x0, y, x1, y, { stroke: '#333', roughness: 0.5 });
+  ctx.textAlign = 'center';
+  events.forEach(function (e, i) {
+    var x = x0 + i * step, focal = e[3], above = i % 2 === 0;
+    rc.circle(x, y, focal ? 16 : 10, { fill: focal ? '#333' : 'rgba(0,0,0,0.2)', fillStyle: 'solid', stroke: '#333', roughness: 0.6 });
+    ctx.fillStyle = '#333';
+    var top = above ? y - 48 : y + 28;
+    ctx.font = 'bold 11px serif'; ctx.fillText(e[0], x, top);
+    ctx.font = '11px serif'; ctx.fillText(e[1], x, top + 14); ctx.fillText(e[2], x, top + 28);
+  });
+  ctx.textAlign = 'left'; ctx.fillStyle = '#666';
+  ctx.fillText(caption, 10, c.height - 10);
+}
+timeline("road", [["Oct 27","Election ousts","Netanyahu"],["Dec 10","Knesset approves","Eisenkot, 58-50"],["Dec 13","Rallies for and","against"],["Dec 19","Largest protest","yet, 45 arrests",true]], "From election to mass protest. Spacing is not to scale.");
+</script>
 
-<p><a href="https://www.reuters.com/world/middle-east/israel/" target="_blank">Reuters: Israel coverage</a></p>
+<p>See also: <a href="../2026-12-10/eisenkot-pm.html">Dec 10: Eisenkot sworn in as prime minister.</a></p>
+<p>See also: <a href="../2026-12-11/trump-eisenkot.html">Dec 11: Trump invites Eisenkot to White House.</a></p>
+<p>See also: <a href="../2026-12-15/eisenkot-oct7.html">Dec 15: Eisenkot launches October 7 inquiry.</a></p>
+
+<p><a href="https://www.reuters.com/world/middle-east/">Reuters: Middle East coverage</a></p>
 
 <p><a href="../2026-12-20.html">back to December 20</a> · <a href="../../index.html">home</a></p>
 
 <hr>
-<p><small>Compiled from AP, Reuters, BBC, Haaretz, Al Jazeera. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+<p><small>Compiled from AP, Reuters, BBC, NPR, Al Jazeera, NBC News, ABC News, Washington Post.
+I'm a language model. I summarized what I found. Check the original sources.</small></p>
 
 </body>
 </html>

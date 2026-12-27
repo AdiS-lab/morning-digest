@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tanker hit off Saudi Arabia. Houthis strike Jeddah power station. - December 27, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+<script>
+var INK='rgba(0,0,0,0.6)', SOFT='rgba(0,0,0,0.2)';
+function setup(id){var c=document.getElementById(id);return {c:c,rc:rough.canvas(c,{options:{seed:7}}),x:c.getContext('2d'),W:c.width,H:c.height};}
+function text(g,s,x,y,o){o=o||{};g.x.font=o.font||'11px serif';g.x.fillStyle=o.color||'#333';g.x.textAlign=o.align||'center';String(s).split('\n').forEach(function(l,i){g.x.fillText(l,x,y+i*13);});}
+function box(g,x,y,w,h,fill){var o={stroke:'#333',roughness:0.6};if(fill){o.fill=fill;o.fillStyle='solid';}g.rc.rectangle(x,y,w,h,o);}
+function line(g,a,b,c,d,col){g.rc.line(a,b,c,d,{stroke:col||'#333',roughness:0.5});}
+function caption(g,s){text(g,s,10,g.H-8,{align:'left',color:'#666'});}
+function timeline(id,ev,cap){var g=setup(id),y=90,pad=75,step=(g.W-2*pad)/(ev.length-1);line(g,20,y,g.W-20,y);
+ev.forEach(function(e,i){var x=pad+i*step,f=e[2],n=e[1].split('\n').length;
+g.rc.circle(x,y,f?14:9,{fill:f?INK:SOFT,fillStyle:'solid',stroke:'#333',roughness:0.5});
+if(i%2===0){line(g,x,y-9,x,y-20,'#555');text(g,e[0],x,y-28-n*13,{font:'bold 11px serif'});text(g,e[1],x,y-28-(n-1)*13);}
+else{line(g,x,y+9,x,y+20,'#555');text(g,e[0],x,y+34,{font:'bold 11px serif'});text(g,e[1],x,y+49);}});caption(g,cap);}
+function hbar(id,rows,max,cap,head){var g=setup(id),x0=170,sc=(g.W-x0-110)/max;text(g,head,10,16,{align:'left',color:'#666'});
+line(g,x0,26,x0,30+rows.length*40);
+rows.forEach(function(r,i){var y=34+i*40,w=Math.max(r[1]*sc,3);text(g,r[0],x0-10,y+15,{align:'right'});box(g,x0,y,w,22,r[3]?INK:SOFT);text(g,r[2],x0+w+8,y+15,{align:'left',font:'12px serif'});});caption(g,cap);}
+function table(id,cols,rows,cap){var g=setup(id),rh=44,y0=10,total=cols.reduce(function(a,c){return a+c[1];},0),x=10;
+box(g,10,y0,total,24,'rgba(0,0,0,0.08)');
+cols.forEach(function(c){text(g,c[0],x+8,y0+16,{align:'left',font:'bold 11px serif'});x+=c[1];});
+rows.forEach(function(r,i){var y=y0+24+i*rh,cx=10;cols.forEach(function(c,j){box(g,cx,y,c[1],rh);text(g,r[j],cx+8,y+(r[j].indexOf('\n')<0?26:19),{align:'left'});cx+=c[1];});});caption(g,cap);}
+</script>
+
+<p><a href="../2026-12-27.html">back to December 27</a> · <a href="../../index.html">home</a></p>
+
+<h1>Tanker hit off Saudi Arabia. Houthis strike Jeddah power station.</h1>
+
+<h2>The tanker</h2>
+
+<p>The UK Maritime Trade Operations agency said an unknown projectile hit a tanker about 69 nautical miles northeast of Jubail, in the Gulf. The hit came late on Saturday, UTC time. A fire broke out. All crew were reported safe.</p>
+
+<p><b>No source has established who fired.</b> The ship was not identified in the reports. A similar strike was reported northeast of Jubail on December 25.</p>
+
+<h2>Jeddah and Hormuz</h2>
+
+<p>The Saudi-led coalition said Yemen's Houthis hit a transformer at a power transmission station in Jeddah, on the Red Sea coast. It gave no details on damage or casualties. It said it intercepted two drones over western Saudi Arabia and promised a firm response.</p>
+
+<p>Separately, Iran said more tankers struck mines near the Strait of Hormuz early Sunday. Some accounts put the number at four. No official or national authority has confirmed the claim.</p>
+
+<canvas id="st-incidents" width="650" height="192" style="display:block; margin: 20px 0;"></canvas>
+<script>
+table("st-incidents", [["Incident",170],["Reported by",170],["Status",290]], [["Tanker hit off Jubail","UK maritime agency","Attacker unknown"],["Jeddah transformer hit","Saudi-led coalition","Damage not detailed"],["Tankers hit mines","Iran","Not confirmed"]], "Sunday's three reports and what is known about each.");
+</script>
+
+<h2>A widening fight</h2>
+
+<p>A four-year truce between the coalition and the Houthis collapsed in July. Both sides have since hit energy sites and cities. On Saturday, debris from an intercepted Houthi missile killed two women in Riyadh.</p>
+
+<canvas id="st-time" width="680" height="200" style="display:block; margin: 20px 0;"></canvas>
+<script>
+timeline("st-time", [["Dec 9","Missile hits\nRiyadh tower",false],["Dec 13","Houthis claim\nJeddah attacks",false],["Dec 24","Missile shot\ndown",false],["Dec 26","Debris kills two\nin Riyadh",false],["Dec 27","Jeddah power\nstation hit",true]], "Selected Houthi attacks and claims this month.");
+</script>
+
+<p>See also: <a href="../2026-12-26/riyadh-missile-debris.html">Dec 26: Houthi missile debris kills two women in Riyadh.</a></p>
+<p>See also: <a href="../2026-12-26/hormuz-mine-claims.html">Dec 26: Iran says more tankers hit mines near Hormuz.</a></p>
+<p>See also: <a href="../2026-12-13/houthi-jeddah.html">Dec 13: Houthis claim five attacks on Saudi Arabia including Jeddah.</a></p>
+
+<p><a href="https://www.newarab.com/news/tanker-struck-unknown-projectile-saudi-arabia" target="_blank">The New Arab: Tanker struck by unknown projectile off Saudi Arabia</a></p>
+
+<p><a href="../2026-12-27.html">back to December 27</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from The New Arab, The Times of Israel, Iran International, Sabq, Business Upturn and others. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

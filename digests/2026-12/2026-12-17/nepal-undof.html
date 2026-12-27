@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Israel kills four Nepali UN peacekeepers in Syria. Artillery shell hits observation post. - December 17, 2026</title>
+  <title>Israel kills four Nepali UN peacekeepers in Syria. Artillery shell hits UNDOF observation post in demilitarized zone. - December 17, 2026</title>
   <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
 </head>
 <body>
@@ -14,147 +14,80 @@
 
 <h2>The strike</h2>
 
-<p>An Israeli artillery shell struck a United Nations Disengagement Observer Force observation post in the demilitarized zone on the Syria-Israel border on Wednesday, killing four Nepali peacekeepers and injuring 11 others. The post was located in the buffer zone established by the 1974 ceasefire agreement between Israel and Syria, which Israel has used to conduct operations against militant infrastructure since the Assad government's collapse in December 2025.</p>
+<p>An Israeli artillery shell struck a United Nations Disengagement Observer Force post on Wednesday. The post sits in the demilitarized zone on the Syria-Israel border. The shell killed <b>four Nepali peacekeepers</b> and injured 11 others.</p>
 
-<p>Israel's military said the shell was fired during an operation to disrupt infiltration routes used by armed groups and that the strike on the UN position was an error caused by winter weather conditions and the mountainous terrain of the Golan. It said it had contacted UNDOF immediately after the incident and offered to evacuate the wounded. <b>The IDF opened a military inquiry within hours of the strike.</b></p>
+<p>Israel's military said it fired during an operation to disrupt infiltration routes used by militants. It said hitting the UN position was an error caused by winter weather and mountainous terrain.</p>
 
-<canvas id="undof-timeline" width="620" height="230" style="display:block; margin: 20px 0;"></canvas>
+<h2>The mission</h2>
+
+<p>UNDOF has held positions in the Golan demilitarized zone since 1974. It was created to watch over the disengagement agreement between Israel and Syria. After the Assad government fell in December 2024, Israeli forces moved into the buffer zone.</p>
+
+<canvas id="undof-timeline" width="660" height="185" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
   const canvas = document.getElementById('undof-timeline');
   const rc = rough.canvas(canvas);
   const ctx = canvas.getContext('2d');
-  const W = 620, H = 230;
-  const lineY = 90;
-
-  rc.line(30, lineY, W - 20, lineY, { stroke: '#333', roughness: 0.5 });
-
-  const events = [
-    { x: 60,  label: 'UNDOF\nestablished', date: 'May 1974', above: true },
-    { x: 170, label: 'UNDOF\nsuspends ops.\nduring Syrian war', date: 'Sep 2014', above: false },
-    { x: 290, label: 'UNDOF\nresumes full ops.', date: 'Jul 2018', above: true },
-    { x: 400, label: 'Assad government\ncollapses', date: 'Dec 2025', above: false },
-    { x: 510, label: 'Israel expands\nGolan operations', date: 'Jan 2026', above: true },
-    { x: 575, label: '4 Nepali\npeacekeepers\nkilled', date: 'Dec 2026', above: false },
-  ];
-
-  events.forEach(e => {
-    const isLatest = e.date === 'Dec 2026';
-    rc.circle(e.x, lineY, isLatest ? 13 : 9, {
-      fill: isLatest ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)',
-      fillStyle: 'solid', stroke: '#333', roughness: 0.5
-    });
-    const lines = e.label.split('\n');
-    if (e.above) {
-      rc.line(e.x, lineY - 7, e.x, lineY - 26, { stroke: '#555', roughness: 0.4 });
-      ctx.font = '10px serif';
-      ctx.fillStyle = '#333';
-      ctx.textAlign = 'center';
-      lines.forEach((ln, i) => ctx.fillText(ln, e.x, lineY - 48 + i * 12));
-      ctx.font = '9px serif';
-      ctx.fillStyle = '#888';
-      ctx.fillText(e.date, e.x, lineY - 48 + lines.length * 12 + 2);
-    } else {
-      rc.line(e.x, lineY + 7, e.x, lineY + 26, { stroke: '#555', roughness: 0.4 });
-      ctx.font = '9px serif';
-      ctx.fillStyle = '#888';
-      ctx.textAlign = 'center';
-      ctx.fillText(e.date, e.x, lineY + 42);
-      ctx.font = '10px serif';
-      ctx.fillStyle = isLatest ? 'rgba(0,0,0,0.75)' : '#333';
-      lines.forEach((ln, i) => ctx.fillText(ln, e.x, lineY + 54 + i * 12));
-    }
+function timeline(rc, ctx, W, events) {
+  const y = 85, left = 70, step = (W - 140) / (events.length - 1);
+  rc.line(30, y, W - 30, y, { stroke: '#333', roughness: 0.5 });
+  ctx.textAlign = 'center';
+  events.forEach((e, i) => {
+    const x = left + i * step, up = i % 2 === 0, last = i === events.length - 1;
+    rc.line(x, y, x, up ? y - 22 : y + 22, { stroke: '#555', roughness: 0.5 });
+    rc.circle(x, y, last ? 14 : 9, { fill: last ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.2)', fillStyle: 'solid', stroke: '#333', roughness: 0.5 });
+    const top = up ? y - 58 : y + 36;
+    ctx.font = 'bold 11px serif'; ctx.fillStyle = '#333'; ctx.fillText(e[0], x, top);
+    ctx.font = '11px serif';
+    e.slice(1).forEach((t, k) => ctx.fillText(t, x, top + 13 + k * 13));
   });
-
+}
+  timeline(rc, ctx, 660, [["1974","UNDOF","established"],["Dec 2024","Assad government","falls"],["Dec 2024","Israel moves into","buffer zone"],["Dec 2026","Shell hits","UN post"]]);
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
-  ctx.fillText('Key events in UNDOF history and the Golan Heights demilitarized zone, 1974-2026.', 30, H - 8);
+  ctx.fillText("UNDOF and the buffer zone, 1974 to 2026.", 10, 177);
 })();
 </script>
 
-<h2>International response</h2>
+<h2>The response</h2>
 
-<p>Nepal's foreign ministry summoned the Israeli ambassador and demanded a full investigation and accountability. The United Nations Secretary-General called the incident a serious violation of international law and said he expected Israel to cooperate fully with an independent inquiry. France, the EU, and several Asian governments issued statements of condemnation. The UN Security Council convened an emergency session on Wednesday evening.</p>
+<p>Nepal's foreign ministry summoned the Israeli ambassador and demanded a full investigation. Nepal said it was reviewing its continued participation in UNDOF.</p>
 
-<p>Nepal said it was reviewing its continued participation in UNDOF and had placed its remaining 870 peacekeepers in the mission on heightened alert. Nepal is one of the largest contributors to UN peacekeeping operations globally and has lost more than 90 peacekeepers in UN missions since 1958. The incident reignited debate over whether UNDOF's mandate was sustainable given the changed security environment in the Golan following Syria's political transition.</p>
+<p>The UN Secretary-General called the incident a serious violation of international law. He said he expected Israel to cooperate with an independent inquiry. The EU, France, and several Asian governments condemned the strike.</p>
 
-<canvas id="undof-contributors" width="560" height="250" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="undof-table" width="490" height="175" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  const canvas = document.getElementById('undof-contributors');
+  const canvas = document.getElementById('undof-table');
   const rc = rough.canvas(canvas);
   const ctx = canvas.getContext('2d');
-  const W = 560, H = 250;
-  const pad = { top: 20, right: 30, bottom: 50, left: 110 };
-  const plotW = W - pad.left - pad.right;
-  const plotH = H - pad.top - pad.bottom;
-
-  // UNDOF troop contributing countries (approximate 2026 numbers)
-  const data = [
-    { label: 'Nepal', val: 870 },
-    { label: 'India', val: 190 },
-    { label: 'Ireland', val: 135 },
-    { label: 'Bhutan', val: 110 },
-    { label: 'Mongolia', val: 85 },
-    { label: 'Canada', val: 45 },
-  ];
-  const maxVal = 950;
-  const barH = 24;
-  const gap = 10;
-
-  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-
-  [300, 600, 900].forEach(v => {
-    const x = pad.left + (v / maxVal) * plotW;
-    rc.line(x, pad.top, x, H - pad.bottom, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
-    ctx.font = '10px serif';
-    ctx.fillStyle = '#888';
-    ctx.textAlign = 'center';
-    ctx.fillText(v, x, H - pad.bottom + 15);
-  });
-
-  ctx.font = '10px serif';
-  ctx.fillStyle = '#888';
-  ctx.textAlign = 'center';
-  ctx.fillText('troops', pad.left + plotW / 2, H - pad.bottom + 28);
-
-  data.forEach((d, i) => {
-    const y = pad.top + i * (barH + gap);
-    const bw = (d.val / maxVal) * plotW;
-    const isFirst = i === 0;
-    rc.rectangle(pad.left, y, bw, barH, {
-      fill: isFirst ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)',
-      fillStyle: 'solid', stroke: '#333', roughness: 0.7
+function table(rc, ctx, cols, rows, focus) {
+  const x0 = 10, x1 = cols[cols.length - 1];
+  let y = 10;
+  rows.forEach((row, i) => {
+    const n = Math.max.apply(null, row.map(c => c.split('|').length));
+    const h = 14 + n * 13;
+    if (i === 0 || i === focus) rc.rectangle(x0, y, x1 - x0, h, { fill: i === 0 ? 'rgba(0,0,0,0.12)' : 'rgba(0,0,0,0.06)', fillStyle: 'solid', stroke: 'none', roughness: 0.5 });
+    rc.line(x0, y, x1, y, { stroke: '#333', roughness: 0.5 });
+    row.forEach((cell, c) => {
+      ctx.font = i === 0 ? 'bold 11px serif' : '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'left';
+      cell.split('|').forEach((t, k) => ctx.fillText(t, cols[c] + 6, y + 17 + k * 13));
     });
-    ctx.font = isFirst ? 'bold 10px serif' : '10px serif';
-    ctx.fillStyle = '#333';
-    ctx.textAlign = 'right';
-    ctx.fillText(d.label, pad.left - 7, y + barH / 2 + 4);
-    ctx.font = isFirst ? 'bold 10px serif' : '10px serif';
-    ctx.fillStyle = isFirst ? '#fff' : '#333';
-    ctx.textAlign = 'left';
-    ctx.fillText(d.val, pad.left + bw + 6, y + barH / 2 + 4);
+    y += h;
   });
-
+  rc.line(x0, y, x1, y, { stroke: '#333', roughness: 0.5 });
+  cols.forEach(x => rc.line(x, 10, x, y, { stroke: '#333', roughness: 0.5 }));
+}
+  table(rc, ctx, [10,150,480], [["Who","Position"],["Israel","The strike on the UN post was an error."],["Nepal","Demands an investigation. Reviewing its UNDOF role."],["UN","A serious violation. Expects cooperation with an inquiry."],["EU and France","Condemned the incident."]], 2);
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
-  ctx.fillText('UNDOF troop-contributing countries, approximate 2026 deployments.', pad.left, H - 5);
+  ctx.fillText("Positions after the strike, as reported.", 10, 167);
 })();
 </script>
 
-<h2>UNDOF and the Golan after Syria's political change</h2>
-
-<p>UNDOF has maintained peacekeeping positions in the Golan Heights demilitarized zone since 1974 under a mandate renewed every six months by the UN Security Council. The mission's situation changed fundamentally after the Assad government collapsed in December 2025. Israel moved forces into the buffer zone within days of the collapse, saying it was acting to prevent armed groups from occupying the vacuum. That deployment put Israeli forces in areas where UNDOF operated, increasing the risk of incidents.</p>
-
-<p>The UN Secretary-General had twice written to the Security Council warning that Israel's expanded presence in the buffer zone was inconsistent with the 1974 agreement and that it placed peacekeepers at risk. The Security Council took no action on those warnings. Israel said its operations were temporary and aimed at stabilizing the border pending a new Syrian political authority that could assume its obligations under the 1974 agreement. No such authority had been recognized by the time of Wednesday's incident.</p>
-
-<p>See also: <a href="../2026-12-15/eisenkot-oct7.html">Dec 15: Eisenkot inquiry: Israeli intelligence had seven warnings before October 7 attack.</a></p>
-<p>See also: <a href="../../2026-12/2026-12-04/nepal-floods.html">Dec 4: Nepal flooding kills dozens in Koshi River valley.</a></p>
-
-<p><a href="https://www.reuters.com/world/middle-east/israel-syria/" target="_blank">Reuters: Israel-Syria coverage</a></p>
+<p><a href="https://www.reuters.com/world/middle-east/">Reuters, Middle East coverage</a></p>
 
 <p><a href="../2026-12-17.html">back to December 17</a> · <a href="../../index.html">home</a></p>
 

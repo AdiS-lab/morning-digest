@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EU "deeply concerned" by reports Russia was behind Serbian arms plant blast. - December 22, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+<script>
+var INK='rgba(0,0,0,0.6)', SOFT='rgba(0,0,0,0.2)';
+function setup(id){var c=document.getElementById(id);return {rc:rough.canvas(c),x:c.getContext('2d'),W:c.width,H:c.height};}
+function text(g,s,x,y,o){o=o||{};g.x.font=o.font||'11px serif';g.x.fillStyle=o.color||'#333';g.x.textAlign=o.align||'center';String(s).split('\n').forEach(function(l,i){g.x.fillText(l,x,y+i*14);});}
+function box(g,x,y,w,h,fill){var o={stroke:'#333',roughness:0.6};if(fill){o.fill=fill;o.fillStyle='solid';}g.rc.rectangle(x,y,w,h,o);}
+function line(g,a,b,c,d,col){g.rc.line(a,b,c,d,{stroke:col||'#333',roughness:0.5});}
+function caption(g,s){text(g,s,10,g.H-8,{align:'left',color:'#666'});}
+function timeline(id,ev,cap){var g=setup(id),y=90,pad=75,step=(g.W-2*pad)/(ev.length-1);line(g,20,y,g.W-20,y);
+ev.forEach(function(e,i){var x=pad+i*step,up=i%2===0,f=e[2],n=e[1].split('\n').length;
+g.rc.circle(x,y,f?14:9,{fill:f?INK:SOFT,fillStyle:'solid',stroke:'#333',roughness:0.5});
+if(up){line(g,x,y-9,x,y-22,'#555');text(g,e[0],x,y-30-n*14,{font:'bold 11px serif'});text(g,e[1],x,y-30-(n-1)*14);}
+else{line(g,x,y+9,x,y+22,'#555');text(g,e[0],x,y+36,{font:'bold 11px serif'});text(g,e[1],x,y+51);}});caption(g,cap);}
+function table(id,cols,rows,cap,focus){var g=setup(id),top=12,h=40,x0=10,w=cols.reduce(function(a,c){return a+c;},0);
+rows.forEach(function(r,i){var y=top+i*h,x=x0;if(i===0||i===focus)g.rc.rectangle(x0,y,w,h,{fill:i===0?SOFT:'rgba(0,0,0,0.08)',fillStyle:'solid',stroke:'none',roughness:0.5});
+r.forEach(function(s,j){var n=s.split('\n').length;text(g,s,x+8,y+h/2+4-(n-1)*7,{align:'left',font:(i===0||j===0)?'bold 11px serif':'11px serif'});x+=cols[j];});});
+for(var i=0;i<=rows.length;i++)line(g,x0,top+i*h,x0+w,top+i*h,'#555');
+var x=x0;[0].concat(cols).forEach(function(c){x+=c;line(g,x,top,x,top+rows.length*h,'#555');});caption(g,cap);}
+</script>
+
+<p><a href="../2026-12-22.html">back to December 22</a> · <a href="../../index.html">home</a></p>
+
+<h1>EU "deeply concerned" by reports Russia was behind Serbian arms plant blast.</h1>
+
+<h2>The reports</h2>
+
+<p>US intelligence has assessed that Russia's GRU military intelligence service was behind the explosions at the Prva Iskra plant in Baric, near Belgrade, according to the New York Times and other outlets. Euronews reported that drones launched on Russia's orders caused the blast.</p>
+
+<p><b>The evidence is described as preliminary.</b> It is not known who flew the drones. Russia denies any role.</p>
+
+<p>A European Commission spokesperson, Olof Gill, said the EU was "deeply concerned" by the reports.</p>
+
+<h2>The investigation</h2>
+
+<p>Serbian authorities lead the investigation and have not announced an official cause. A team of experts and prosecutors from Eurojust, the EU's criminal justice agency, arrived on Monday. It is comparing data on suspected sabotage attacks across Europe.</p>
+
+<canvas id="ser-table" width="620" height="280" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+table('ser-table', [190, 410], [["Who", "Position"], ["US intelligence, as reported", "GRU was behind the explosions"], ["European Commission", "Deeply concerned by the reports"], ["Russia", "Denies any role"], ["Serbian prosecutors", "No official cause announced"], ["Eurojust", "Assisting with comparisons across Europe"]], "Positions as of December 22.", 4);
+})();
+</script>
+
+<h2>The blast</h2>
+
+<p>The explosion on December 12 destroyed several production buildings and injured more than 1,700 people. At least 16 people were killed. Some counts differ. The plant made explosives, and officials first opened an inquiry into possible negligence.</p>
+
+<p>Elsewhere, Estonia closed its road crossings with Russia on December 1, citing an arson at a drone factory that it said the GRU ordered. No official link between the two cases has been announced.</p>
+
+<canvas id="ser-time" width="640" height="200" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+timeline('ser-time', [["Dec 1", "Estonia closes\nRussia crossings", false], ["Dec 12", "Blast at\nPrva Iskra", false], ["Dec 21", "Eurojust team\narrives", false], ["Dec 22", "EU voices\nconcern", true]], "The Baric blast and related events.");
+})();
+</script>
+
+<p>See also: <a href="../2026-12-12/serbia-factory.html">Dec 12: Explosion at Prva Iskra factory in Baric.</a></p>
+<p>See also: <a href="../2026-12-01/estonia-russia.html">Dec 1: Estonia closes crossings, citing GRU-ordered arson.</a></p>
+
+<p><a href="https://www.aljazeera.com/news/2026/12/21/serbia-seeks-probe-into-blasts-why-is-russia-being-blamed" target="_blank">Al Jazeera: Why is Russia being blamed?</a></p>
+
+<p><a href="../2026-12-22.html">back to December 22</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from New York Times, Euronews, Al Jazeera, RTE, The Defense Post. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

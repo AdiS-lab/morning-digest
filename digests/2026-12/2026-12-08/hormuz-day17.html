@@ -12,127 +12,84 @@
 
 <h1>CIA says naval blockade will cut Iran's oil income to zero by December's end. Day 17.</h1>
 
-<h2>CIA assessment: oil income to zero</h2>
+<h2>The CIA forecast</h2>
 
-<p>CIA Director John Ratcliffe said Monday that the U.S. naval blockade of Iran's Persian Gulf and Gulf of Oman ports would leave Iran with no oil export income by the end of December. It would be the first time in 47 years that Iran has had zero oil income. Ratcliffe said the blockade had already cut Iran's oil export revenue by roughly 90 percent since it began on November 22. He declined to describe what the United States would do next once Iranian oil income reached zero.</p>
+<p>CIA Director John Ratcliffe said Monday that the U.S. naval blockade of Iran would <b>eliminate all Iranian oil export income by the end of December</b>. He said Iran had been earning roughly $3 billion per month from oil exports before the blockade began.</p>
 
-<p>Iran exported an estimated 1.3 to 1.5 million barrels of oil per day before the blockade, primarily to China and other Asian buyers. <b>By Day 17, that figure had fallen to fewer than 100,000 barrels per day</b>, according to satellite data cited by the CIA director. At current oil prices, the remaining exports yield Iran less than $200 million per month. Iran's pre-blockade oil revenue averaged roughly $3 billion per month.</p>
+<p>Ratcliffe said "Trump doesn't need a deal." He argued that economic pressure would make Iran's position untenable within weeks. The forecast is a U.S. assessment. It has not been independently verified.</p>
 
-<canvas id="revenue-bar" width="600" height="220" style="display:block; margin: 20px 0;"></canvas>
+<h2>The offer on the table</h2>
+
+<p>Iran's foreign minister said the two-day roadmap first announced on Sunday remained on the table. On day one, the United States would meet seven conditions, including lifting the blockade and releasing frozen assets. On day two, Iran would reopen the strait.</p>
+
+<p>Washington said it would not halt military operations as a precondition. That leaves the two sides apart on the first step.</p>
+
+<canvas id="roadmap" width="570" height="144" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  const canvas = document.getElementById('revenue-bar');
-  const rc = rough.canvas(canvas);
-  const ctx = canvas.getContext('2d');
-  const W = 600, H = 220;
-  const pad = { top: 15, right: 90, bottom: 40, left: 170 };
-  const barH = 24, gap = 9;
-  const plotW = W - pad.left - pad.right;
-  const maxVal = 3.5;
-
-  const data = [
-    { label: 'Aug 2026 (baseline)', val: 3.3, hi: false },
-    { label: 'Sep 2026',            val: 3.2, hi: false },
-    { label: 'Oct 2026',            val: 3.1, hi: false },
-    { label: 'Nov 2026 (partial)',  val: 1.9, hi: false },
-    { label: 'Dec 2026 (est.)',     val: 0.3, hi: true  },
-  ];
-
-  data.forEach((d, i) => {
-    const y = pad.top + i * (barH + gap);
-    const bw = (d.val / maxVal) * plotW;
-    rc.rectangle(pad.left, y, bw, barH, {
-      fill: d.hi ? '#c33' : 'rgba(0,0,0,0.18)',
-      fillStyle: 'solid',
-      stroke: d.hi ? '#a00' : '#555',
-      roughness: 0.6,
+  const c = document.getElementById('roadmap');
+  const rc = rough.canvas(c);
+  const ctx = c.getContext('2d');
+  function text(s, x, y, font, color, align) {
+    ctx.font = font || '11px serif';
+    ctx.fillStyle = color || '#333';
+    ctx.textAlign = align || 'left';
+    ctx.fillText(s, x, y);
+  }
+  const cols = [90, 270, 190];
+  const rows = [["Step", "United States", "Iran"], ["Day one", "Meet seven conditions", "Waits"], ["Day two", "Conditions already met", "Reopens the strait"], ["Status", "Will not halt operations first", "Says offer still stands"]];
+  const hi = [3, 1];
+  rows.forEach((row, r) => {
+    let x = 10;
+    const y = 10 + r * 26;
+    row.forEach((cell, k) => {
+      const mark = hi && hi[0] === r && hi[1] === k;
+      rc.rectangle(x, y, cols[k], 26, { fill: (r === 0 || mark) ? (mark ? 'rgba(0,0,0,0.18)' : 'rgba(0,0,0,0.08)') : undefined, fillStyle: 'solid', stroke: 'rgba(0,0,0,0.35)', roughness: 0.5 });
+      text(cell, x + 7, y + 17, r === 0 ? 'bold 11px serif' : '11px serif');
+      x += cols[k];
     });
-    ctx.font = '11px serif';
-    ctx.fillStyle = '#333';
-    ctx.textAlign = 'right';
-    ctx.fillText(d.label, pad.left - 7, y + barH / 2 + 4);
-    ctx.textAlign = 'left';
-    ctx.fillStyle = d.hi ? '#c33' : '#444';
-    ctx.fillText('$' + d.val.toFixed(1) + 'B', pad.left + bw + 6, y + barH / 2 + 4);
   });
-
-  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-
-  [0, 1, 2, 3].forEach(v => {
-    const x = pad.left + (v / maxVal) * plotW;
-    ctx.font = '10px serif';
-    ctx.fillStyle = '#666';
-    ctx.textAlign = 'center';
-    ctx.fillText('$' + v + 'B', x, H - pad.bottom + 15);
-  });
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('Estimated Iran monthly oil export revenue. Dec. figure is CIA projection.', pad.left, H - 5);
+  text("Iran's two-day roadmap and where it stood on Monday.", 10, rows.length * 26 + 30, '11px serif', '#666');
 })();
 </script>
 
-<h2>Day 17 ship incidents</h2>
+<h2>Danger at sea</h2>
 
-<p>Iranian state media reported that four commercial tankers struck naval mines and caught fire in the Strait of Hormuz on Monday. The vessels were attempting transit on routes Iran considers unauthorized. The U.S. Fifth Fleet confirmed that one vessel, a Panamanian-flagged tanker, was disabled and later escorted to Fujairah by a UAE coast guard cutter. No crew fatalities were confirmed by Monday evening.</p>
+<p>The International Maritime Organization said more than 180 ship incidents had been recorded in and around the strait since November 22. The count has risen in each daily report since Day 13. See also: <a href="../2026-12-07/hormuz-day16.html">Day 16: five tankers hit mines, Iran offers a roadmap</a> and <a href="../2026-12-09/hormuz-day18.html">Day 18: Iran fires on shipping</a>.</p>
 
-<p>AIS-visible commercial traffic in the strait stood at about nine percent of pre-crisis levels, or 7.3 ships per day, down from a baseline of 84.8 ships per day before the blockade began. The International Maritime Organization has recorded more than 175 ship incidents in and around the strait since November 22. Brent crude oil remained elevated, trading near $157 per barrel on Monday morning.</p>
-
-<canvas id="metrics-table" width="520" height="175" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="incidents" width="540" height="260" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  const canvas = document.getElementById('metrics-table');
-  const rc = rough.canvas(canvas);
-  const ctx = canvas.getContext('2d');
-
-  const startX = 15, startY = 12;
-  const col1W = 285, col2W = 150, rowH = 26;
-
-  const rows = [
-    ['Metric', 'Value'],
-    ['Ships/day before blockade (AIS)', '84.8'],
-    ['Ships/day on Day 17 (AIS)', '7.3'],
-    ['Share of pre-crisis traffic', '~9%'],
-    ['IMO-recorded ship incidents (total)', '175+'],
-    ['Tankers struck by mines, Day 17', '4'],
-  ];
-
-  rows.forEach((row, ri) => {
-    const y = startY + ri * rowH;
-    const isHeader = ri === 0;
-    rc.rectangle(startX, y, col1W, rowH, {
-      fill: isHeader ? 'rgba(0,0,0,0.08)' : 'none',
-      fillStyle: 'solid',
-      stroke: 'rgba(0,0,0,0.3)',
-      roughness: 0.5,
-    });
-    rc.rectangle(startX + col1W, y, col2W, rowH, {
-      fill: isHeader ? 'rgba(0,0,0,0.08)' : ri === 2 ? 'rgba(195,51,51,0.1)' : 'none',
-      fillStyle: 'solid',
-      stroke: 'rgba(0,0,0,0.3)',
-      roughness: 0.5,
-    });
-    ctx.font = isHeader ? 'bold 11px serif' : '11px serif';
-    ctx.fillStyle = '#333';
-    ctx.textAlign = 'left';
-    ctx.fillText(row[0], startX + 7, y + rowH / 2 + 4);
-    ctx.textAlign = 'center';
-    ctx.fillText(row[1], startX + col1W + col2W / 2, y + rowH / 2 + 4);
+  const c = document.getElementById('incidents');
+  const rc = rough.canvas(c);
+  const ctx = c.getContext('2d');
+  function text(s, x, y, font, color, align) {
+    ctx.font = font || '11px serif';
+    ctx.fillStyle = color || '#333';
+    ctx.textAlign = align || 'left';
+    ctx.fillText(s, x, y);
+  }
+  const pts = [["Day 13", 150, "150+"], ["Day 14", 160, "160+"], ["Day 15", 170, "170+"], ["Day 16", 175, "175+"], ["Day 17", 180, "180+"]];
+  const L = 60, R = 500, T = 25, B = 200;
+  const X = k => L + 25 + k * (R - L - 50) / (pts.length - 1);
+  const Y = v => B - v / 200 * (B - T);
+  for (let v = 0; v <= 200; v += 50) {
+    rc.line(L, Y(v), R, Y(v), { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    text(v + '', L - 7, Y(v) + 4, '11px serif', '#333', 'right');
+  }
+  rc.line(L, T, L, B, { stroke: '#333', roughness: 0.5 });
+  rc.line(L, B, R, B, { stroke: '#333', roughness: 0.5 });
+  rc.linearPath(pts.map((p, k) => [X(k), Y(p[1])]), { stroke: 'rgba(0,0,0,0.6)', strokeWidth: 2, roughness: 0.6 });
+  pts.forEach((p, k) => {
+    const last = k === pts.length - 1;
+    rc.circle(X(k), Y(p[1]), last ? 12 : 8, { fill: last ? 'rgba(0,0,0,0.85)' : 'rgba(0,0,0,0.5)', fillStyle: 'solid', stroke: 'none', roughness: 0.5 });
+    text(p[2], X(k), Y(p[1]) - 12, '12px serif', '#333', 'center');
+    text(p[0], X(k), B + 18, '11px serif', '#333', 'center');
   });
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('Key figures for the Hormuz blockade at Day 17, Dec. 8, 2026.', startX, startY + rows.length * rowH + 14);
+  text("IMO-recorded ship incidents", 10, 14, 'bold 11px serif');
+  text("Cumulative incidents as reported in each daily digest.", L, 248, '11px serif', '#666');
 })();
 </script>
-
-<h2>What comes next</h2>
-
-<p>Gulf mediators said peace talks remain stalled. Qatar and Oman have offered to host informal talks between U.S. and Iranian envoys, but no dates have been set. Iran's foreign minister said Monday that the United States must acknowledge Iran's right to control maritime approaches to its own ports before any talks can begin. The United States had not publicly responded to that condition by Monday afternoon.</p>
-
-<p>The CIA assessment adds economic pressure to the military standoff. If Iran's oil income reaches zero in December, its ability to fund imports and service internal obligations will degrade rapidly. The International Atomic Energy Agency warned separately that Iran's uranium enrichment stockpile, frozen by an informal side agreement since late November, could resume growing if economic pressure triggers a political reversal in Tehran. See also: <a href="../2026-12-07/hormuz-day16.html">Day 16: five tankers struck, Iran offers two-day roadmap</a> and <a href="../2026-12-09/hormuz-day18.html">Day 18: Iran fires on shipping</a>.</p>
 
 <p><a href="https://www.reuters.com/world/middle-east/" target="_blank">Reuters: Middle East coverage</a></p>
 

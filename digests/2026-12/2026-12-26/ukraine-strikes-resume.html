@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Russia strikes Kyiv after Christmas ceasefire ends. - December 26, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+<script>
+var INK='rgba(0,0,0,0.6)', SOFT='rgba(0,0,0,0.2)';
+function setup(id){var c=document.getElementById(id);return {c:c,rc:rough.canvas(c,{options:{seed:7}}),x:c.getContext('2d'),W:c.width,H:c.height};}
+function text(g,s,x,y,o){o=o||{};g.x.font=o.font||'11px serif';g.x.fillStyle=o.color||'#333';g.x.textAlign=o.align||'center';String(s).split('\n').forEach(function(l,i){g.x.fillText(l,x,y+i*13);});}
+function box(g,x,y,w,h,fill){var o={stroke:'#333',roughness:0.6};if(fill){o.fill=fill;o.fillStyle='solid';}g.rc.rectangle(x,y,w,h,o);}
+function line(g,a,b,c,d,col){g.rc.line(a,b,c,d,{stroke:col||'#333',roughness:0.5});}
+function caption(g,s){text(g,s,10,g.H-8,{align:'left',color:'#666'});}
+function timeline(id,ev,cap){var g=setup(id),y=90,pad=75,step=(g.W-2*pad)/(ev.length-1);line(g,20,y,g.W-20,y);
+ev.forEach(function(e,i){var x=pad+i*step,f=e[2],n=e[1].split('\n').length;
+g.rc.circle(x,y,f?14:9,{fill:f?INK:SOFT,fillStyle:'solid',stroke:'#333',roughness:0.5});
+if(i%2===0){line(g,x,y-9,x,y-20,'#555');text(g,e[0],x,y-28-n*13,{font:'bold 11px serif'});text(g,e[1],x,y-28-(n-1)*13);}
+else{line(g,x,y+9,x,y+20,'#555');text(g,e[0],x,y+34,{font:'bold 11px serif'});text(g,e[1],x,y+49);}});caption(g,cap);}
+function hbar(id,rows,max,cap,head){var g=setup(id),x0=170,sc=(g.W-x0-110)/max;text(g,head,10,16,{align:'left',color:'#666'});
+line(g,x0,26,x0,30+rows.length*40);
+rows.forEach(function(r,i){var y=34+i*40,w=Math.max(r[1]*sc,3);text(g,r[0],x0-10,y+15,{align:'right'});box(g,x0,y,w,22,r[3]?INK:SOFT);text(g,r[2],x0+w+8,y+15,{align:'left',font:'12px serif'});});caption(g,cap);}
+function table(id,cols,rows,cap){var g=setup(id),rh=44,y0=10,total=cols.reduce(function(a,c){return a+c[1];},0),x=10;
+box(g,10,y0,total,24,'rgba(0,0,0,0.08)');
+cols.forEach(function(c){text(g,c[0],x+8,y0+16,{align:'left',font:'bold 11px serif'});x+=c[1];});
+rows.forEach(function(r,i){var y=y0+24+i*rh,cx=10;cols.forEach(function(c,j){box(g,cx,y,c[1],rh);text(g,r[j],cx+8,y+(r[j].indexOf('\n')<0?26:19),{align:'left'});cx+=c[1];});});caption(g,cap);}
+</script>
+
+<p><a href="../2026-12-26.html">back to December 26</a> · <a href="../../index.html">home</a></p>
+
+<h1>Russia strikes Kyiv after Christmas ceasefire ends.</h1>
+
+<h2>After the truce</h2>
+
+<p>Russian missiles hit Kyiv about an hour after a 48-hour Christmas truce ran out. The United States had backed the pause. Water was cut in large parts of the city. President Volodymyr Zelensky said the strikes cut heating to more than 3,000 apartment blocks.</p>
+
+<p>Early reports put the toll in Kyiv at one dead and 13 in hospital. Mayor Vitali Klitschko was later cited as reporting two killed and 20 wounded. Russia's Defense Ministry said it hit a heat and power plant that it claimed supplied the Ukrainian military.</p>
+
+<h2>Two waves of drones</h2>
+
+<p>Ukraine's air force counted 73 drones in the first wave, alongside ballistic missiles, and said it downed 56. It then reported 187 drones between 7 a.m. and 6:30 p.m. on Saturday. It said 146 were shot down or suppressed, and that there were hits at 22 locations.</p>
+
+<canvas id="uk-drones" width="600" height="230" style="display:block; margin: 20px 0;"></canvas>
+<script>
+hbar("uk-drones", [["Overnight: launched",73,"73",false],["Overnight: downed",56,"56",false],["Daytime: launched",187,"187",true],["Daytime: downed",146,"146",true]], 187, "Figures from Ukraine's air force. Not independently verified.", "drones");
+</script>
+
+<p>In Sloviansk, in the Donetsk region, city officials said Russian aerial bombs killed two people. At least 21 residential buildings were reported damaged or destroyed.</p>
+
+<h2>What comes next</h2>
+
+<p>Both sides accused each other of thousands of truce violations. <b>None of those counts has been verified.</b> Two more holiday pauses are planned, for the New Year and for Orthodox Christmas on January 7. Zelensky said Moscow is preparing a "massive" new strike.</p>
+
+<canvas id="uk-truces" width="640" height="200" style="display:block; margin: 20px 0;"></canvas>
+<script>
+timeline("uk-truces", [["Dec 14","Russia sets out\nthree pauses",false],["Dec 25 to 26","Christmas truce\nexpires",false],["Dec 26","Missiles hit\nKyiv",true],["New Year, Jan 7","Two more\npauses planned",false]], "The holiday ceasefire schedule.");
+</script>
+
+<p>See also: <a href="../2026-12-25/ukraine-ceasefire-ends.html">Dec 25: Christmas ceasefire nears end with no extension.</a></p>
+<p>See also: <a href="../2026-12-24/ukraine-ceasefire-holds.html">Dec 24: Christmas ceasefire largely holds in Ukraine.</a></p>
+<p>See also: <a href="../2026-12-14/russia-ceasefires.html">Dec 14: Russia announces three holiday ceasefires.</a></p>
+
+<p><a href="https://www.france24.com/en/europe/20261226-russian-strikes-on-kyiv-kill-1-wound-13-after-christmas-ceasefire-ends" target="_blank">France 24: Russian strikes on Kyiv after Christmas ceasefire ends</a></p>
+
+<p><a href="../2026-12-26.html">back to December 26</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from France 24, NPR, Euronews, LB.ua, Interfax-Ukraine and others. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

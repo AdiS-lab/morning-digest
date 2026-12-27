@@ -38,11 +38,11 @@
   rc.line(pad.left, lineY, W - pad.right, lineY, { stroke: '#333', roughness: 0.5 });
 
   const events = [
-    { year: 2014.19, label: 'MH370\ndisappears',          above: true },
-    { year: 2017.08, label: 'Phase 1 search\nends (nothing found)', above: false },
-    { year: 2018.38, label: 'Ocean Infinity\n2018 ends',  above: true },
-    { year: 2025.21, label: 'New contract\nsigned',        above: false },
-    { year: 2026.93, label: 'Phase 3\nbegins',             above: true },
+    { year: 2014.19, label: 'MH370\ndisappears (2014)',          above: true },
+    { year: 2017.08, label: 'Phase 1 search\nends (2017)', above: false },
+    { year: 2018.38, label: 'Ocean Infinity\nsearch (2018)',  above: true },
+    { year: 2025.21, label: 'New contract\nsigned (2025)',        above: false },
+    { year: 2026.93, label: 'Phase 3\nresumes (2026)',             above: true },
   ];
 
   events.forEach((ev, idx) => {
@@ -70,16 +70,6 @@
     } else {
       lines.forEach((ln, li) => ctx.fillText(ln, x, stemY + 11 + li * 11));
     }
-  });
-
-  // Year ticks
-  [2014, 2017, 2018, 2021, 2025, 2026].forEach(yr => {
-    const x = yearX(yr);
-    rc.line(x, lineY - 4, x, lineY + 4, { stroke: '#aaa', roughness: 0.3 });
-    ctx.font = '9px serif';
-    ctx.fillStyle = '#888';
-    ctx.textAlign = 'center';
-    ctx.fillText(yr, x, lineY + 15);
   });
 
   ctx.font = '11px serif';
@@ -151,7 +141,7 @@
 
 <p>The first major search, led by Australia with contributions from China and Malaysia, concluded in January 2017 after covering approximately 120,000 square kilometers of seafloor. The search found no confirmed wreckage. Ocean Infinity conducted a second search in early 2018 under a no-find, no-fee agreement, covering approximately 112,000 square kilometers in roughly 90 days. That search also found nothing.</p>
 
-<p>The 2026 search targets a new area identified partly through updated satellite analysis and partly through the work of a group of independent investigators who have argued since 2017 that the original search zone was placed slightly too far north. If the new area yields no result, investigators and families have said there is limited scope for further targeted searches. The <b>60-day operational window</b> means the Phase 3 search is expected to conclude in early February 2027.</p>
+<p>The 2026 search targets a new area identified partly through updated satellite analysis and partly through the work of a group of independent investigators who have argued since 2017 that the original search zone was placed slightly too far north. If the new area yields no result, investigators and families have said there is limited scope for further targeted searches. The <b>60-day operational window</b> counts cumulative days at sea, so the calendar end date is not fixed.</p>
 
 <p><a href="https://www.bbc.com/news/world-asia-26492554" target="_blank">BBC News: MH370 timeline</a></p>
 

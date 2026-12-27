@@ -10,154 +10,79 @@
 
 <p><a href="../2026-12-13.html">back to December 13</a> · <a href="../../index.html">home</a></p>
 
-<h1>Hormuz blockade enters day 22. Saudi defense minister meets Trump in Florida urging de-escalation.</h1>
+<h1>Hormuz blockade enters day 22. Saudi defense minister meets Trump in Florida, urging de-escalation.</h1>
 
 <h2>Situation on day 22</h2>
 
-<p>Iran's naval blockade of the Strait of Hormuz entered its 22nd day on Sunday with no signs of a resolution. Ship transits through the strait averaged four per day, compared to roughly 85 before the blockade began on November 22. <b>The IMF assessed that Iran's seaborne oil exports had fallen to near zero from about 1.8 million barrels per day before the conflict.</b> No commercial tanker reported a successful loaded transit in the previous 48 hours.</p>
+<p>Iran's blockade of the Strait of Hormuz entered its 22nd day on Sunday with no sign of a resolution. Ship transits averaged four per day, compared with roughly 85 before the blockade began. <b>The IMF assessed that Iran's seaborne oil exports had fallen to near zero from about 1.8 million barrels per day before the conflict.</b></p>
 
-<p>The U.S. Navy maintained two carrier strike groups in the region. Gulf state shipping insurers raised war-risk premiums for the fifth consecutive day on Sunday. Pakistan has not renewed ceasefire talks with Iran since they broke down on December 10. Iran's government has not publicly commented on the Saudi overture carried to Mar-a-Lago.</p>
+<p>The U.S. Navy kept two carrier strike groups in the region. Gulf state shipping insurers raised war-risk premiums again on Sunday. Central Command said on Saturday that 170 commercial vessels had been rerouted since enforcement began.</p>
 
-<canvas id="traffic-line" width="620" height="260" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="transits" width="600" height="170" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  const canvas = document.getElementById('traffic-line');
+  const canvas = document.getElementById('transits');
   const rc = rough.canvas(canvas);
   const ctx = canvas.getContext('2d');
-  const W = 620, H = 260;
-  const pad = { top: 24, right: 30, bottom: 48, left: 58 };
-  const plotW = W - pad.left - pad.right;
-  const plotH = H - pad.top - pad.bottom;
-
-  const data = [
-    [1, 90], [3, 72], [5, 56], [7, 44], [10, 33], [13, 27],
-    [15, 24], [17, 22], [19, 21], [20, 20], [21, 20], [22, 19],
-  ];
-  const maxDay = 22, maxPct = 100;
-
-  const xOf = d => pad.left + (d / maxDay) * plotW;
-  const yOf = p => H - pad.bottom - (p / maxPct) * plotH;
-
-  [25, 50, 75, 100].forEach(p => {
-    const y = yOf(p);
-    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
-    ctx.font = '10px serif';
-    ctx.fillStyle = '#888';
-    ctx.textAlign = 'right';
-    ctx.fillText(p + '%', pad.left - 5, y + 4);
+  const W = 600, H = 170;
+  function text(s, x, y, font, color, align) {
+    ctx.font = font || '11px serif';
+    ctx.fillStyle = color || '#333';
+    ctx.textAlign = align || 'left';
+    ctx.fillText(s, x, y);
+  }
+  const rows = [['Before blockade', 85], ['Nov 29', 3], ['Dec 13', 4]];
+  rows.forEach((r, i) => {
+    const y = 16 + i * 36, bw = r[1] / 85 * 420;
+    rc.rectangle(120, y, bw, 22, { fill: i === 2 ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.2)', fillStyle: 'solid', stroke: '#333', roughness: 0.6 });
+    text(r[0], 112, y + 15, i === 2 ? 'bold 11px serif' : '11px serif', '#333', 'right');
+    text(r[1], 128 + bw, y + 15, '12px serif');
   });
-
-  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-
-  [1, 5, 10, 15, 22].forEach(d => {
-    const x = xOf(d);
-    rc.line(x, H - pad.bottom, x, H - pad.bottom + 4, { stroke: '#333', roughness: 0.4 });
-    ctx.font = '10px serif';
-    ctx.fillStyle = '#555';
-    ctx.textAlign = 'center';
-    ctx.fillText('Day ' + d, x, H - pad.bottom + 15);
-  });
-
-  ctx.font = '10px serif';
-  ctx.fillStyle = '#555';
-  ctx.textAlign = 'center';
-  ctx.fillText('Blockade day', pad.left + plotW / 2, H - pad.bottom + 32);
-
-  ctx.beginPath();
-  ctx.strokeStyle = 'rgba(0,0,0,0.5)';
-  ctx.lineWidth = 1.5;
-  data.forEach(([d, p], i) => {
-    if (i === 0) ctx.moveTo(xOf(d), yOf(p));
-    else ctx.lineTo(xOf(d), yOf(p));
-  });
-  ctx.stroke();
-
-  data.forEach(([d, p]) => {
-    const isLatest = d === 22;
-    rc.circle(xOf(d), yOf(p), isLatest ? 11 : 7, {
-      fill: isLatest ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)',
-      fillStyle: 'solid', stroke: '#333', roughness: 0.5,
-    });
-  });
-
-  ctx.font = 'bold 10px serif';
-  ctx.fillStyle = '#333';
-  ctx.textAlign = 'left';
-  ctx.fillText('Day 22: ~19%', xOf(22) - 75, yOf(19) - 8);
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('AIS-visible commercial traffic through the Strait of Hormuz, as % of pre-crisis levels.', pad.left, H - 5);
+  rc.line(120, 10, 120, 124, { stroke: '#333', roughness: 0.5 });
+  text('Commercial transits of the Strait of Hormuz per day.', 120, H - 10, '11px serif', '#666');
 })();
 </script>
 
-<h2>Saudi outreach and diplomacy</h2>
+<h2>Saudi outreach</h2>
 
-<p>Saudi Arabia's defense minister, Khalid bin Salman, flew to Mar-a-Lago on Sunday and met with President Trump. The Saudi government said Khalid urged a diplomatic path and offered to facilitate direct talks between Washington and Tehran. Trump said the meeting was productive and that the United States was pursuing every available channel. No joint statement was issued.</p>
+<p>Saudi Arabia's defense minister, Khalid bin Salman, flew to Mar-a-Lago to meet President Trump. He urged a diplomatic path to end the crisis.</p>
 
-<p>Iran's foreign ministry said Sunday it had no knowledge of any formal Saudi proposal being transmitted through the United States. A senior Iranian official said the blockade was a matter of national security and could not be resolved by third-party mediation alone. The European Union called for an emergency session of the UN Security Council on the blockade.</p>
+<p>Iran's government has not publicly responded to the Saudi overture. Pakistan has not renewed ceasefire talks since they broke down on December 10.</p>
 
-<h2>Economic impact</h2>
+<h2>Oil prices</h2>
 
-<p>Brent crude closed above $96 per barrel on Friday, up from $62 before the blockade began. Asian liquefied natural gas importers said spot prices for February delivery had risen more than 40 percent since November 22. India's oil ministry said the country had drawn down strategic reserves for seven consecutive days. Several European refiners reduced throughput citing feedstock uncertainty.</p>
+<p>Brent crude surged to $141 when the blockade was announced on November 22 and reached $147 on November 26. It was near $95 by November 29. It was above $96 on Friday, December 4.</p>
 
-<canvas id="metrics-table" width="560" height="230" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="brent" width="620" height="270" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  const canvas = document.getElementById('metrics-table');
+  const canvas = document.getElementById('brent');
   const rc = rough.canvas(canvas);
   const ctx = canvas.getContext('2d');
-  const W = 560, H = 230;
-
-  const headers = ['Metric', 'Value'];
-  const rows = [
-    ['Blockade day', '22'],
-    ['Daily ship transits', '~4 (pre-crisis: ~85)'],
-    ['AIS traffic vs. normal', '~19%'],
-    ['Brent crude (Fri.)', '$96/bbl'],
-    ['Iran oil exports (IMF est.)', 'Near zero (was 1.8 mb/d)'],
-    ['Vessels rerouted (CENTCOM)', '180+'],
-  ];
-
-  const colW = [310, 230];
-  const rowH = 28;
-  const startX = 20, startY = 15;
-
-  let cx = startX;
-  headers.forEach((h, i) => {
-    rc.rectangle(cx, startY, colW[i], rowH, {
-      fill: 'rgba(0,0,0,0.12)', fillStyle: 'solid', stroke: '#333', roughness: 0.5,
-    });
-    ctx.font = 'bold 11px serif';
-    ctx.fillStyle = '#222';
-    ctx.textAlign = 'left';
-    ctx.fillText(h, cx + 8, startY + rowH / 2 + 4);
-    cx += colW[i];
+  const W = 620, H = 270;
+  function text(s, x, y, font, color, align) {
+    ctx.font = font || '11px serif';
+    ctx.fillStyle = color || '#333';
+    ctx.textAlign = align || 'left';
+    ctx.fillText(s, x, y);
+  }
+  const data = [['Nov 22', 0, 141], ['Nov 26', 4, 147], ['Nov 29', 7, 95], ['Dec 1', 9, 98], ['Dec 4', 12, 96]];
+  const xOf = d => 90 + d / 12 * 490;
+  const yOf = v => 200 - (v - 60) / 100 * 170;
+  [60, 85, 110, 135, 160].forEach(v => {
+    rc.line(60, yOf(v), 600, yOf(v), { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
+    text('$' + v, 54, yOf(v) + 4, '11px serif', '#888', 'right');
   });
-
-  rows.forEach((row, ri) => {
-    cx = startX;
-    const y = startY + (ri + 1) * rowH;
-    row.forEach((cell, ci) => {
-      const isHighlight = ri === 0;
-      rc.rectangle(cx, y, colW[ci], rowH, {
-        fill: isHighlight ? 'rgba(0,0,0,0.08)' : 'rgba(0,0,0,0.0)',
-        fillStyle: 'solid', stroke: '#ccc', roughness: 0.4,
-      });
-      ctx.font = isHighlight ? 'bold 11px serif' : '11px serif';
-      ctx.fillStyle = '#333';
-      ctx.textAlign = 'left';
-      ctx.fillText(cell, cx + 8, y + rowH / 2 + 4);
-      cx += colW[ci];
-    });
+  rc.line(60, 20, 60, 200, { stroke: '#333', roughness: 0.5 });
+  rc.line(60, 200, 600, 200, { stroke: '#333', roughness: 0.5 });
+  data.slice(1).forEach((d, i) => rc.line(xOf(data[i][1]), yOf(data[i][2]), xOf(d[1]), yOf(d[2]), { stroke: '#333', roughness: 0.5 }));
+  data.forEach(d => {
+    const focus = d[2] === 147;
+    rc.circle(xOf(d[1]), yOf(d[2]), focus ? 11 : 7, { fill: focus ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)', fillStyle: 'solid', stroke: '#333', roughness: 0.5 });
+    text('$' + d[2], xOf(d[1]), yOf(d[2]) - 11, focus ? 'bold 12px serif' : '12px serif', '#333', 'center');
+    text(d[0], xOf(d[1]), 216, '11px serif', '#555', 'center');
   });
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('Key blockade metrics as of December 13, 2026 (day 22).', startX, H - 5);
+  text('Brent crude per barrel, as reported in earlier digests. Axis starts at $60.', 60, H - 10, '11px serif', '#666');
 })();
 </script>
 

@@ -75,20 +75,20 @@
 
 <p>Justice Amy Coney Barrett asked the government's lawyer whether a migrant could be sent to a country currently at war, and whether the administration would commit to any minimum threshold of safety assessment before removal. The government's lawyer said the executive branch retains discretion to determine when third-country removal is appropriate and that existing regulations were sufficient. Justices Kavanaugh and Gorsuch both signaled skepticism about the lower court's reading of the statute.</p>
 
-<canvas id="court-map" width="380" height="310" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="court-map" width="500" height="350" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
   const canvas = document.getElementById('court-map');
   const rc = rough.canvas(canvas);
   const ctx = canvas.getContext('2d');
-  const W = 380, H = 310;
+  const W = 500, H = 350;
 
   // 9 justices in 3x3 grid
   // Conservative (appointed by Republican presidents): Roberts, Thomas, Alito, Gorsuch, Kavanaugh, Barrett (6)
   // Liberal (appointed by Democratic presidents): Sotomayor, Kagan, Jackson (3)
 
   const justices = [
-    { name: 'Roberts',    party: 'R', note: 'swing'  },
+    { name: 'Roberts',    party: 'R', note: ''       },
     { name: 'Thomas',     party: 'R', note: ''       },
     { name: 'Alito',      party: 'R', note: ''       },
     { name: 'Gorsuch',    party: 'R', note: 'skeptical' },
@@ -130,7 +130,7 @@
   });
 
   // Legend
-  const legendY = startY + 3 * spacingY - 10;
+  const legendY = startY + 3 * spacingY - 30;
   rc.circle(startX, legendY, 16, { fill: 'rgba(0,0,0,0.55)', fillStyle: 'solid', stroke: '#333', roughness: 0.5 });
   ctx.font = '11px serif';
   ctx.fillStyle = '#333';

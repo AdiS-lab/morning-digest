@@ -18,13 +18,13 @@
 
 <p>More than 1,000 buildings were set ablaze across the affected communities, including residential homes and places of worship. Thousands of residents fled to nearby towns. No group has claimed responsibility for the attacks.</p>
 
-<canvas id="timeline" width="600" height="260" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="timeline" width="600" height="280" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
   const canvas = document.getElementById('timeline');
   const rc = rough.canvas(canvas);
   const ctx = canvas.getContext('2d');
-  const W = 600, H = 260;
+  const W = 600, H = 280;
 
   const events = [
     { y: 45,  side: 'right', label: 'Thursday night', text: 'First attacks hit villages in Barkin Ladi LGA' },
@@ -35,7 +35,7 @@
   ];
 
   const lineX = 240;
-  rc.line(lineX, 20, lineX, H - 10, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
+  rc.line(lineX, 20, lineX, H - 30, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
 
   events.forEach(ev => {
     const isLast = ev.label === 'Sunday';
@@ -90,7 +90,7 @@
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
-  ctx.fillText('Sequence of attacks in Plateau State, December 4 to 6, 2026.', 10, H - 4);
+  ctx.fillText('Sequence of attacks in Plateau State, December 3 to 6, 2026.', 10, H - 4);
 })();
 </script>
 
@@ -100,54 +100,35 @@
 
 <p>Federal authorities have not yet announced a formal investigation. Nigeria's National Emergency Management Agency said it was assessing the scale of displacement and would begin coordinating humanitarian relief.</p>
 
-<canvas id="hbar" width="600" height="220" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="measures" width="600" height="220" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  const canvas = document.getElementById('hbar');
+  const canvas = document.getElementById('measures');
   const rc = rough.canvas(canvas);
   const ctx = canvas.getContext('2d');
-  const W = 600, H = 220;
 
-  // Security measures and their geographic scope (symbolic - yes/no bars)
-  const measures = [
-    { label: 'Motorcycle ban after 5 p.m.',      scope: 'Barkin Ladi LGA' },
-    { label: 'Jerrycan petrol sale restriction',  scope: 'Barkin Ladi LGA' },
-    { label: 'Community curfew (most affected)',  scope: 'Selected villages' },
-    { label: 'Outdoor market ban',                scope: 'Barkin Ladi LGA' },
-    { label: 'Army units deployed',               scope: 'Plateau State-wide' },
+  const rows = [
+    ['Measure', 'Where it applies'],
+    ['Motorcycle ban after 5 p.m.', 'Barkin Ladi and surrounding areas'],
+    ['Limits on petrol sales in jerrycans', 'Barkin Ladi and surrounding areas'],
+    ['Curfew', 'Most affected communities'],
+    ['Temporary ban on outdoor markets', 'Barkin Ladi and surrounding areas'],
+    ['Army and security deployment', 'Barkin Ladi and surrounding areas'],
   ];
 
-  const barH = 26;
-  const gap = 8;
-  const pad = { top: 15, right: 160, bottom: 36, left: 230 };
-  const plotW = W - pad.left - pad.right;
-
-  measures.forEach((m, i) => {
-    const y = pad.top + i * (barH + gap);
-    const isWide = m.scope === 'Plateau State-wide';
-
-    rc.rectangle(pad.left, y, plotW, barH, {
-      fill: isWide ? 'rgba(0,0,0,0.5)' : 'rgba(0,0,0,0.15)',
-      fillStyle: 'solid',
-      stroke: '#333',
-      roughness: 0.6,
-    });
-
-    ctx.font = '11px serif';
+  rows.forEach((r, i) => {
+    const y = 10 + i * 28;
+    rc.rectangle(10, y, 580, 28, { fill: i === 0 ? 'rgba(0,0,0,0.2)' : 'rgba(0,0,0,0.03)', fillStyle: 'solid', stroke: 'rgba(0,0,0,0.2)', roughness: 0.5 });
+    ctx.font = i === 0 ? 'bold 11px serif' : '11px serif';
     ctx.fillStyle = '#333';
-    ctx.textAlign = 'right';
-    ctx.fillText(m.label, pad.left - 8, y + barH / 2 + 4);
-
-    ctx.font = '11px serif';
-    ctx.fillStyle = isWide ? '#fff' : '#555';
     ctx.textAlign = 'left';
-    ctx.fillText(m.scope, pad.left + 8, y + barH / 2 + 4);
+    ctx.fillText(r[0], 18, y + 18);
+    ctx.fillText(r[1], 318, y + 18);
   });
 
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('Emergency security measures announced by Governor Mutfwang. Darker bars indicate wider geographic scope.', 10, H - 6);
+  ctx.fillText('Security measures announced by Governor Mutfwang.', 10, 202);
 })();
 </script>
 

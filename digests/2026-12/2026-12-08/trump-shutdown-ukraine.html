@@ -14,144 +14,71 @@
 
 <h2>The threat</h2>
 
-<p>President Trump said Monday he would pull U.S. forces from Europe, Asia, and Africa and suspend military aid to Ukraine if Congress failed to pass a government funding agreement before current spending authority expired Friday at midnight. Trump did not specify which deployments would be affected first or how quickly a withdrawal would begin. He made the remarks at a White House event and repeated them in posts on Truth Social.</p>
+<p>President Trump said Monday that if Democrats forced a government shutdown, the United States would have to pull troops from Ukraine, NATO countries, Asia and Africa. He said a shutdown would leave <b>"no money for Ukraine or anybody else."</b></p>
 
-<p>Defense Secretary Pete Hegseth has prepared an unsigned memo outlining procedures for ceasing support to Ukraine and withdrawing U.S. personnel from Europe in the event of a shutdown. The memo, described by two Pentagon officials who requested anonymity, includes a priority list for which advisory missions and logistics contracts would be terminated first. <b>It has not been signed and is described by officials as a contingency document, not an order.</b> No formal executive order has been issued.</p>
+<p>Trump made the remarks at the Kennedy Center Honors and later posted on Truth Social. He placed the blame for any shutdown on Democrats.</p>
 
-<canvas id="shutdown-timeline" width="620" height="130" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="threat" width="540" height="170" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  const canvas = document.getElementById('shutdown-timeline');
-  const rc = rough.canvas(canvas);
-  const ctx = canvas.getContext('2d');
-  const W = 620, H = 130;
-
-  const lineY = 58;
-  const events = [
-    { x: 60,  label: 'Dec 5',  sub: 'CR talks begin',    above: true  },
-    { x: 220, label: 'Dec 8',  sub: "Trump's threat",     above: false },
-    { x: 380, label: 'Dec 9',  sub: 'House passes bill',  above: true  },
-    { x: 555, label: 'Dec 12', sub: 'Spending expires',   above: false },
-  ];
-
-  rc.line(25, lineY, W - 20, lineY, { stroke: '#333', roughness: 0.5 });
-
-  events.forEach(ev => {
-    const isDeadline = ev.x === 555;
-    rc.line(ev.x, lineY - 7, ev.x, lineY + 7, { stroke: isDeadline ? '#c33' : '#333', roughness: 0.4 });
-    rc.circle(ev.x, lineY, 8, {
-      fill: isDeadline ? '#c33' : 'rgba(0,0,0,0.6)',
-      fillStyle: 'solid', stroke: 'none', roughness: 0.5,
+  const c = document.getElementById('threat');
+  const rc = rough.canvas(c);
+  const ctx = c.getContext('2d');
+  function text(s, x, y, font, color, align) {
+    ctx.font = font || '11px serif';
+    ctx.fillStyle = color || '#333';
+    ctx.textAlign = align || 'left';
+    ctx.fillText(s, x, y);
+  }
+  const cols = [190, 330];
+  const rows = [["Named by Trump", "What he said would happen"], ["Ukraine", "Troops pulled, no money for aid"], ["NATO countries", "Troops pulled"], ["Asia", "Troops pulled"], ["Africa", "Troops pulled"]];
+  const hi = [1, 1];
+  rows.forEach((row, r) => {
+    let x = 10;
+    const y = 10 + r * 26;
+    row.forEach((cell, k) => {
+      const mark = hi && hi[0] === r && hi[1] === k;
+      rc.rectangle(x, y, cols[k], 26, { fill: (r === 0 || mark) ? (mark ? 'rgba(0,0,0,0.18)' : 'rgba(0,0,0,0.08)') : undefined, fillStyle: 'solid', stroke: 'rgba(0,0,0,0.35)', roughness: 0.5 });
+      text(cell, x + 7, y + 17, r === 0 ? 'bold 11px serif' : '11px serif');
+      x += cols[k];
     });
-
-    ctx.font = 'bold 11px serif';
-    ctx.fillStyle = isDeadline ? '#c33' : '#333';
-    ctx.textAlign = 'center';
-    if (ev.above) {
-      ctx.fillText(ev.label, ev.x, lineY - 18);
-      ctx.font = '10px serif';
-      ctx.fillStyle = '#555';
-      ctx.fillText(ev.sub, ev.x, lineY - 7);
-    } else {
-      ctx.fillText(ev.label, ev.x, lineY + 22);
-      ctx.font = '10px serif';
-      ctx.fillStyle = isDeadline ? '#c33' : '#555';
-      ctx.fillText(ev.sub, ev.x, lineY + 33);
-    }
   });
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('U.S. government shutdown countdown, Dec. 2026. Spending expires Dec. 12 at midnight.', 25, H - 5);
+  text("Places named in the warning, December 7, 2026.", 10, rows.length * 26 + 30, '11px serif', '#666');
 })();
 </script>
 
-<h2>Congressional dynamics</h2>
+<h2>The funding fight</h2>
 
-<p>Congressional leaders from both parties were in negotiations over a continuing resolution that would extend government funding through early next year. The House and Senate have disagreed on topline spending levels and on whether to include emergency supplemental funds for Ukraine. Trump's threat introduced new pressure but also complicated Republican leaders' ability to manage their own caucus, since some House conservatives oppose any Ukraine aid on principle and others object to the threat itself as an overreach.</p>
+<p>The current funding deadline is Friday, December 11. House Appropriations Committee Chairman Tom Cole said he would introduce a stopgap bill that would extend most government spending through March 19.</p>
 
-<p>The House passed a stopgap spending bill on Tuesday. The Senate was pursuing a different approach. It was not clear as of Monday evening whether the two chambers would reach agreement before Friday's midnight deadline. Senate Majority Leader said he expected a resolution but declined to guarantee it.</p>
+<p>House and Senate leaders remained at odds over what to add to any short-term bill. A stopgap would not settle full-year spending. It would move the next deadline to March.</p>
 
-<canvas id="ukraine-aid" width="500" height="260" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="deadline" width="620" height="140" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  const canvas = document.getElementById('ukraine-aid');
-  const rc = rough.canvas(canvas);
-  const ctx = canvas.getContext('2d');
-  const W = 500, H = 260;
-  const pad = { top: 30, right: 30, bottom: 65, left: 50 };
-  const plotW = W - pad.left - pad.right;
-  const plotH = H - pad.top - pad.bottom;
-  const baseY = H - pad.bottom;
-  const maxVal = 26;
-
-  const bars = [
-    { label: 'FY2022', val: 14, hi: false },
-    { label: 'FY2023', val: 24, hi: false },
-    { label: 'FY2024', val: 22, hi: false },
-    { label: 'FY2025', val: 18, hi: false },
-    { label: 'FY2026\n(est.)', val: 12, hi: true },
-  ];
-
-  const n = bars.length;
-  const barW = 55, gap = 22;
-  const totalW = n * barW + (n - 1) * gap;
-  const startX = pad.left + (plotW - totalW) / 2;
-
-  // Grid lines
-  [5, 10, 15, 20, 25].forEach(v => {
-    const y = baseY - (v / maxVal) * plotH;
-    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
-    ctx.font = '10px serif';
-    ctx.fillStyle = '#666';
-    ctx.textAlign = 'right';
-    ctx.fillText('$' + v + 'B', pad.left - 5, y + 4);
+  const c = document.getElementById('deadline');
+  const rc = rough.canvas(c);
+  const ctx = c.getContext('2d');
+  function text(s, x, y, font, color, align) {
+    ctx.font = font || '11px serif';
+    ctx.fillStyle = color || '#333';
+    ctx.textAlign = align || 'left';
+    ctx.fillText(s, x, y);
+  }
+  const events = [[90, "Dec 7", "Trump issues warning", false], [300, "Dec 11", "Funding deadline", true], [520, "Mar 19, 2027", "Proposed stopgap end", false]];
+  rc.line(30, 60, 590, 60, { stroke: '#333', roughness: 0.5 });
+  events.forEach((e, n) => {
+    const [x, date, label, focal] = e;
+    const above = n % 2 === 0;
+    rc.circle(x, 60, focal ? 13 : 8, { fill: focal ? 'rgba(0,0,0,0.8)' : 'rgba(0,0,0,0.4)', fillStyle: 'solid', stroke: '#333', roughness: 0.5 });
+    text(date, x, above ? 27 : 82, 'bold 11px serif', '#333', 'center');
+    text(label, x, above ? 42 : 97, '11px serif', '#333', 'center');
   });
-
-  // Axes
-  rc.line(pad.left, pad.top, pad.left, baseY, { stroke: '#333', roughness: 0.5 });
-  rc.line(pad.left, baseY, W - pad.right, baseY, { stroke: '#333', roughness: 0.5 });
-
-  bars.forEach((b, i) => {
-    const x = startX + i * (barW + gap);
-    const bh = (b.val / maxVal) * plotH;
-    const y = baseY - bh;
-    rc.rectangle(x, y, barW, bh, {
-      fill: b.hi ? '#c33' : 'rgba(0,0,0,0.2)',
-      fillStyle: 'solid',
-      stroke: b.hi ? '#a00' : '#555',
-      roughness: 0.6,
-    });
-
-    // Value above bar
-    ctx.font = '11px serif';
-    ctx.fillStyle = b.hi ? '#c33' : '#333';
-    ctx.textAlign = 'center';
-    ctx.fillText('$' + b.val + 'B', x + barW / 2, y - 5);
-
-    // X label below axis
-    const lines = b.label.split('\n');
-    lines.forEach((line, li) => {
-      ctx.font = '10px serif';
-      ctx.fillStyle = '#444';
-      ctx.textAlign = 'center';
-      ctx.fillText(line, x + barW / 2, baseY + 14 + li * 13);
-    });
-  });
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('U.S. military assistance to Ukraine by fiscal year, approx. ($bn).', pad.left, H - 5);
+  text("Key dates. Spacing is not to scale.", 30, 128, '11px serif', '#666');
 })();
 </script>
 
-<h2>Legal and constitutional limits</h2>
-
-<p>It is not clear whether Trump could legally withhold Ukraine aid without congressional action. Congress holds the constitutional authority over federal appropriations. Aid that has already been appropriated and obligated to contracts or transfers cannot legally be unilaterally suspended by the executive branch under the Impoundment Control Act of 1974. Legal scholars said a prolonged shutdown could create ambiguity about which funds the executive branch could withhold pending new appropriations, but that this would almost certainly be challenged in court.</p>
-
-<p>The Pentagon has not issued any public order to pause Ukraine aid as of Monday. Active advisory missions in Ukraine and logistics pipelines operating through Poland and Germany continued without interruption. Trump's public statements stopped short of a formal directive. See also: <a href="../2026-12-09/house-stopgap.html">Dec 9: House passes stopgap bill 344 to 74</a>.</p>
+<p>Follow-up from the next day: <a href="../2026-12-09/house-stopgap.html">House passes stopgap 344 to 74</a>.</p>
 
 <p><a href="https://apnews.com/hub/donald-trump" target="_blank">AP News: Trump coverage</a></p>
 

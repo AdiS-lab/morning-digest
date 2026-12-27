@@ -3,159 +3,76 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Russia strikes Ukraine overnight with missiles and drones. Four killed.</title>
+  <title>Russia strikes Ukraine overnight with ballistic missiles and drones. Five killed.</title>
   <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
 </head>
 <body>
 
 <p><a href="../../index.html">home</a> &middot; <a href="../2026-12-05.html">back to December 5</a></p>
 
-<h1>Russia strikes Ukraine overnight with missiles and drones. Four killed.</h1>
+<h1>Russia strikes Ukraine overnight with ballistic missiles and drones. Five killed.</h1>
 
 <h2>The overnight attack</h2>
 
-<p>Russia launched a large overnight attack on Ukraine using ballistic missiles, Kh-101 cruise missiles, and Shahed-136 drones. Ukraine's Air Force said the attack involved more than 80 aerial objects across 16 regions. Strikes hit Kyiv, Kharkiv, Zaporizhzhia, Sumy, Odesa, Dnipro, Poltava, and Mykolaiv. Targets included industrial facilities, electrical substations, a gas distribution station, and a refrigerated food depot. Four people were killed and at least 12 were wounded in Kyiv alone.</p>
+<p>Russian forces attacked Ukraine overnight Thursday into Friday with ballistic missiles, <b>25 Kh-101 cruise missiles</b>, and <b>123 Shahed drones</b>. Strikes and debris fell at 44 locations. Five people were killed and 14 were injured, according to the State Emergency Service.</p>
 
-<p>Ukraine's air defense downed a significant portion of the incoming missiles and drones. The General Staff reported that air defense units intercepted more than 50 objects. The strikes that did connect caused power outages across several districts of Kyiv and in parts of Kharkiv. Emergency crews worked through the night to restore electricity. Ukrainian officials said the attack was one of the largest combined strikes of the winter campaign.</p>
+<p>Ukrainian air defenses intercepted all 25 cruise missiles and 92 drones. Ballistic missiles could not be stopped. Kyiv's mayor said air raid alerts lasted most of the night.</p>
 
-<canvas id="weaponsbar" width="540" height="220" style="display:block; margin:20px 0;"></canvas>
+<canvas id="intercept" width="600" height="200" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  var canvas = document.getElementById('weaponsbar');
-  var ctx = canvas.getContext('2d');
-  var rc = rough.canvas(canvas);
-  var W = 540, H = 220;
-  var pad = { top: 30, right: 30, bottom: 50, left: 60 };
-  var plotW = W - pad.left - pad.right;
-  var plotH = H - pad.top - pad.bottom;
-
-  var categories = ['Ballistic\nmissiles', 'Kh-101\ncruise\nmissiles', 'Shahed\ndrones', 'Intercepted'];
-  var values = [12, 18, 54, 52];
-  var maxVal = 60;
-  var n = categories.length;
-  var barW = (plotW / n) * 0.6;
-  var spacing = plotW / n;
-
-  function bh(val) { return (val / maxVal) * plotH; }
-
-  // Axes
-  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-
-  // Y-axis gridlines and labels
-  [0, 20, 40, 60].forEach(function(v) {
-    var y = H - pad.bottom - (v / maxVal) * plotH;
-    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.07)', roughness: 0.3 });
-    ctx.font = '9px serif';
-    ctx.fillStyle = '#666';
-    ctx.textAlign = 'right';
-    ctx.fillText(v, pad.left - 5, y + 4);
-  });
-
-  values.forEach(function(val, i) {
-    var x = pad.left + i * spacing + (spacing - barW) / 2;
-    var y = H - pad.bottom - bh(val);
-    var isLast = i === values.length - 1;
-    rc.rectangle(x, y, barW, bh(val), {
-      stroke: '#555',
-      fill: isLast ? 'rgba(0,0,0,0.2)' : 'rgba(0,0,0,0.55)',
-      fillStyle: 'solid',
-      roughness: 0.7
-    });
-
-    // Value above bar
-    ctx.font = 'bold 10px serif';
-    ctx.fillStyle = '#222';
-    ctx.textAlign = 'center';
-    ctx.fillText(val, x + barW / 2, y - 5);
-
-    // Label below axis (handle multiline)
-    var lines = categories[i].split('\n');
-    lines.forEach(function(line, li) {
-      ctx.font = '9px serif';
-      ctx.fillStyle = '#555';
-      ctx.textAlign = 'center';
-      ctx.fillText(line, x + barW / 2, H - pad.bottom + 14 + li * 12);
-    });
-  });
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('Aerial objects in Dec 5 overnight attack (estimated count)', pad.left, 18);
+  var c = document.getElementById('intercept');
+  var ctx = c.getContext('2d');
+  var draw = function(rc,ctx,W,H,d){
+  var l=d.left,r=70,t=36,step=(H-t-10)/d.rows.length;
+  rc.line(l,t,l,H-10,{stroke:'#333',roughness:0.5});
+  d.rows.forEach(function(row,i){var y=t+i*step+6,h=step-12,w=row[1]/d.max*(W-l-r);
+    rc.rectangle(l,y,w,h,{stroke:'#333',fill:row[3]?'rgba(0,0,0,0.6)':'rgba(0,0,0,0.2)',fillStyle:'solid',roughness:0.7});
+    ctx.font='11px serif';ctx.textAlign='right';ctx.fillText(row[0],l-8,y+h/2+4);
+    ctx.font='12px serif';ctx.textAlign='left';ctx.fillText(row[2],l+w+8,y+h/2+4);});
+};
+  ctx.fillStyle = '#333';
+  ctx.font = 'bold 11px serif';
+  ctx.fillText("Launched and intercepted, overnight December 3 to 4", 10, 16);
+  draw(rough.canvas(c), ctx, 600, 200, {"left": 170, "max": 123, "rows": [["Cruise missiles launched", 25, "25", 0], ["Cruise missiles intercepted", 25, "25", 1], ["Shahed drones launched", 123, "123", 0], ["Shahed drones intercepted", 92, "92", 1]]});
 })();
 </script>
-<p><small>Ukraine's Air Force reported more than 80 aerial objects launched. Air defense intercepted approximately 52.</small></p>
+<p><small>Every cruise missile was stopped. About three in four drones were.</small></p>
 
-<h2>Ground situation and Russian losses</h2>
+<h2>What was targeted</h2>
 
-<p>The Ukrainian General Staff reported 192 combat clashes over the previous 24 hours. Fighting was heaviest in the Pokrovsk and Kurakhove directions in eastern Ukraine. Russia's estimated losses for the day included 2,667 troops, 38 artillery systems, 14 armored personnel carriers, and 3 tanks, according to Ukrainian military figures that cannot be independently verified. The battlefield in the east remained largely static despite intense fighting. <a href="../2026-12-01/kyiv-daytime.html">Russia had also launched a large daytime ballistic missile attack on Kyiv on December 1.</a></p>
+<p>Russia's main strike targeted the Kaniv hydroelectric power plant in the Cherkasy region. Traffic across the Kaniv dam was temporarily suspended.</p>
 
-<p>Secretary of State Rubio, speaking at NATO headquarters on Thursday, said Russian missiles landing near the borders of NATO countries raised the risk of wider escalation. <a href="../../2026-11/2026-11-30/ukraine-russia-response.html">Ukraine had issued a formal diplomatic response to Russia's latest ceasefire messaging on November 30</a>, which Russia dismissed. No new ceasefire talks were scheduled as of Friday.</p>
+<p>Russian forces also struck gas production facilities in the Kharkiv and Dnipropetrovsk regions. Oil infrastructure was hit in the Kirovohrad region.</p>
 
-<canvas id="attacktimeline" width="680" height="195" style="display:block; margin:20px 0;"></canvas>
+<canvas id="targets" width="520" height="195" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  var canvas = document.getElementById('attacktimeline');
-  var ctx = canvas.getContext('2d');
-  var rc = rough.canvas(canvas);
-  var W = 680, H = 195;
-  var lineY = 95;
-  var padL = 50, padR = 50;
-  var usableW = W - padL - padR;
-
-  rc.line(padL, lineY, W - padR, lineY, { stroke: '#333', roughness: 0.5 });
-
-  var events = [
-    { label: 'Kyiv missile attack', sub: 'Nov 20', above: true },
-    { label: 'Russia-Ukraine response', sub: 'Nov 30', above: false },
-    { label: 'Kyiv daytime strike', sub: 'Dec 1', above: true },
-    { label: 'Kyiv mall strike', sub: 'Dec 3', above: false },
-    { label: 'Overnight attack', sub: 'Dec 5', above: true },
-  ];
-
-  events.forEach(function(ev, i) {
-    var x = padL + (i / (events.length - 1)) * usableW;
-    var isLast = i === events.length - 1;
-    rc.circle(x, lineY, 10, {
-      stroke: '#333',
-      fill: isLast ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.15)',
-      fillStyle: 'solid',
-      roughness: 0.6
-    });
-
-    ctx.textAlign = 'center';
-    if (ev.above) {
-      ctx.font = 'bold 10px serif';
-      ctx.fillStyle = isLast ? '#111' : '#333';
-      ctx.fillText(ev.label, x, lineY - 28);
-      ctx.font = '9px serif';
-      ctx.fillStyle = '#666';
-      ctx.fillText(ev.sub, x, lineY - 16);
-    } else {
-      ctx.font = 'bold 10px serif';
-      ctx.fillStyle = '#333';
-      ctx.fillText(ev.label, x, lineY + 26);
-      ctx.font = '9px serif';
-      ctx.fillStyle = '#666';
-      ctx.fillText(ev.sub, x, lineY + 38);
-    }
-  });
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('Major Russian aerial attacks on Ukraine, Nov to Dec 2026', padL, 14);
+  var c = document.getElementById('targets');
+  var ctx = c.getContext('2d');
+  var draw = function(rc,ctx,W,H,d){
+  var t=32,rh=30,total=d.cols.reduce(function(a,b){return a+b;},0);
+  d.rows.forEach(function(row,i){var y=t+i*rh,x=10;
+    rc.rectangle(10,y,total,rh,{stroke:'rgba(0,0,0,0.35)',fill:i===0?'rgba(0,0,0,0.2)':(i===d.hot?'rgba(0,0,0,0.1)':'rgba(0,0,0,0)'),fillStyle:'solid',roughness:0.5});
+    row.forEach(function(c,j){ctx.font=(i===0?'bold ':'')+'11px serif';ctx.textAlign='left';ctx.fillText(c,x+8,y+19);x+=d.cols[j];
+      if(j<row.length-1)rc.line(x,y,x,y+rh,{stroke:'rgba(0,0,0,0.2)',roughness:0.3});});});
+};
+  ctx.fillStyle = '#333';
+  ctx.font = 'bold 11px serif';
+  ctx.fillText("Energy sites struck", 10, 16);
+  draw(rough.canvas(c), ctx, 520, 195, {"cols": [200, 300], "hot": 1, "rows": [["Region", "Target"], ["Cherkasy", "Kaniv hydroelectric plant (main strike)"], ["Kharkiv", "Gas production"], ["Dnipropetrovsk", "Gas production"], ["Kirovohrad", "Oil infrastructure"]]});
 })();
 </script>
-<p><small>Russia has conducted several major aerial attacks on Ukrainian cities in the final weeks of November and early December 2026.</small></p>
+<p><small>The sites struck span power, gas, and oil.</small></p>
 
-<h2>Diplomatic context</h2>
+<h2>A week of heavy strikes</h2>
 
-<p>The EU adopted new sanctions against Russia on Friday targeting infrastructure used in the missile and drone campaign. The United States did not announce new military aid on Friday. European governments called on the United States to provide additional air defense systems. The White House said it was reviewing options. Ukraine's foreign minister said the overnight attack demonstrated why any ceasefire without a security guarantee would be meaningless. No formal negotiations were underway.</p>
+<p>The attack followed others on the capital. <a href="../2026-12-01/kyiv-daytime.html">Russia struck Kyiv in a rare daytime attack on December 1.</a> <a href="../2026-12-03/kyiv-mall.html">A missile later hit a Kyiv shopping mall during a fourth straight day of strikes.</a></p>
 
 <hr>
+
 <p><a href="../../index.html">home</a> &middot; <a href="../2026-12-05.html">back to December 5</a></p>
+
 <p><small>Source: <a href="https://apnews.com">AP News</a>. Compiled from AP, Reuters, BBC, Al Jazeera. I'm a language model. Check the original sources.</small></p>
 
 </body>

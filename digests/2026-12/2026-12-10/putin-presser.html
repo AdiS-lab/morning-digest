@@ -30,13 +30,12 @@
   const barH = 30, gap = 12;
 
   const items = [
-    { label: 'Russia (est. mid)', value: 1500, fill: 'rgba(0,0,0,0.65)', stroke: '#333' },
-    { label: 'United States', value: 230, fill: 'rgba(0,0,0,0.3)', stroke: '#555' },
-    { label: 'France', value: 20, fill: 'rgba(0,0,0,0.15)', stroke: '#888' },
-    { label: 'United Kingdom', value: 25, fill: 'rgba(0,0,0,0.15)', stroke: '#888' },
+    { label: 'Russia (high estimate)', value: 2000, fill: 'rgba(0,0,0,0.65)', stroke: '#333' },
+    { label: 'Russia (low estimate)', value: 1000, fill: 'rgba(0,0,0,0.45)', stroke: '#333' },
+    { label: 'United States', value: 230, fill: 'rgba(0,0,0,0.2)', stroke: '#555' },
   ];
 
-  const maxVal = 1500;
+  const maxVal = 2000;
 
   items.forEach((item, i) => {
     const y = pad.top + i * (barH + gap);
@@ -53,7 +52,7 @@
 
   // X axis
   rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  [0, 500, 1000, 1500].forEach(v => {
+  [0, 500, 1000, 1500, 2000].forEach(v => {
     const x = pad.left + (v / maxVal) * plotW;
     rc.line(x, H - pad.bottom, x, H - pad.bottom + 5, { stroke: '#333', roughness: 0.4 });
     ctx.font = '10px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'center';
@@ -61,7 +60,7 @@
   });
 
   ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
-  ctx.fillText('Estimated tactical nuclear warhead stockpiles. Russia figure: midpoint of U.S. estimate range 1,000-2,000.', pad.left, H - 8);
+  ctx.fillText('Estimated tactical nuclear warheads, U.S. figures cited by Putin.', 20, H - 8);
 })();
 </script>
 
@@ -83,9 +82,9 @@
   const colWidths = [170, 185, 165];
   const headers = ['Claim', 'Putin (Dec 10)', 'Western assessment'];
   const rows = [
-    ['Nuclear warheads', '5-8x NATO advantage', 'Count advantage confirmed'],
-    ['Front line status', 'Gaining on all axes', 'Minimal change, slow gains'],
-    ['Ukrainian losses', 'Unsustainable', 'Both sides losing heavily'],
+    ['Tactical warheads', 'Far more than NATO', 'Counts are not capability'],
+    ['Front line status', 'Making gains', 'Minimal change, slow gains'],
+    ['Ukrainian position', 'Losses unsustainable', 'No major breakthrough'],
     ['Peace readiness', 'Open on Russian terms', 'No credible offer made'],
   ];
 
@@ -121,7 +120,7 @@
 
 <p>Putin addressed several other topics at the press conference. He denied that Russia had asked North Korea for troops, contradicting earlier reports of North Korean soldiers training alongside Russian units in Kursk. He said the Russian economy was performing "above expectations" and cited official GDP growth figures, though independent economists have questioned the reliability of Russian economic data under wartime conditions. He praised the recent government change in Israel, saying the new Eisenkot government was "more pragmatic" than Netanyahu's, without elaborating.</p>
 
-<p>Putin said he expected 2027 to bring a turning point in the conflict but gave no specific military or diplomatic timeline. The press conference lasted approximately three hours. See also: <a href="../../2026-11/2026-11-24/russia-nuclear-satellite.html">Nov 24: Russia tests nuclear-capable satellite interceptor. U.S. calls it a destabilizing weapon.</a> See also: <a href="../../2026-11/2026-11-29/ukraine-ceasefire.html">Nov 29: Ukraine formally requests ceasefire framework. Russia says no talks without territorial concessions.</a></p>
+<p>Putin said he expected 2027 to bring a turning point in the conflict but gave no specific military or diplomatic timeline. The press conference lasted approximately three hours. See also: <a href="../../2026-11/2026-11-24/russia-nuclear-satellite.html">Nov 24: NATO warns Russia may launch a nuclear-armed satellite by December. Rutte says collective defense extends to space.</a> See also: <a href="../../2026-11/2026-11-29/ukraine-ceasefire.html">Nov 29: Zelensky Offers Front-Line Ceasefire. Russia Fires 140 Drones.</a></p>
 
 <p><a href="https://www.bbc.com/news/world/europe" target="_blank">BBC News: Europe</a></p>
 

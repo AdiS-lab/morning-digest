@@ -12,6 +12,310 @@
   ],
   "digests": [
     {
+      "date": "2026-12-27",
+      "file": "2026-12/2026-12-27.html",
+      "summary": "Serbia votes for a new president. Ukraine says it hit a Russian missile parts plant with its own missiles. Israel bombs eastern Lebanon. A tanker is hit off Saudi Arabia. U.S. lawmakers warn against military action in Cuba.",
+      "stories": [
+        {
+          "headline": "Serbia votes for president after deadly factory blasts.",
+          "file": "2026-12/2026-12-27/serbia-presidential-vote.html",
+          "tags": [
+            "serbia",
+            "elections",
+            "europe",
+            "russia"
+          ]
+        },
+        {
+          "headline": "Ukraine says it hit a Russian missile parts plant with its own missiles.",
+          "file": "2026-12/2026-12-27/ukraine-bryansk-strike.html",
+          "tags": [
+            "russia",
+            "ukraine",
+            "kyiv",
+            "missiles"
+          ]
+        },
+        {
+          "headline": "Israel bombs eastern Lebanon.",
+          "file": "2026-12/2026-12-27/bekaa-strikes.html",
+          "tags": [
+            "israel",
+            "hezbollah",
+            "lebanon"
+          ]
+        },
+        {
+          "headline": "Tanker hit off Saudi Arabia. Houthis strike Jeddah power station.",
+          "file": "2026-12/2026-12-27/saudi-tanker-jeddah.html",
+          "tags": [
+            "saudi",
+            "houthi",
+            "iran",
+            "hormuz",
+            "shipping"
+          ]
+        },
+        {
+          "headline": "U.S. lawmakers warn against military action in Cuba.",
+          "file": "2026-12/2026-12-27/cuba-buildup.html",
+          "tags": [
+            "us-politics",
+            "cuba",
+            "military",
+            "congress"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "file": "2026-12/2026-12-26.html",
+      "summary": "Russia strikes Kyiv after the Christmas ceasefire ends. Israel kills a Hezbollah commander near Beirut. A protest against the Eisenkot government turns violent in Tel Aviv. Houthi missile debris kills two women in Riyadh. Iran says more tankers hit mines near Hormuz.",
+      "stories": [
+        {
+          "headline": "Russia strikes Kyiv after Christmas ceasefire ends.",
+          "file": "2026-12/2026-12-26/ukraine-strikes-resume.html",
+          "tags": [
+            "russia",
+            "ukraine",
+            "kyiv",
+            "ceasefire",
+            "energy"
+          ]
+        },
+        {
+          "headline": "Israel kills Hezbollah commander near Beirut.",
+          "file": "2026-12/2026-12-26/beirut-strike.html",
+          "tags": [
+            "israel",
+            "hezbollah",
+            "lebanon",
+            "eisenkot"
+          ]
+        },
+        {
+          "headline": "Protest against Eisenkot government turns violent in Tel Aviv.",
+          "file": "2026-12/2026-12-26/tel-aviv-riots.html",
+          "tags": [
+            "israel",
+            "eisenkot",
+            "netanyahu",
+            "protests"
+          ]
+        },
+        {
+          "headline": "Houthi missile debris kills two women in Riyadh.",
+          "file": "2026-12/2026-12-26/riyadh-missile-debris.html",
+          "tags": [
+            "yemen",
+            "houthis",
+            "saudi-arabia",
+            "iran"
+          ]
+        },
+        {
+          "headline": "Iran says more tankers hit mines near Hormuz.",
+          "file": "2026-12/2026-12-26/hormuz-mine-claims.html",
+          "tags": [
+            "iran",
+            "hormuz",
+            "shipping",
+            "mines",
+            "oil"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "file": "2026-12/2026-12-25.html",
+      "summary": "The Christmas ceasefire in Ukraine nears its end with accusations of violations and no extension. Two Indian sailors are missing after a tanker attack off Oman. An air strike hits a fuel vessel at Yemen's Ras Isa port. Pope Leo XIV calls for an awakening of conscience. Trump says a decision on Cuba could come within weeks.",
+      "stories": [
+        {
+          "headline": "Christmas ceasefire nears end with no extension.",
+          "file": "2026-12/2026-12-25/ukraine-ceasefire-ends.html",
+          "tags": [
+            "russia",
+            "ukraine",
+            "ceasefire",
+            "zelensky",
+            "putin"
+          ]
+        },
+        {
+          "headline": "Two Indian sailors missing after tanker attack off Oman.",
+          "file": "2026-12/2026-12-25/oman-tanker-attack.html",
+          "tags": [
+            "iran",
+            "hormuz",
+            "oman",
+            "india",
+            "shipping"
+          ]
+        },
+        {
+          "headline": "Air strike hits fuel vessel at Yemen's Ras Isa port.",
+          "file": "2026-12/2026-12-25/ras-isa-strike.html",
+          "tags": [
+            "yemen",
+            "houthis",
+            "saudi",
+            "middle-east",
+            "shipping"
+          ]
+        },
+        {
+          "headline": "Pope calls for an awakening of conscience.",
+          "file": "2026-12/2026-12-25/pope-christmas-message.html",
+          "tags": [
+            "pope",
+            "vatican",
+            "religion",
+            "technology"
+          ]
+        },
+        {
+          "headline": "Trump says Cuba decision could come within weeks.",
+          "file": "2026-12/2026-12-25/cuba-decision.html",
+          "tags": [
+            "cuba",
+            "trump",
+            "military",
+            "latin-america"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "file": "2026-12/2026-12-24.html",
+      "summary": "A US-brokered Christmas ceasefire largely holds in Ukraine as both sides allege violations. Floods in Kinshasa kill at least 115. Trump warns Iran, and Bessent calls Iran's tanker mine claims a lie. Trump indicates he will sign a chip export bill. The Saudi-led coalition shoots down a Houthi ballistic missile.",
+      "stories": [
+        {
+          "headline": "Christmas ceasefire largely holds in Ukraine.",
+          "file": "2026-12/2026-12-24/ukraine-ceasefire-holds.html",
+          "tags": [
+            "russia",
+            "ukraine",
+            "ceasefire",
+            "zelensky",
+            "putin"
+          ]
+        },
+        {
+          "headline": "Kinshasa floods kill more than 100.",
+          "file": "2026-12/2026-12-24/kinshasa-floods.html",
+          "tags": [
+            "congo",
+            "africa",
+            "floods",
+            "climate",
+            "disaster"
+          ]
+        },
+        {
+          "headline": "Trump warns Iran. US calls mine claims a lie.",
+          "file": "2026-12/2026-12-24/trump-iran-warning.html",
+          "tags": [
+            "iran",
+            "trump",
+            "hormuz",
+            "shipping",
+            "middle-east"
+          ]
+        },
+        {
+          "headline": "Trump indicates he will sign chip export bill.",
+          "file": "2026-12/2026-12-24/chip-bill-signal.html",
+          "tags": [
+            "us-politics",
+            "trump",
+            "china",
+            "chips",
+            "export-controls",
+            "trade"
+          ]
+        },
+        {
+          "headline": "Saudi coalition shoots down Houthi missile.",
+          "file": "2026-12/2026-12-24/saudi-houthi-missile.html",
+          "tags": [
+            "saudi-arabia",
+            "yemen",
+            "houthis",
+            "missiles",
+            "oil",
+            "middle-east"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "file": "2026-12/2026-12-23.html",
+      "summary": "Russian strikes kill at least 16 in Ukraine hours before the first of three 48-hour Christmas ceasefires. The US and China extend their trade truce to July 10, 2027. Iran says oil tankers hit mines in the Strait of Hormuz, a claim not independently verified. Trump signs a farm bill that delays SNAP cuts for two years. A landslide in southern Peru has killed at least 54.",
+      "stories": [
+        {
+          "headline": "Russian strikes kill at least 16 in Ukraine before Christmas ceasefire.",
+          "file": "2026-12/2026-12-23/ukraine-christmas-strikes.html",
+          "tags": ["russia", "ukraine", "kyiv", "zaporizhzhia", "ceasefire", "trump", "missiles"]
+        },
+        {
+          "headline": "US and China extend trade truce by six months.",
+          "file": "2026-12/2026-12-23/china-trade-truce.html",
+          "tags": ["us-politics", "trump", "china", "trade", "tariffs", "chips", "export-controls"]
+        },
+        {
+          "headline": "Iran says tankers hit mines in Strait of Hormuz.",
+          "file": "2026-12/2026-12-23/hormuz-tankers-mines.html",
+          "tags": ["iran", "hormuz", "shipping", "oil", "mines", "irgc", "iraq"]
+        },
+        {
+          "headline": "Trump signs farm bill. SNAP cuts delayed two years.",
+          "file": "2026-12/2026-12-23/farm-bill-snap.html",
+          "tags": ["us-politics", "trump", "congress", "farm-bill", "snap"]
+        },
+        {
+          "headline": "Peru landslide death toll reaches 54.",
+          "file": "2026-12/2026-12-23/peru-landslide.html",
+          "tags": ["peru", "landslide", "el-nino", "disaster"]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "file": "2026-12/2026-12-22.html",
+      "summary": "Trump says he has no immediate plan for new military action against Iran after his first meeting with Israeli Prime Minister Gadi Eisenkot at Mar-a-Lago. Iran blames the US for a strike in Iraq's Dhi Qar province that killed four, and Kuwait reports a missile and drone attack on Ali Al Salem air base. A bill tightening AI chip exports heads to Trump after a 331-0 House vote. Russian strikes on Zaporizhzhia kill at least seven by some reports, as Ukraine expects 9.8 billion euros from the EU. The EU voices deep concern over reports that Russia's GRU was behind a deadly blast at a Serbian munitions plant.",
+      "stories": [
+        {
+          "headline": "Trump meets Eisenkot at Mar-a-Lago. No immediate plan to strike Iran.",
+          "file": "2026-12/2026-12-22/trump-eisenkot-meeting.html",
+          "tags": ["us-politics", "trump", "israel", "eisenkot", "iran", "diplomacy"]
+        },
+        {
+          "headline": "Iran blames US for strike in Iraq that killed four. Kuwait reports new attack.",
+          "file": "2026-12/2026-12-22/iraq-strike-iran.html",
+          "tags": ["iran", "iraq", "kuwait", "us-military", "irgc", "escalation"]
+        },
+        {
+          "headline": "AI chip export bill heads to Trump. House vote was 331 to 0.",
+          "file": "2026-12/2026-12-22/chip-export-bill.html",
+          "tags": ["ai", "chips", "nvidia", "china", "congress", "export-controls"]
+        },
+        {
+          "headline": "Russian strikes on Zaporizhzhia kill civilians. EU funding expected this week.",
+          "file": "2026-12/2026-12-22/zaporizhzhia-strikes.html",
+          "tags": ["russia", "ukraine", "zaporizhzhia", "eu", "aid"]
+        },
+        {
+          "headline": "EU deeply concerned by reports Russia was behind Serbian arms plant blast.",
+          "file": "2026-12/2026-12-22/serbia-gru.html",
+          "tags": ["serbia", "russia", "gru", "sabotage", "eu", "intelligence"]
+        }
+      ]
+    },
+    {
       "date": "2026-12-21",
       "file": "2026-12/2026-12-21.html",
       "summary": "Iran extends its Hormuz strike corridor to over 500 miles on day 30, hitting a bulk carrier and tanker and claiming four more tanker explosions and two mine strikes, as Iran and Russia discuss joint Gulf security architecture. A drone strike on the Mawasir market in Nyala, South Darfur kills at least 43 civilians including 10 children, with 150+ wounded. The UN Security Council names Catherine Pollard caretaker leader after 11 failed votes to succeed Guterres, whose term ends December 31, making her the first woman to head the UN. Ukraine strikes the Ilsky oil refinery in Russia's Krasnodar region, causing multiple fires. A targeted explosion in a Tehran suburb kills two people.",

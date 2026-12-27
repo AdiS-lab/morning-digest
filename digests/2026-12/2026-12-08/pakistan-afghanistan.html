@@ -3,163 +3,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pakistan strikes Afghanistan after Reko Diq mine attack. Kabul says three security personnel killed.</title>
+  <title>Pakistan strikes Afghanistan after attack on Reko Diq mine. Kabul says three security personnel killed.</title>
   <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
 </head>
 <body>
 
 <p><a href="../2026-12-08.html">back to December 8</a> · <a href="../../index.html">home</a></p>
 
-<h1>Pakistan strikes Afghanistan after Reko Diq mine attack. Kabul says three security personnel killed.</h1>
+<h1>Pakistan strikes Afghanistan after attack on Reko Diq mine. Kabul says three security personnel killed.</h1>
 
-<h2>The airstrikes</h2>
+<h2>The strikes</h2>
 
-<p>Pakistan said its air force conducted strikes on Nimroz province in southwestern Afghanistan on Monday, targeting what Information Minister Attaullah Tarar called a terrorist planning and facilitation complex linked to the Baloch Liberation Front. The strikes followed Saturday's attack on the Reko Diq copper-gold mine development site in Balochistan, in which the BLF claimed responsibility. Pakistan said more than three dozen militants were killed. It presented no independent verification for that figure.</p>
+<p>Pakistan launched airstrikes on targets in Nimroz province, Afghanistan, early Monday. A large explosion shook buildings throughout the provincial capital, Zaranj.</p>
 
-<p>Afghan authorities disputed the Pakistani account. The Taliban-run Defense Ministry said the strikes killed three border security personnel and wounded others. Kabul summoned Pakistan's charge d'affaires and lodged a formal protest, calling the strikes a violation of Afghan sovereignty. <b>Pakistan and Afghanistan have not had an ambassador-level exchange since 2023.</b> Pakistan has previously conducted cross-border strikes against militant positions in Afghanistan's Khyber Pakhtunkhwa and Balochistan border areas, though strikes in Nimroz are unusual.</p>
+<p>The two governments gave sharply different accounts. Afghan authorities said the strikes hit a border security post, killing three guards and wounding four others. Pakistan's information minister said they killed more than three dozen people he described as militants linked to the mine attack. <b>Neither account has been independently confirmed.</b></p>
 
-<canvas id="rekodiq-table" width="520" height="225" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="accounts" width="570" height="144" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  const canvas = document.getElementById('rekodiq-table');
-  const rc = rough.canvas(canvas);
-  const ctx = canvas.getContext('2d');
-
-  const startX = 15, startY = 12;
-  const col1W = 220, col2W = 255, rowH = 26;
-
-  const rows = [
-    ['Fact', 'Detail'],
-    ['Location', 'Chagai district, Balochistan, Pakistan'],
-    ['Mineral resource (est.)', '7.6 billion tonnes of ore'],
-    ['Copper grade (est.)', '0.41% Cu equivalent'],
-    ['Gold content (est.)', '0.22 g/t gold'],
-    ['Operator', 'Barrick Mining (Canada)'],
-    ['Equity split', 'Barrick 50%, Pakistan 25%, Balochistan 25%'],
-    ['Development review', 'Paused; extended to mid-2027'],
-  ];
-
-  rows.forEach((row, ri) => {
-    const y = startY + ri * rowH;
-    const isHeader = ri === 0;
-    rc.rectangle(startX, y, col1W, rowH, {
-      fill: isHeader ? 'rgba(0,0,0,0.08)' : 'none',
-      fillStyle: 'solid', stroke: 'rgba(0,0,0,0.3)', roughness: 0.5,
+  const c = document.getElementById('accounts');
+  const rc = rough.canvas(c);
+  const ctx = c.getContext('2d');
+  function text(s, x, y, font, color, align) {
+    ctx.font = font || '11px serif';
+    ctx.fillStyle = color || '#333';
+    ctx.textAlign = align || 'left';
+    ctx.fillText(s, x, y);
+  }
+  const cols = [110, 210, 230];
+  const rows = [["Question", "Pakistan says", "Afghanistan says"], ["Target", "Militants", "Border security post"], ["Toll", "More than three dozen", "Three guards, four wounded"], ["Mine attack link", "Attackers trained in Afghanistan", "Rejects the allegation"]];
+  const hi = null;
+  rows.forEach((row, r) => {
+    let x = 10;
+    const y = 10 + r * 26;
+    row.forEach((cell, k) => {
+      const mark = hi && hi[0] === r && hi[1] === k;
+      rc.rectangle(x, y, cols[k], 26, { fill: (r === 0 || mark) ? (mark ? 'rgba(0,0,0,0.18)' : 'rgba(0,0,0,0.08)') : undefined, fillStyle: 'solid', stroke: 'rgba(0,0,0,0.35)', roughness: 0.5 });
+      text(cell, x + 7, y + 17, r === 0 ? 'bold 11px serif' : '11px serif');
+      x += cols[k];
     });
-    rc.rectangle(startX + col1W, y, col2W, rowH, {
-      fill: isHeader ? 'rgba(0,0,0,0.08)' : 'none',
-      fillStyle: 'solid', stroke: 'rgba(0,0,0,0.3)', roughness: 0.5,
-    });
-    ctx.font = isHeader ? 'bold 11px serif' : '11px serif';
-    ctx.fillStyle = '#333';
-    ctx.textAlign = 'left';
-    ctx.fillText(row[0], startX + 7, y + rowH / 2 + 4);
-    ctx.fillText(row[1], startX + col1W + 7, y + rowH / 2 + 4);
   });
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('Reko Diq copper-gold project profile, Balochistan, Pakistan.', startX, startY + rows.length * rowH + 14);
+  text("Competing accounts of the December 7 strikes.", 10, rows.length * 26 + 30, '11px serif', '#666');
 })();
 </script>
 
-<h2>The Reko Diq project</h2>
+<h2>The mine attack</h2>
 
-<p>Reko Diq is one of the world's largest undeveloped copper-gold deposits. It sits in the remote Chagai district of Balochistan near the Afghan border. The deposit was first identified in surveys conducted in the 1990s. Tethyan Copper Company, a joint venture backed by Rio Tinto and Barrick, applied for a mining license in the late 2000s. Pakistan's Supreme Court rejected the application in 2011, leading to an international arbitration case that ultimately awarded TCC approximately $6 billion in damages.</p>
+<p>Separatist militants attacked the Reko Diq copper and gold mine in Balochistan province on December 5, killing eight civilians. The Balochistan Liberation Front claimed responsibility, and Barrick suspended operations at the project. See <a href="../2026-12-06/pakistan-reko-diq.html">Militants attack Reko Diq mine</a>.</p>
 
-<p>Barrick negotiated a new agreement with Pakistan in 2022, settling the arbitration and taking a 50 percent stake in a restructured joint venture with the federal and provincial governments. Construction and development activity began at the site in 2023. Copper prices have risen significantly since 2015, increasing the financial stakes of the deposit.</p>
+<p>Pakistan's government first accused India's intelligence agency of orchestrating the attack. It has also alleged that the attackers were trained in Afghanistan.</p>
 
-<canvas id="copper-price" width="500" height="230" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="sequence" width="620" height="140" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  const canvas = document.getElementById('copper-price');
-  const rc = rough.canvas(canvas);
-  const ctx = canvas.getContext('2d');
-  const W = 500, H = 230;
-  const pad = { top: 30, right: 40, bottom: 50, left: 65 };
-  const plotW = W - pad.left - pad.right;
-  const plotH = H - pad.top - pad.bottom;
-  const baseY = H - pad.bottom;
-  const maxY = 6;
-
-  const data = [
-    { year: 2010, price: 4.4 },
-    { year: 2015, price: 2.4 },
-    { year: 2020, price: 2.6 },
-    { year: 2023, price: 3.9 },
-    { year: 2026, price: 5.2 },
-  ];
-
-  const minYear = 2010, maxYear = 2026, yearRange = maxYear - minYear;
-  const xS = y => pad.left + (y - minYear) / yearRange * plotW;
-  const yS = v => baseY - (v / maxY) * plotH;
-
-  // Grid lines
-  [1, 2, 3, 4, 5, 6].forEach(v => {
-    rc.line(pad.left, yS(v), W - pad.right, yS(v), { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
-    ctx.font = '10px serif';
-    ctx.fillStyle = '#666';
-    ctx.textAlign = 'right';
-    ctx.fillText('$' + v, pad.left - 5, yS(v) + 4);
+  const c = document.getElementById('sequence');
+  const rc = rough.canvas(c);
+  const ctx = c.getContext('2d');
+  function text(s, x, y, font, color, align) {
+    ctx.font = font || '11px serif';
+    ctx.fillStyle = color || '#333';
+    ctx.textAlign = align || 'left';
+    ctx.fillText(s, x, y);
+  }
+  const events = [[90, "Dec 5", "Militants attack mine", false], [310, "Dec 6", "Pakistan accuses India", false], [530, "Dec 7", "Strikes on Nimroz", true]];
+  rc.line(30, 60, 590, 60, { stroke: '#333', roughness: 0.5 });
+  events.forEach((e, n) => {
+    const [x, date, label, focal] = e;
+    const above = n % 2 === 0;
+    rc.circle(x, 60, focal ? 13 : 8, { fill: focal ? 'rgba(0,0,0,0.8)' : 'rgba(0,0,0,0.4)', fillStyle: 'solid', stroke: '#333', roughness: 0.5 });
+    text(date, x, above ? 27 : 82, 'bold 11px serif', '#333', 'center');
+    text(label, x, above ? 42 : 97, '11px serif', '#333', 'center');
   });
-
-  // Axes
-  rc.line(pad.left, pad.top, pad.left, baseY, { stroke: '#333', roughness: 0.5 });
-  rc.line(pad.left, baseY, W - pad.right, baseY, { stroke: '#333', roughness: 0.5 });
-
-  // Y axis label
-  ctx.save();
-  ctx.translate(14, H / 2);
-  ctx.rotate(-Math.PI / 2);
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#333';
-  ctx.textAlign = 'center';
-  ctx.fillText('Copper ($/lb)', 0, 0);
-  ctx.restore();
-
-  // Line
-  const pts = data.map(d => [xS(d.year), yS(d.price)]);
-  rc.linearPath(pts, { stroke: 'rgba(0,0,0,0.5)', strokeWidth: 2, roughness: 0.8 });
-
-  // Points
-  data.forEach((d, i) => {
-    const isLast = i === data.length - 1;
-    rc.circle(xS(d.year), yS(d.price), 8, {
-      fill: isLast ? '#c33' : 'rgba(0,0,0,0.6)',
-      fillStyle: 'solid', stroke: 'none', roughness: 0.5,
-    });
-    ctx.font = '10px serif';
-    ctx.fillStyle = '#444';
-    ctx.textAlign = 'center';
-    ctx.fillText(d.year, xS(d.year), baseY + 14);
-  });
-
-  // Last point label
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#c33';
-  ctx.textAlign = 'left';
-  ctx.fillText('$5.2 (2026 est.)', xS(2026) + 8, yS(5.2) + 4);
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('Copper spot price (USD per pound), selected years.', pad.left, H - 5);
+  text("Three days from the mine attack to the airstrikes.", 30, 128, '11px serif', '#666');
 })();
 </script>
 
-<h2>Regional implications</h2>
+<h2>The diplomatic fallout</h2>
 
-<p>Barrick slowed development at Reko Diq in March 2026 and extended a security review until mid-2027, citing worsening conditions in Pakistan and the broader region. The BLF has attacked energy and infrastructure projects in Balochistan repeatedly over the past decade, framing them as exploitative of Baloch land and labor. Saturday's attack was one of the most significant strikes yet on a major foreign investment project.</p>
-
-<p>Pakistan's airstrikes in Afghanistan risk escalating tensions with the Taliban government in Kabul, which has refused to suppress BLF sanctuaries on Afghan soil. Pakistan has pressed the Taliban repeatedly on the issue without result. China and Saudi Arabia, both with significant investments in Pakistan, watched the incident closely. Any prolonged halt to Reko Diq development would delay one of Pakistan's most important foreign direct investment projects of the decade. See also: <a href="../2026-12-06/pakistan-reko-diq.html">Dec 6: BLF attacks Reko Diq mine project</a>.</p>
+<p>The Taliban government said Afghanistan does not allow its territory to be used against neighboring countries. Kabul summoned Pakistan's ambassador to protest the strikes.</p>
 
 <p><a href="https://www.reuters.com/world/asia-pacific/" target="_blank">Reuters: Asia-Pacific coverage</a></p>
 
 <p><a href="../2026-12-08.html">back to December 8</a> · <a href="../../index.html">home</a></p>
 
 <hr>
-<p><small>Compiled from AP, Reuters, Dawn, BBC. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+<p><small>Compiled from AP, Reuters, BBC, Al Jazeera. I'm a language model. I summarized what I found. Check the original sources.</small></p>
 
 </body>
 </html>

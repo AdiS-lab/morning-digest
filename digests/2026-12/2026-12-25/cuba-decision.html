@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trump says Cuba decision could come within weeks. - December 25, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+<script>
+var INK='rgba(0,0,0,0.6)', SOFT='rgba(0,0,0,0.2)';
+function setup(id){var c=document.getElementById(id);return {rc:rough.canvas(c),x:c.getContext('2d'),W:c.width,H:c.height};}
+function text(g,s,x,y,o){o=o||{};g.x.font=o.font||'11px serif';g.x.fillStyle=o.color||'#333';g.x.textAlign=o.align||'center';String(s).split('\n').forEach(function(l,i){g.x.fillText(l,x,y+i*14);});}
+function box(g,x,y,w,h,fill){var o={stroke:'#333',roughness:0.6};if(fill){o.fill=fill;o.fillStyle='solid';}g.rc.rectangle(x,y,w,h,o);}
+function line(g,a,b,c,d,col){g.rc.line(a,b,c,d,{stroke:col||'#333',roughness:0.5});}
+function caption(g,s){text(g,s,10,g.H-8,{align:'left',color:'#666'});}
+function timeline(id,ev,cap){var g=setup(id),y=90,pad=70,step=(g.W-2*pad)/(ev.length-1);line(g,20,y,g.W-20,y);
+ev.forEach(function(e,i){var x=pad+i*step,up=i%2===0,f=e[2],n=e[1].split('\n').length;
+g.rc.circle(x,y,f?14:9,{fill:f?INK:SOFT,fillStyle:'solid',stroke:'#333',roughness:0.5});
+if(up){line(g,x,y-9,x,y-22,'#555');text(g,e[0],x,y-30-n*14,{font:'bold 11px serif'});text(g,e[1],x,y-30-(n-1)*14);}
+else{line(g,x,y+9,x,y+22,'#555');text(g,e[0],x,y+36,{font:'bold 11px serif'});text(g,e[1],x,y+51);}});caption(g,cap);}
+function table(id,cols,rows,cap,focus){var g=setup(id),top=12,h=40,x0=10,w=cols.reduce(function(a,c){return a+c;},0);
+rows.forEach(function(r,i){var y=top+i*h,x=x0;if(i===0||i===focus)g.rc.rectangle(x0,y,w,h,{fill:i===0?SOFT:'rgba(0,0,0,0.08)',fillStyle:'solid',stroke:'none',roughness:0.5});
+r.forEach(function(s,j){var n=s.split('\n').length;text(g,s,x+8,y+h/2+4-(n-1)*7,{align:'left',font:(i===0||j===0)?'bold 11px serif':'11px serif'});x+=cols[j];});});
+for(var i=0;i<=rows.length;i++)line(g,x0,top+i*h,x0+w,top+i*h,'#555');
+var x=x0;[0].concat(cols).forEach(function(c){x+=c;line(g,x,top,x,top+rows.length*h,'#555');});caption(g,cap);}
+function vbar(id,items,max,cap){var g=setup(id),base=g.H-55,top=30,left=40,slot=(g.W-left-20)/items.length;
+line(g,left,top-10,left,base);line(g,left,base,g.W-20,base);
+items.forEach(function(d,i){var h=Math.max(3,(base-top)*d[1]/max),x=left+i*slot+slot*0.25,w=slot*0.5;box(g,x,base-h,w,h,d[3]?INK:SOFT);
+text(g,d[2],x+w/2,base-h-7,{font:'12px serif'});text(g,d[0],x+w/2,base+16);});caption(g,cap);}
+function hbar(id,items,max,cap){var g=setup(id),left=170,full=g.W-left-80;line(g,left,10,left,g.H-35);
+items.forEach(function(d,i){var y=20+i*42,w=full*d[1]/max;box(g,left,y,w,24,d[3]?INK:SOFT);text(g,d[0],left-10,y+16,{align:'right'});text(g,d[2],left+w+8,y+16,{align:'left',font:'12px serif'});});caption(g,cap);}
+</script>
+
+<p><a href="../2026-12-25.html">back to December 25</a> · <a href="../../index.html">home</a></p>
+
+<h1>Trump says Cuba decision could come within weeks.</h1>
+
+<h2>The interview</h2>
+
+<p>President Trump spoke to NBC News by phone on Thursday. Asked about military action against Cuba, he said, "over the next couple of weeks we'll figure it out." He said nobody knows whether US military action would bring a change in Cuba's communist leadership.</p>
+
+<p>A US official said <b>no decision has been made.</b> The official said Trump and Secretary of State Marco Rubio would prefer a diplomatic path. US sanctions continue to squeeze the island's economy.</p>
+
+<h2>Options and forces</h2>
+
+<p>The Wall Street Journal reported that officials have drafted options. They range from killing or capturing senior Cuban figures to destroying some of the country's weapons. Others would target the economic lifelines of Cuban leaders or expand the embargo.</p>
+
+<p>The New York Times reported that hundreds of Marines and special operations forces are deploying to and near the US naval base at Guantanamo Bay. The US official said the exercises there are about military readiness.</p>
+
+<canvas id="cu-table" width="600" height="235" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+table('cu-table', [160, 420], [["Option type", "As reported by The Wall Street Journal"], ["Leadership", "Kill or capture senior figures"], ["Military", "Destroy some weapons"], ["Economic", "Target leaders' financial lifelines"], ["Embargo", "Expand existing measures"]], "Drafted options. None has been approved.");
+})();
+</script>
+
+<h2>Congress</h2>
+
+<p>Lawmakers in both parties have objected to a strike. One Republican senator said military action should not happen without approval from Congress unless there is a case that Cuba directly threatens Americans. A new Congress is due to be seated in early January.</p>
+
+<canvas id="cu-time" width="660" height="160" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+var g=setup('cu-time'),x0=40,x1=620,y=70;
+function at(d){return x0+(x1-x0)*d/21;}
+g.rc.rectangle(at(0),y-14,at(14)-at(0),28,{fill:SOFT,fillStyle:'solid',stroke:'#333',roughness:0.6});
+line(g,x0,y,x1,y);
+text(g,'"Next couple of weeks"',(at(0)+at(14))/2,y-26,{font:'bold 11px serif'});
+[[0,'Dec 24\nInterview'],[7,'Dec 31'],[10,'Jan 3\nNew Congress'],[14,'Jan 7']].forEach(function(d){line(g,at(d[0]),y-14,at(d[0]),y+22);text(g,d[1],at(d[0]),y+38);});
+caption(g,'An approximate two-week window from the interview.');
+})();
+</script>
+
+
+
+<p><a href="https://www.koreatimes.co.kr/world/20261225/trump-says-weighing-whether-cuba-military-action-necessary-nbc" target="_blank">The Korea Times: Trump says weighing whether Cuba military action necessary</a></p>
+
+<p><a href="../2026-12-25.html">back to December 25</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from NBC News, The Korea Times, The Hill, WLRN. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

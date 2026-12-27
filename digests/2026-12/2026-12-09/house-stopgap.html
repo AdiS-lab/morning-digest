@@ -18,13 +18,13 @@
 
 <p>The CR preserves existing Ukraine military aid accounts and does not include any of the troop withdrawal or aid suspension mechanisms outlined in Defense Secretary Pete Hegseth's draft memo. Republican appropriators said the bill was the minimum necessary to prevent a shutdown while longer-term spending negotiations continue. House Speaker Mike Johnson called the vote "a bridge, not a destination."</p>
 
-<canvas id="vote-chart" width="400" height="280" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="vote-chart" width="500" height="280" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
   const canvas = document.getElementById('vote-chart');
   const rc = rough.canvas(canvas);
   const ctx = canvas.getContext('2d');
-  const W = 400, H = 280;
+  const W = 500, H = 280;
   const pad = { top: 30, right: 30, bottom: 55, left: 55 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;

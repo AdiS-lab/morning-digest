@@ -82,10 +82,9 @@
   var endX = W - pad.right - 20;
   rc.line(startX, lineY, endX, lineY, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
   var events = [
-    { label: 'Nov 7\nIran strikes', above: true, x: 0.0 },
-    { label: 'Nov 17\nKyiv bridges\nhit', above: false, x: 0.22 },
-    { label: 'Nov 20\nKyiv missiles\n(overnight)', above: true, x: 0.42 },
-    { label: 'Nov 29\nCeasefire\noffer', above: false, x: 0.65 },
+    { label: 'Nov 17\nKyiv bridges\nhit', above: true, x: 0.0 },
+    { label: 'Nov 20\nKyiv missiles\n(overnight)', above: false, x: 0.21 },
+    { label: 'Nov 29\nCeasefire\noffer', above: false, x: 0.86 },
     { label: 'Dec 1\nDaytime\nstrike', above: true, x: 1.0 }
   ];
   events.forEach(function(ev){
@@ -100,7 +99,7 @@
     }
   });
   ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
-  ctx.fillText('Selected Russian missile and drone attacks on Kyiv, Nov-Dec 2026.', pad.left, H - 4);
+  ctx.fillText('Russian attacks on Kyiv and the ceasefire offer, Nov 17 to Dec 1, 2026.', pad.left, H - 4);
 })();
 </script>
 

@@ -3,137 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Knesset to vote on Eisenkot government by December 14. Minority coalition depends on Arab outside support.</title>
+  <title>Knesset to vote on Eisenkot government by Friday. Minority coalition depends on Arab outside support.</title>
   <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
 </head>
 <body>
 
 <p><a href="../2026-12-08.html">back to December 8</a> · <a href="../../index.html">home</a></p>
 
-<h1>Knesset to vote on Eisenkot government by December 14. Minority coalition depends on Arab outside support.</h1>
+<h1>Knesset to vote on Eisenkot government by Friday. Minority coalition depends on Arab outside support.</h1>
 
-<h2>The confidence vote</h2>
+<h2>The vote</h2>
 
-<p>Israel's Knesset speaker announced Monday that the confidence vote on Gadi Eisenkot's proposed government must be held no later than Monday, December 14. Israeli political reporters said the vote was most likely to occur on Wednesday or Thursday of the same week. Eisenkot's bloc negotiated final coalition details over the weekend, and the government list was formally submitted to the Knesset secretariat on Monday morning.</p>
+<p>Israel's Knesset arrangements committee set <b>Thursday, December 10</b>, as the date for a confidence vote on Gadi Eisenkot's proposed government. Eisenkot said on Sunday that he had formed a coalition, hours before a midnight deadline set by President Isaac Herzog.</p>
 
-<p>Netanyahu remains caretaker prime minister until the confidence vote is complete. If the Knesset approves the government by simple majority, Eisenkot becomes prime minister immediately upon taking the oath of office. <b>A simple majority of the 120-seat Knesset means 61 votes, not an absolute majority of all members.</b> Abstentions effectively benefit the government, since they do not count against the required threshold.</p>
+<p>Netanyahu remains in office as caretaker until the Knesset votes. A successful vote would end his tenure.</p>
 
-<canvas id="knesset-seats" width="580" height="310" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="steps" width="620" height="140" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  const canvas = document.getElementById('knesset-seats');
-  const rc = rough.canvas(canvas);
-  const ctx = canvas.getContext('2d');
-  const W = 580, H = 310;
-
-  const cols = 12, rows = 10;
-  const cellW = 32, cellH = 16, gapX = 4, gapY = 4;
-  const gridW = cols * (cellW + gapX) - gapX;
-  const gridH = rows * (cellH + gapY) - gapY;
-  const startX = Math.floor((W - gridW) / 2);
-  const startY = 15;
-
-  // 55 coalition (blue), 19 Arab support (green), 46 opposition (gray)
-  let count = 0;
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      count++;
-      let fill, stroke;
-      if (count <= 55) {
-        fill = '#2255aa'; stroke = 'rgba(0,0,80,0.4)';
-      } else if (count <= 74) {
-        fill = '#2a8c46'; stroke = 'rgba(0,60,0,0.4)';
-      } else {
-        fill = 'rgba(0,0,0,0.12)'; stroke = 'rgba(0,0,0,0.3)';
-      }
-      const x = startX + c * (cellW + gapX);
-      const y = startY + r * (cellH + gapY);
-      rc.rectangle(x, y, cellW, cellH, { fill, fillStyle: 'solid', stroke, roughness: 0.5 });
-    }
+  const c = document.getElementById('steps');
+  const rc = rough.canvas(c);
+  const ctx = c.getContext('2d');
+  function text(s, x, y, font, color, align) {
+    ctx.font = font || '11px serif';
+    ctx.fillStyle = color || '#333';
+    ctx.textAlign = align || 'left';
+    ctx.fillText(s, x, y);
   }
-
-  // Vertical legend
-  const legY = startY + gridH + 22;
-  const items = [
-    { fill: '#2255aa', stroke: 'rgba(0,0,80,0.4)', label: 'Eisenkot coalition (55 seats)' },
-    { fill: '#2a8c46', stroke: 'rgba(0,60,0,0.4)', label: 'Arab outside support (19 seats)' },
-    { fill: 'rgba(0,0,0,0.12)', stroke: 'rgba(0,0,0,0.3)', label: 'Opposition (46 seats)' },
-  ];
-  items.forEach((item, i) => {
-    const ly = legY + i * 17;
-    rc.rectangle(startX, ly - 10, 13, 11, { fill: item.fill, fillStyle: 'solid', stroke: item.stroke, roughness: 0.5 });
-    ctx.font = '11px serif';
-    ctx.fillStyle = '#333';
-    ctx.textAlign = 'left';
-    ctx.fillText(item.label, startX + 18, ly);
+  const events = [[90, "Dec 6", "Eisenkot says he has formed it", false], [310, "Dec 7", "Netanyahu addresses Knesset", false], [530, "Dec 10", "Confidence vote set", true]];
+  rc.line(30, 60, 590, 60, { stroke: '#333', roughness: 0.5 });
+  events.forEach((e, n) => {
+    const [x, date, label, focal] = e;
+    const above = n % 2 === 0;
+    rc.circle(x, 60, focal ? 13 : 8, { fill: focal ? 'rgba(0,0,0,0.8)' : 'rgba(0,0,0,0.4)', fillStyle: 'solid', stroke: '#333', roughness: 0.5 });
+    text(date, x, above ? 27 : 82, 'bold 11px serif', '#333', 'center');
+    text(label, x, above ? 42 : 97, '11px serif', '#333', 'center');
   });
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('120-seat Knesset. 61 votes needed for simple majority.', startX, legY + items.length * 17 + 5);
+  text("From announcement to confidence vote, December 2026.", 30, 128, '11px serif', '#666');
 })();
 </script>
 
 <h2>The arithmetic</h2>
 
-<p>Eisenkot's coalition is expected to hold 55 seats, making it a minority government that cannot pass a confidence vote on its own. The Arab bloc, which holds 19 seats spread across Ra'am, Hadash-Ta'al, and Balad, has indicated it will support the government on the confidence vote in exchange for commitments on domestic investment and civil rights legislation. That brings projected support to 74, well above the 61-seat threshold.</p>
+<p>Eisenkot's coalition holds 54 seats. That is short of the 61-seat threshold. It is relying on the Ra'am party to vote in favor from outside the coalition.</p>
 
-<p>The opposition, led by Likud and far-right parties, holds approximately 46 seats. Several centrist independents have not publicly committed. Eisenkot said his government would pursue a ceasefire deal in Gaza, seek normalization agreements with Arab states, and work to reduce the cost of living. He declined to announce a full policy platform before the confidence vote.</p>
+<p>If all eight Ra'am members vote yes, Eisenkot would win with 62 votes. That is one more than the threshold, so the loss of two votes would leave him short.</p>
 
-<canvas id="vote-timeline" width="600" height="130" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="seats" width="560" height="270" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  const canvas = document.getElementById('vote-timeline');
-  const rc = rough.canvas(canvas);
-  const ctx = canvas.getContext('2d');
-  const W = 600, H = 130;
-
-  const lineY = 60;
-  const events = [
-    { x: 60,  label: 'Dec 2',  sub: 'Coalition signed',    above: true },
-    { x: 230, label: 'Dec 7',  sub: 'Gov. presented',      above: false },
-    { x: 370, label: 'Dec 8',  sub: 'Speaker sets Dec 14', above: true },
-    { x: 540, label: 'Dec 14', sub: 'Vote deadline',        above: false },
-  ];
-
-  // Timeline line
-  rc.line(30, lineY, W - 20, lineY, { stroke: '#333', roughness: 0.5 });
-
-  events.forEach(ev => {
-    // Tick mark
-    rc.line(ev.x, lineY - 7, ev.x, lineY + 7, { stroke: '#333', roughness: 0.4 });
-    // Dot
-    rc.circle(ev.x, lineY, 7, { fill: 'rgba(0,0,0,0.6)', fillStyle: 'solid', stroke: 'none', roughness: 0.5 });
-
-    ctx.font = 'bold 11px serif';
-    ctx.fillStyle = '#333';
-    ctx.textAlign = 'center';
-    if (ev.above) {
-      ctx.fillText(ev.label, ev.x, lineY - 18);
-      ctx.font = '10px serif';
-      ctx.fillStyle = '#555';
-      ctx.fillText(ev.sub, ev.x, lineY - 7);
-    } else {
-      ctx.fillText(ev.label, ev.x, lineY + 22);
-      ctx.font = '10px serif';
-      ctx.fillStyle = '#555';
-      ctx.fillText(ev.sub, ev.x, lineY + 33);
-    }
+  const c = document.getElementById('seats');
+  const rc = rough.canvas(c);
+  const ctx = c.getContext('2d');
+  function text(s, x, y, font, color, align) {
+    ctx.font = font || '11px serif';
+    ctx.fillStyle = color || '#333';
+    ctx.textAlign = align || 'left';
+    ctx.fillText(s, x, y);
+  }
+  for (let n = 0; n < 120; n++) {
+    const x = 40 + (n % 20) * 24, y = 15 + Math.floor(n / 20) * 24;
+    const fill = n < 54 ? '#2255aa' : n < 62 ? '#2a8c46' : 'rgba(0,0,0,0.12)';
+    rc.rectangle(x, y, 18, 18, { fill: fill, fillStyle: 'solid', stroke: 'rgba(0,0,0,0.4)', roughness: 0.5 });
+  }
+  [['#2255aa', 'Eisenkot coalition: 54'], ['#2a8c46', "Ra'am outside support: 8"], ['rgba(0,0,0,0.12)', 'All other seats: 58']].forEach((it, k) => {
+    const y = 175 + k * 22;
+    rc.rectangle(40, y - 11, 13, 13, { fill: it[0], fillStyle: 'solid', stroke: 'rgba(0,0,0,0.4)', roughness: 0.5 });
+    text(it[1], 60, y);
   });
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('Timeline of the Eisenkot government formation, Dec. 2026.', 30, H - 5);
+  text('120-seat Knesset. 61 needed. Coalition plus Ra\'am would give 62.', 40, 255, '11px serif', '#666');
 })();
 </script>
 
-<h2>If the vote fails</h2>
+<h2>The fight over legitimacy</h2>
 
-<p>If the Knesset rejects the government, President Isaac Herzog has three days to designate another member of Knesset to attempt to form a government. That person then has 28 days to present a government that can win a confidence vote. If that effort also fails, the Knesset itself may vote to designate a candidate, with a 61-seat majority required for that designation as well. If all paths fail, the president calls new elections within 90 days.</p>
+<p>Netanyahu addressed the Knesset on Monday and called the coalition illegitimate. He argued that it depended on an Arab party that he said did not represent the interests of the state. His Likud bloc said it would mount a legal challenge if the government was approved.</p>
 
-<p>Netanyahu's allies have argued publicly that the coalition is fragile and that Arab outside support is structurally unstable, since Arab bloc lawmakers have withdrawn support from previous Israeli governments on domestic policy disputes. Arab bloc leaders have rejected that framing and said their support in this case is based on concrete written commitments, not informal understandings. See also: <a href="../2026-12-07/eisenkot-government.html">Dec 7: Eisenkot formally presents his government</a>, <a href="../2026-12-02/eisenkot-coalition.html">Dec 2: coalition agreement signed</a>, and <a href="../2026-12-09/eisenkot-vote.html">Dec 9: Knesset sets vote for Thursday</a>.</p>
+<p>Eisenkot said his government would pursue a ceasefire in Gaza and begin normalization talks with Arab states. See also: <a href="../2026-12-07/eisenkot-government.html">Eisenkot says he has formed a government</a>, <a href="../2026-12-02/eisenkot-coalition.html">earlier coalition talks</a> and <a href="../2026-12-09/eisenkot-vote.html">the next day's update on the vote</a>.</p>
 
 <p><a href="https://www.haaretz.com/" target="_blank">Haaretz: Israel coverage</a></p>
 

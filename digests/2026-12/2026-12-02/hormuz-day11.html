@@ -30,7 +30,7 @@
   var pad = { top: 30, right: 30, bottom: 55, left: 70 };
   var plotW = W - pad.left - pad.right;
   var plotH = H - pad.top - pad.bottom;
-  var data = [75, 141, 143, 145, 146, 147, 147, 95, 95, 96, 96, 98];
+  var data = [75, 141, 143, 145, 146, 147, 147, 147, 95, 96, 96, 98];
   var labels = ['Pre','D1','D2','D3','D4','D5','D6','D7','D8','D9','D10','D11'];
   var dates = ['Nov 21','Nov 22','','','','','Nov 27','Nov 28','','','Dec 1','Dec 2'];
   var minV = 60, maxV = 160;
@@ -53,7 +53,7 @@
     ctx.fillText(d, toX(i), H - pad.bottom + 26); }
   });
   for(var i = 0; i < data.length - 1; i++){
-    var isFall = (i === 6);
+    var isFall = (i === 7);
     rc.line(toX(i), toY(data[i]), toX(i+1), toY(data[i+1]), {
       stroke: isFall ? '#c33' : 'rgba(0,0,0,0.6)',
       roughness: 0.8, strokeWidth: isFall ? 2.5 : 1.5
@@ -66,9 +66,9 @@
     });
   });
   ctx.font = '11px serif'; ctx.textAlign = 'center';
-  ctx.fillStyle = '#333'; ctx.fillText('$75', toX(0), toY(75) - 9);
+  ctx.fillStyle = '#333'; ctx.textAlign = 'left'; ctx.fillText('$75', toX(0) + 6, toY(75) + 14); ctx.textAlign = 'center';
   ctx.fillStyle = '#333'; ctx.fillText('$147', toX(5), toY(147) - 9);
-  ctx.fillStyle = '#c33'; ctx.fillText('$95', toX(7), toY(95) - 9);
+  ctx.fillStyle = '#c33'; ctx.fillText('$95', toX(8), toY(95) + 17);
   ctx.fillStyle = '#2255aa'; ctx.fillText('$98', toX(11), toY(98) - 9);
   ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
   ctx.fillText('Brent crude (USD/barrel), estimated. Pre-blockade through Day 11.', pad.left, H - 6);
@@ -92,8 +92,8 @@
   var events = [
     { date: 'Nov 22', label: 'Iran announces Hormuz closure. Day 1 of blockade.' },
     { date: 'Nov 24', label: 'First mine strikes confirmed. 3 tankers hit.' },
-    { date: 'Nov 26', label: 'Brent crude drops to $95 as blockade stabilizes.' },
     { date: 'Nov 28', label: 'Qatar opens diplomatic track. Iran sets 5 conditions.' },
+    { date: 'Nov 29', label: 'Brent crude falls to $95, down from a high of $147.' },
     { date: 'Nov 30', label: 'Commercial transits drop to near zero. Pakistan joins coalition.' },
     { date: 'Dec 1',  label: 'Iran threatens military operation to break blockade.' },
     { date: 'Dec 2',  label: 'Trump: talks are a dead end. Iran warns Gulf states.' }

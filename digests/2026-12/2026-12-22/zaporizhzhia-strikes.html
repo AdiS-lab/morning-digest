@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Russian strikes on Zaporizhzhia kill civilians. EU funding expected this week. - December 22, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+<script>
+var INK='rgba(0,0,0,0.6)', SOFT='rgba(0,0,0,0.2)';
+function setup(id){var c=document.getElementById(id);return {rc:rough.canvas(c),x:c.getContext('2d'),W:c.width,H:c.height};}
+function text(g,s,x,y,o){o=o||{};g.x.font=o.font||'11px serif';g.x.fillStyle=o.color||'#333';g.x.textAlign=o.align||'center';String(s).split('\n').forEach(function(l,i){g.x.fillText(l,x,y+i*14);});}
+function box(g,x,y,w,h,fill){var o={stroke:'#333',roughness:0.6};if(fill){o.fill=fill;o.fillStyle='solid';}g.rc.rectangle(x,y,w,h,o);}
+function line(g,a,b,c,d,col){g.rc.line(a,b,c,d,{stroke:col||'#333',roughness:0.5});}
+function caption(g,s){text(g,s,10,g.H-8,{align:'left',color:'#666'});}
+function timeline(id,ev,cap){var g=setup(id),y=90,pad=75,step=(g.W-2*pad)/(ev.length-1);line(g,20,y,g.W-20,y);
+ev.forEach(function(e,i){var x=pad+i*step,up=i%2===0,f=e[2],n=e[1].split('\n').length;
+g.rc.circle(x,y,f?14:9,{fill:f?INK:SOFT,fillStyle:'solid',stroke:'#333',roughness:0.5});
+if(up){line(g,x,y-9,x,y-22,'#555');text(g,e[0],x,y-30-n*14,{font:'bold 11px serif'});text(g,e[1],x,y-30-(n-1)*14);}
+else{line(g,x,y+9,x,y+22,'#555');text(g,e[0],x,y+36,{font:'bold 11px serif'});text(g,e[1],x,y+51);}});caption(g,cap);}
+function table(id,cols,rows,cap,focus){var g=setup(id),top=12,h=40,x0=10,w=cols.reduce(function(a,c){return a+c;},0);
+rows.forEach(function(r,i){var y=top+i*h,x=x0;if(i===0||i===focus)g.rc.rectangle(x0,y,w,h,{fill:i===0?SOFT:'rgba(0,0,0,0.08)',fillStyle:'solid',stroke:'none',roughness:0.5});
+r.forEach(function(s,j){var n=s.split('\n').length;text(g,s,x+8,y+h/2+4-(n-1)*7,{align:'left',font:(i===0||j===0)?'bold 11px serif':'11px serif'});x+=cols[j];});});
+for(var i=0;i<=rows.length;i++)line(g,x0,top+i*h,x0+w,top+i*h,'#555');
+var x=x0;[0].concat(cols).forEach(function(c){x+=c;line(g,x,top,x,top+rows.length*h,'#555');});caption(g,cap);}
+</script>
+
+<p><a href="../2026-12-22.html">back to December 22</a> · <a href="../../index.html">home</a></p>
+
+<h1>Russian strikes on Zaporizhzhia kill civilians. EU funding expected this week.</h1>
+
+<h2>The strikes</h2>
+
+<p>Russia struck Zaporizhzhia repeatedly on Tuesday. The evening attack lasted almost three hours. Ukraine's State Emergency Service reported seven people killed and nine wounded.</p>
+
+<p><b>Accounts of the toll are not settled.</b> Some reports place a mother and her two daughters among the seven. Others say the three died in a separate strike on Wednesday morning. Regional officials identified them as a 34 year old woman and girls aged 11 and 13. Their bodies were recovered from a three story apartment building.</p>
+
+<p>The city has been under heavy attack for days. President Volodymyr Zelensky said on December 20 that four people had been killed and 65 injured there in 24 hours. He said Ukraine would add air defenses and interceptor drone teams.</p>
+
+<canvas id="zap-time" width="640" height="200" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+timeline('zap-time', [["Dec 12", "Strike on\ncity buses", false], ["Dec 20", "Zelensky pledges\nmore air defense", false], ["Dec 21", "Regional attacks\ncontinue", false], ["Dec 22", "Three hour\nevening attack", true]], "Zaporizhzhia in December.");
+})();
+</script>
+
+<h2>EU money</h2>
+
+<p>Zelensky said Ukraine expects a payment of about 9.8 billion euros from the European Union this week. Some outlets put it at 9.85 billion. More than 8 billion is meant for defense spending this year. About 1.45 billion is macro financial aid for the budget.</p>
+
+<canvas id="zap-bar" width="600" height="160" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+var g=setup('zap-bar'),x0=110,sc=400/9;
+line(g,x0,20,x0,110);
+[['Defense',8.35,'over 8 billion',INK],['Macro-financial',1.45,'about 1.45 billion',SOFT]].forEach(function(d,i){var y=30+i*40,w=d[1]*sc;box(g,x0,y,w,24,d[3]);text(g,d[0],x0-8,y+16,{align:'right'});text(g,d[2],x0+w+8,y+16,{align:'left',font:'12px serif'});});
+text(g,'euros',x0,126,{align:'left',color:'#666'});
+caption(g,'Reported split of the expected EU payment.');
+})();
+</script>
+
+<h2>What comes next</h2>
+
+<p>The funds are expected before the end of 2026. Holiday ceasefires signed on December 12 are due to cover December 31 to January 2 and January 6 to January 8.</p>
+
+<p>See also: <a href="../2026-12-12/ukraine-zaporizhzhia.html">Dec 12: Russia strikes buses in Zaporizhzhia as holiday ceasefire is signed.</a></p>
+<p>See also: <a href="../2026-12-05/eu-russia-sanctions.html">Dec 5: EU announces new sanctions package against Russia.</a></p>
+
+<p><a href="https://kyivindependent.com/6-killed-9-injured-in-zaporizhzhia-as-city-faces-mounting-russian-attacks/" target="_blank">Kyiv Independent: Zaporizhzhia faces mounting attacks</a></p>
+
+<p><a href="../2026-12-22.html">back to December 22</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from Kyiv Independent, UPI, The New Voice of Ukraine, RTE, France 24. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

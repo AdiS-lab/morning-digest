@@ -18,7 +18,7 @@
 
 <p>Eisenkot's direct coalition holds 47 seats. <b>The 58 yes votes came from coalition members plus eleven independents and smaller-party members who had agreed in final-hour negotiations to support the government.</b> Netanyahu's bloc cast 50 no votes. The Knesset speaker declared the government approved at 4:17 p.m. local time and immediately administered the oath of office to Eisenkot and his ministers.</p>
 
-<canvas id="seat-map" width="460" height="400" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="seat-map" width="500" height="400" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
   const canvas = document.getElementById('seat-map');
@@ -75,7 +75,7 @@
 
 <p>Gadi Eisenkot, 66, becomes Israel's 15th prime minister. He served as chief of staff of the Israel Defense Forces from 2015 to 2019 and joined the National Unity party after leaving the military. He was defense minister in Netanyahu's last government before the coalition collapsed in October 2026. President Isaac Herzog designated him to form a government on December 7 after Netanyahu's bloc failed to hold together a majority following a series of defections.</p>
 
-<p>The vote ends Benjamin Netanyahu's most recent tenure as prime minister. Netanyahu had governed almost without interruption since March 2009, the longest continuous stretch of his career. He served a first term from 1996 to 1999. His combined time in office makes him Israel's longest-serving prime minister. Netanyahu said in a statement that the new government was one of "destruction" and that he would lead the opposition and work to bring down the government at the first opportunity.</p>
+<p>The vote ends Benjamin Netanyahu's most recent tenure as prime minister, which began in December 2022. He also served from 1996 to 1999 and from 2009 to 2021, the longest continuous stretch of his career. His combined time in office makes him Israel's longest-serving prime minister. Netanyahu said in a statement that the new government was one of "destruction" and that he would lead the opposition and work to bring down the government at the first opportunity.</p>
 
 <canvas id="pm-timeline" width="600" height="200" style="display:block; margin: 20px 0;"></canvas>
 <script>
@@ -95,24 +95,22 @@
 
   // Netanyahu terms as filled bars above the line
   const terms = [
-    { start: 1996, end: 1999, label: "1st term\n1996-1999" },
-    { start: 2009, end: 2026 + 11.3/12, label: "2nd term\n2009-2026" },
+    { start: 1996.5, end: 1999.5, label: "1996-99" },
+    { start: 2009.25, end: 2021.45, label: "2009-2021" },
+    { start: 2022.99, end: 2026.94, label: "2022-26" },
   ];
 
   terms.forEach((t, i) => {
     const x1 = xY(t.start);
     const x2 = xY(t.end);
     rc.rectangle(x1, lineY - 32, x2 - x1, 30, {
-      fill: i === 1 ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.25)',
+      fill: 'rgba(0,0,0,0.6)',
       fillStyle: 'solid', stroke: '#333', roughness: 0.6,
     });
-    const lines = t.label.split('\n');
-    ctx.font = '10px serif';
+    ctx.font = '11px serif';
     ctx.fillStyle = '#fff';
     ctx.textAlign = 'center';
-    const mx = (x1 + x2) / 2;
-    ctx.fillText(lines[0], mx, lineY - 20);
-    ctx.fillText(lines[1], mx, lineY - 9);
+    ctx.fillText(t.label, (x1 + x2) / 2, lineY - 13);
   });
 
   // X-axis year ticks
@@ -131,13 +129,13 @@
   ctx.font = '10px serif';
   ctx.fillStyle = '#2255aa';
   ctx.textAlign = 'center';
-  ctx.fillText('Eisenkot', exY, lineY + 32);
-  ctx.fillText('sworn in', exY, lineY + 44);
+  ctx.fillText('Eisenkot', exY, lineY + 40);
+  ctx.fillText('sworn in', exY, lineY + 52);
 
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
-  ctx.fillText('Netanyahu tenures as prime minister. Darker bar: second term, 2009-2026.', pad.left, H - 4);
+  ctx.fillText('Netanyahu tenures as prime minister, 1996 to 2026. Blue dot: Eisenkot sworn in.', pad.left, H - 4);
 })();
 </script>
 
@@ -145,7 +143,7 @@
 
 <p>Eisenkot said his government's first acts would focus on Gaza hostage negotiations and stabilizing the economy. He did not give a timetable for hostage talks but said his government would pursue a deal "without preconditions from either side." The United States, France, Germany, and the United Kingdom all issued statements saying they looked forward to working with the new Israeli government.</p>
 
-<p>The new Cabinet includes defense minister Benny Gantz, finance minister Avigdor Lieberman, and foreign minister Tzipi Livni. The Eisenkot government faces an immediate test: the Knesset must pass a budget by March 31 or the government falls under Israeli law. Eisenkot's outside support partners have signaled they will back the budget on the same terms as the confidence vote. See also: <a href="../2026-12-09/eisenkot-vote.html">Dec 9: Knesset approves Eisenkot government by narrow margin. Netanyahu removed from office.</a> See also: <a href="../2026-12-08/eisenkot-knesset.html">Dec 8: Knesset to vote on Eisenkot government by Friday. Minority coalition depends on Arab outside support.</a></p>
+<p>The new Cabinet includes defense minister Benny Gantz, finance minister Avigdor Lieberman, and foreign minister Tzipi Livni. The Eisenkot government faces an immediate test: the Knesset must pass a budget by March 31 or the government falls under Israeli law. Eisenkot's outside support partners have signaled they will back the budget on the same terms as the confidence vote. See also: <a href="../2026-12-09/eisenkot-vote.html">Dec 9: Knesset sets confidence vote on Eisenkot government for Thursday. Coalition still uncertain.</a> See also: <a href="../2026-12-08/eisenkot-knesset.html">Dec 8: Knesset to vote on Eisenkot government by Friday. Minority coalition depends on Arab outside support.</a></p>
 
 <p><a href="https://www.bbc.com/news/world/middle_east" target="_blank">BBC News: Middle East</a></p>
 

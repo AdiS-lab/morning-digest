@@ -14,9 +14,9 @@
 
 <h2>Mine strikes and fire</h2>
 
-<p>Three oil tankers struck naval mines in the Strait of Hormuz on Monday and caught fire, according to Iran's Islamic Revolutionary Guard Corps. The IRGC said the tankers were attempting to pass through the strait in violation of Iran's closure order. It did not name the vessels or identify their flags. <b>It was the second incident in which three tankers struck mines on the same day, mirroring an event on day 16 on December 7.</b> US Central Command confirmed that the tankers were burning and said a rescue operation was underway.</p>
+<p>Three oil tankers struck naval mines in the Strait of Hormuz on Monday and caught fire, according to Iran's Islamic Revolutionary Guard Corps. The IRGC said the tankers were attempting to pass through the strait in violation of Iran's closure order. It did not name the vessels or identify their flags.</p>
 
-<p>The U.S. military conducted an airstrike late Sunday on a telecommunications tower on Hengam Island, off Iran's southern coast. CENTCOM said the tower had been used to coordinate IRGC mine-laying operations. Iran's foreign ministry called the airstrike a violation of its sovereignty and said it reserved the right to respond. Ship transits through the strait remained at approximately four per day, down from roughly 85 before the blockade began on November 22.</p>
+<p>The U.S. military conducted an airstrike late Sunday on a telecommunications tower on Hengam Island, off Iran's southern coast. Ship transits through the strait remained at approximately four per day, down from roughly 85 before the blockade began on November 22.</p>
 
 <canvas id="traffic-line" width="620" height="260" style="display:block; margin: 20px 0;"></canvas>
 <script>
@@ -84,7 +84,7 @@
   ctx.font = 'bold 10px serif';
   ctx.fillStyle = '#333';
   ctx.textAlign = 'left';
-  ctx.fillText('Day 23: ~18%', xOf(23) - 76, yOf(18) - 8);
+  ctx.fillText('Day 23: ~18%', xOf(23) - 76, yOf(18) - 28);
 
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
@@ -101,13 +101,13 @@
 
 <h2>Situation summary</h2>
 
-<canvas id="metrics-table" width="560" height="230" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="metrics-table" width="560" height="180" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
   const canvas = document.getElementById('metrics-table');
   const rc = rough.canvas(canvas);
   const ctx = canvas.getContext('2d');
-  const W = 560, H = 230;
+  const W = 560, H = 180;
 
   const headers = ['Metric', 'Value'];
   const rows = [
@@ -115,11 +115,9 @@
     ['Daily ship transits', '~4 (pre-crisis: ~85)'],
     ['AIS traffic vs. normal', '~18%'],
     ['Brent crude (Mon.)', '$98/bbl'],
-    ['Iran oil exports (IMF est.)', 'Near zero (was 1.8 mb/d)'],
-    ['Tankers struck (total)', '17+'],
   ];
 
-  const colW = [310, 230];
+  const colW = [300, 230];
   const rowH = 28;
   const startX = 20, startY = 15;
 

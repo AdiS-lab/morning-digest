@@ -25,7 +25,7 @@
   const rc = rough.canvas(canvas);
   const ctx = canvas.getContext('2d');
   const W = 580, H = 250;
-  const pad = { top: 24, right: 30, bottom: 48, left: 56 };
+  const pad = { top: 24, right: 80, bottom: 48, left: 56 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;
 
@@ -120,7 +120,7 @@
 
   const events = [
     { x: 70,  label: 'Nov 22', sub: 'Blockade\nbegins\n(Day 1)', above: true },
-    { x: 200, label: 'Dec 1', sub: 'CENTCOM:\n170+ ships\nrerouted', above: false },
+    { x: 200, label: 'Dec 4', sub: 'Three tankers\nstrike mines\n(Day 13)', above: false },
     { x: 330, label: 'Dec 8', sub: 'CIA: oil income\nto reach zero\nby month end', above: true },
     { x: 450, label: 'Dec 10', sub: 'Iran bans\nIsraeli-port\nships from Jan 1', above: false },
     { x: 555, label: 'Dec 11', sub: 'Drone\nshot down;\ntanker struck', above: true },
@@ -144,7 +144,7 @@
         ctx.fillStyle = '#555';
         ctx.fillText(l, e.x, lineY - 42 + i * 13);
       });
-      rc.line(e.x, lineY - 6, e.x, lineY - 20, { stroke: '#999', roughness: 0.4 });
+      rc.line(e.x, lineY - 6, e.x, lineY - 10, { stroke: '#999', roughness: 0.4 });
     } else {
       ctx.font = 'bold 10px serif';
       ctx.fillStyle = '#333';
@@ -155,7 +155,7 @@
         ctx.fillStyle = '#555';
         ctx.fillText(l, e.x, lineY + 36 + i * 13);
       });
-      rc.line(e.x, lineY + 6, e.x, lineY + 18, { stroke: '#999', roughness: 0.4 });
+      rc.line(e.x, lineY + 6, e.x, lineY + 11, { stroke: '#999', roughness: 0.4 });
     }
   });
 
@@ -170,7 +170,7 @@
 
 <p>Iran has not responded publicly to U.S. proposals for a monitored reopening of the strait. The State Department said Friday that back-channel communications with Iran continue through Omani intermediaries. Iran's foreign ministry said the blockade will remain in place until the United States ends what it called "military aggression" in the Persian Gulf region. Iran has not specified the precise conditions for lifting the blockade.</p>
 
-<p>The European Union said Friday it was preparing a new package of economic measures to pressure Iran toward negotiations. No timeline was given. The U.N. Security Council is scheduled to hold a session on the blockade next week. Russia and China have both blocked binding resolutions in previous sessions. See also: <a href="../2026-12-10/hormuz-day19.html">Dec 10: Iran bans ships calling at Israeli ports from Hormuz transit starting January 1. Day 19 of blockade.</a> See also: <a href="../2026-12-09/hormuz-day18.html">Dec 9: Naval blockade of Iran enters day 18. CENTCOM says $35 billion in oil revenue cut off.</a></p>
+<p>The European Union said Friday it was preparing a new package of economic measures to pressure Iran toward negotiations. No timeline was given. The U.N. Security Council is scheduled to hold a session on the blockade next week. Russia and China have both blocked binding resolutions in previous sessions. See also: <a href="../2026-12-10/hormuz-day19.html">Dec 10: Iran bans ships calling at Israeli ports from Hormuz transit starting January 1. Day 19 of blockade.</a> See also: <a href="../2026-12-09/hormuz-day18.html">Dec 9: Iran fires on shipping as last oil outside blockade nears exhaustion. Day 18.</a></p>
 
 <p><a href="https://www.al-monitor.com/originals/iran" target="_blank">Al-Monitor: Iran</a></p>
 

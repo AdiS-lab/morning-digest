@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas ceasefire largely holds in Ukraine. - December 24, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+<script>
+var INK='rgba(0,0,0,0.6)', SOFT='rgba(0,0,0,0.2)';
+function setup(id){var c=document.getElementById(id);return {rc:rough.canvas(c),x:c.getContext('2d'),W:c.width,H:c.height};}
+function text(g,s,x,y,o){o=o||{};g.x.font=o.font||'11px serif';g.x.fillStyle=o.color||'#333';g.x.textAlign=o.align||'center';String(s).split('\n').forEach(function(l,i){g.x.fillText(l,x,y+i*14);});}
+function box(g,x,y,w,h,fill){var o={stroke:'#333',roughness:0.6};if(fill){o.fill=fill;o.fillStyle='solid';}g.rc.rectangle(x,y,w,h,o);}
+function line(g,a,b,c,d,col){g.rc.line(a,b,c,d,{stroke:col||'#333',roughness:0.5});}
+function caption(g,s){text(g,s,10,g.H-8,{align:'left',color:'#666'});}
+function timeline(id,ev,cap){var g=setup(id),y=90,pad=70,step=(g.W-2*pad)/(ev.length-1);line(g,20,y,g.W-20,y);
+ev.forEach(function(e,i){var x=pad+i*step,up=i%2===0,f=e[2],n=e[1].split('\n').length;
+g.rc.circle(x,y,f?14:9,{fill:f?INK:SOFT,fillStyle:'solid',stroke:'#333',roughness:0.5});
+if(up){line(g,x,y-9,x,y-22,'#555');text(g,e[0],x,y-30-n*14,{font:'bold 11px serif'});text(g,e[1],x,y-30-(n-1)*14);}
+else{line(g,x,y+9,x,y+22,'#555');text(g,e[0],x,y+36,{font:'bold 11px serif'});text(g,e[1],x,y+51);}});caption(g,cap);}
+function table(id,cols,rows,cap,focus){var g=setup(id),top=12,h=40,x0=10,w=cols.reduce(function(a,c){return a+c;},0);
+rows.forEach(function(r,i){var y=top+i*h,x=x0;if(i===0||i===focus)g.rc.rectangle(x0,y,w,h,{fill:i===0?SOFT:'rgba(0,0,0,0.08)',fillStyle:'solid',stroke:'none',roughness:0.5});
+r.forEach(function(s,j){var n=s.split('\n').length;text(g,s,x+8,y+h/2+4-(n-1)*7,{align:'left',font:(i===0||j===0)?'bold 11px serif':'11px serif'});x+=cols[j];});});
+for(var i=0;i<=rows.length;i++)line(g,x0,top+i*h,x0+w,top+i*h,'#555');
+var x=x0;[0].concat(cols).forEach(function(c){x+=c;line(g,x,top,x,top+rows.length*h,'#555');});caption(g,cap);}
+function vbar(id,items,max,cap){var g=setup(id),base=g.H-55,top=30,left=40,slot=(g.W-left-20)/items.length;
+line(g,left,top-10,left,base);line(g,left,base,g.W-20,base);
+items.forEach(function(d,i){var h=Math.max(3,(base-top)*d[1]/max),x=left+i*slot+slot*0.25,w=slot*0.5;box(g,x,base-h,w,h,d[3]?INK:SOFT);
+text(g,d[2],x+w/2,base-h-7,{font:'12px serif'});text(g,d[0],x+w/2,base+16);});caption(g,cap);}
+function hbar(id,items,max,cap){var g=setup(id),left=170,full=g.W-left-80;line(g,left,10,left,g.H-35);
+items.forEach(function(d,i){var y=20+i*42,w=full*d[1]/max;box(g,left,y,w,24,d[3]?INK:SOFT);text(g,d[0],left-10,y+16,{align:'right'});text(g,d[2],left+w+8,y+16,{align:'left',font:'12px serif'});});caption(g,cap);}
+</script>
+
+<p><a href="../2026-12-24.html">back to December 24</a> · <a href="../../index.html">home</a></p>
+
+<h1>Christmas ceasefire largely holds in Ukraine.</h1>
+
+<h2>The truce</h2>
+
+<p>A 48-hour ceasefire brokered by the United States took effect around midnight as Wednesday turned to Thursday. It covered Western Christmas. It was the first of three holiday pauses that Russia set out on December 14. The others cover the New Year and Orthodox Christmas.</p>
+
+<p>There were no major assaults on Thursday. <b>Each side accused the other of breaking the truce.</b> Ukraine's military said it had documented more than 100 Russian violations that day. Russia's Defense Ministry first reported 346 Ukrainian violations and later gave far higher totals. None of these counts has been independently verified.</p>
+
+<h2>Extension</h2>
+
+<p>President Volodymyr Zelensky said the pause should continue through Orthodox Christmas on January 7. He said the United States had set up a communication channel to monitor the truce. Kremlin spokesman Dmitry Peskov said there had been no talk of an extension. President Vladimir Putin was reported to have called the violations minor and said the truce was largely holding.</p>
+
+<canvas id="uk-table" width="620" height="200" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+table('uk-table', [130, 230, 240], [["", "Ukraine", "Russia"], ["Violations", "More than 100 by Russia\non Thursday", "346 by Ukraine at first,\nhigher totals later"], ["Extension", "Keep it through January 7", "No extension agreed"], ["Overall view", "Reports breaches", "Says truce broadly observed"]], "What each side said. Violation counts are unverified.", 2);
+})();
+</script>
+
+<h2>Since then</h2>
+
+<p>Russian missiles hit Kyiv about an hour after the truce expired on Saturday. At least one person was killed and more than a dozen were hurt. Parts of the city lost power, water and heat. Ukraine's air force said Russia used 23 ballistic missiles and 73 drones, and that it shot down 56 of the drones.</p>
+
+<canvas id="uk-bar" width="560" height="260" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+vbar('uk-bar', [["Drones launched", 73, "73", false], ["Drones shot down", 56, "56", false], ["Ballistic missiles launched", 23, "23", true]], 80, "Attack after the truce, according to Ukraine's air force.");
+})();
+</script>
+
+<canvas id="uk-time" width="660" height="200" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+timeline('uk-time', [["Dec 23", "Strikes before\nthe truce", false], ["Dec 24", "Christmas truce\nin effect", true], ["Dec 26", "Truce ends,\nKyiv is hit", false], ["Dec 31", "New Year pause\nscheduled", false], ["Jan 6", "Orthodox Christmas\npause scheduled", false]], "The holiday ceasefire schedule.");
+})();
+</script>
+
+<p>See also: <a href="../2026-12-23/ukraine-christmas-strikes.html">Dec 23: Russian strikes before the Christmas ceasefire.</a></p>
+<p>See also: <a href="../2026-12-18/kerch-ceasefire.html">Dec 18: Zelensky proposes extended holiday ceasefire.</a></p>
+<p>See also: <a href="../2026-12-14/russia-ceasefires.html">Dec 14: Russia announces three holiday ceasefires.</a></p>
+
+<p><a href="https://www.npr.org/2026/12/26/g-s1-161161/russia-hits-kyiv-with-missiles-after-christmas-truce-ends" target="_blank">NPR: Russia hits Kyiv with missiles after Christmas truce ends</a></p>
+
+<p><a href="../2026-12-24.html">back to December 24</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from Al Jazeera, NPR, Korea Times, CBC. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

@@ -3,10 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Macron calls for unbroken Ukraine ceasefire December 24 to January 8. - December 16, 2026</title>
+  <title>Macron calls for unbroken Ukraine ceasefire. - December 16, 2026</title>
   <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
 </head>
 <body>
+<script>
+var INK='rgba(0,0,0,0.6)', SOFT='rgba(0,0,0,0.2)';
+function setup(id){var c=document.getElementById(id);return {c:c,rc:rough.canvas(c),x:c.getContext('2d'),W:c.width,H:c.height};}
+function text(g,s,x,y,o){o=o||{};g.x.font=o.font||'11px serif';g.x.fillStyle=o.color||'#333';g.x.textAlign=o.align||'center';String(s).split('\n').forEach(function(l,i){g.x.fillText(l,x,y+i*13);});}
+function box(g,x,y,w,h,fill,stroke){var o={stroke:stroke||'#333',roughness:0.6};if(fill){o.fill=fill;o.fillStyle='solid';}g.rc.rectangle(x,y,w,h,o);}
+function line(g,a,b,c,d,col,wd){g.rc.line(a,b,c,d,{stroke:col||'#333',roughness:0.5,strokeWidth:wd||1});}
+function caption(g,s){text(g,s,10,g.H-8,{align:'left',color:'#666'});}
+function timeline(id,ev,cap){var g=setup(id),y=100,pad=70,step=(g.W-2*pad)/(ev.length-1);line(g,20,y,g.W-20,y);
+ev.forEach(function(e,i){var x=pad+i*step,up=i%2===0,f=i===ev.focus;var last=e[2];
+g.rc.circle(x,y,last?13:9,{fill:last?INK:SOFT,fillStyle:'solid',stroke:'#333',roughness:0.5});
+var n=e[1].split('\n').length;
+if(up){line(g,x,y-8,x,y-20,'#555');text(g,e[0],x,y-28-n*13,{font:'bold 11px serif'});text(g,e[1],x,y-28-(n-1)*13);}
+else{line(g,x,y+8,x,y+20,'#555');text(g,e[0],x,y+34,{font:'bold 11px serif'});text(g,e[1],x,y+49);}});caption(g,cap);}
+</script>
 
 <p><a href="../2026-12-16.html">back to December 16</a> · <a href="../../index.html">home</a></p>
 
@@ -14,170 +28,45 @@
 
 <h2>The proposal</h2>
 
-<p>French President Emmanuel Macron said Wednesday that France would work with Europeans, Ukrainians, Americans, and Russians to hold a continuous ceasefire in Ukraine from December 24 to January 8. The window covers Western Christmas, New Year's Eve and Day, and Orthodox Christmas. Macron said the goal was to let the holiday pauses grow into a permanent armistice. At the G20 in Miami, he told Russia it could have sanctions lifted in exchange for turning the ceasefires into a full armistice.</p>
+<p>French President Emmanuel Macron said Wednesday that France would work with Europeans, Ukrainians, Americans, and Russians to hold a continuous ceasefire in Ukraine. It would run from December 24 to January 8, covering Western Christmas, New Year, and Orthodox Christmas.</p>
 
-<p>The Kremlin said Russia did not want a temporary truce. Spokesman Dmitry Peskov gave no formal response to the armistice offer and said Russia's conditions for ending the war had not changed. Russia had already announced three separate 48-hour holiday ceasefires, covering each holiday individually. Macron's proposal differs by linking the three windows into a single unbroken 15-day pause.</p>
+<p>He called on all parties to let the holiday pauses <b>grow into a permanent armistice</b>. At the G20, Macron told Russia it could have sanctions lifted by turning the ceasefires into an armistice.</p>
 
-<canvas id="ceasefire-gantt" width="620" height="230" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="mc-gantt" width="640" height="210" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  const canvas = document.getElementById('ceasefire-gantt');
-  const rc = rough.canvas(canvas);
-  const ctx = canvas.getContext('2d');
-  const W = 620, H = 230;
-
-  // X axis: Dec 24 (day 0) to Jan 9 (day 16)
-  const padL = 195, padR = 20, padTop = 20, padBot = 48;
-  const plotW = W - padL - padR;
-  const totalDays = 16;
-  const pxPerDay = plotW / totalDays;
-
-  const rows = [
-    {
-      label: 'Russia: W. Christmas pause',
-      startDay: 0,   // Dec 24
-      endDay: 2,     // Dec 26
-      fill: 'rgba(0,0,0,0.3)',
-      y: padTop + 10
-    },
-    {
-      label: 'Russia: New Year pause',
-      startDay: 7,   // Dec 31
-      endDay: 9,     // Jan 2
-      fill: 'rgba(0,0,0,0.3)',
-      y: padTop + 60
-    },
-    {
-      label: 'Russia: Orthodox Christmas',
-      startDay: 13,  // Jan 7
-      endDay: 15,    // Jan 9
-      fill: 'rgba(0,0,0,0.3)',
-      y: padTop + 110
-    },
-    {
-      label: 'Macron: Unbroken proposal',
-      startDay: 0,   // Dec 24
-      endDay: 15,    // Jan 8
-      fill: 'rgba(0,0,0,0.6)',
-      y: padTop + 160
-    },
-  ];
-
-  const barH = 26;
-
-  rows.forEach(r => {
-    const x = padL + r.startDay * pxPerDay;
-    const bw = (r.endDay - r.startDay) * pxPerDay;
-    rc.rectangle(x, r.y, bw, barH, {
-      fill: r.fill, fillStyle: 'solid', stroke: '#333', roughness: 0.6
-    });
-    ctx.font = '10px serif';
-    ctx.fillStyle = '#333';
-    ctx.textAlign = 'right';
-    ctx.fillText(r.label, padL - 8, r.y + barH / 2 + 4);
-  });
-
-  // X axis baseline
-  const axisY = H - padBot + 2;
-  rc.line(padL, axisY, W - padR, axisY, { stroke: '#333', roughness: 0.5 });
-
-  // Date labels
-  const labels = [
-    { day: 0,  text: 'Dec 24' },
-    { day: 7,  text: 'Dec 31' },
-    { day: 8,  text: 'Jan 1' },
-    { day: 13, text: 'Jan 7' },
-    { day: 15, text: 'Jan 8' },
-  ];
-  labels.forEach(l => {
-    const x = padL + l.day * pxPerDay;
-    rc.line(x, axisY, x, axisY + 5, { stroke: '#555', roughness: 0.4 });
-    ctx.font = '9px serif';
-    ctx.fillStyle = '#888';
-    ctx.textAlign = 'center';
-    ctx.fillText(l.text, x, axisY + 16);
-  });
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('Proposed ceasefire windows: Russia (three 48-hour pauses) vs. Macron (one unbroken period).', padL, H - 5);
+var g=setup('mc-gantt'),x0=180,pd=(g.W-x0-30)/15;function X(d){return x0+d*pd;}
+var y1=40,y2=100;
+text(g,"Russia's three pauses",170,y1+18,{align:'right'});text(g,"Macron's proposal",170,y2+18,{align:'right',font:'bold 11px serif'});
+[[0,2,'Dec 24-26'],[7,9,'Dec 31-Jan 2'],[13,15,'Jan 6-8']].forEach(function(p){box(g,X(p[0]),y1,2*pd,28,SOFT);text(g,p[2],X(p[0]+1),y1-8);});
+box(g,X(0),y2,15*pd,28,INK);text(g,'Dec 24 to Jan 8, unbroken',X(7.5),y2-8);
+line(g,x0,150,X(15),150);
+[[0,'Dec 24'],[8,'Jan 1'],[15,'Jan 8']].forEach(function(t){line(g,X(t[0]),150,X(t[0]),156);text(g,t[1],X(t[0]),170);});
+caption(g,'The gaps between Russia\'s pauses are what an unbroken truce would close.');
 })();
 </script>
 
-<h2>The ceasefire framework so far</h2>
+<h2>Moscow's answer</h2>
 
-<p>Russia first agreed to holiday ceasefires on December 11, when Trump announced that Putin had accepted two pauses over New Year's and Orthodox Christmas. The formal Ukraine-Russia ceasefire framework was signed on December 12. Russia subsequently specified three 48-hour windows: Western Christmas (December 24-25), New Year (December 31-January 1), and Orthodox Christmas (January 7-8). Ukraine accepted the framework under pressure from Washington.</p>
+<p>The Kremlin said Russia did not want a temporary truce. Spokesman Dmitry Peskov gave no formal response to the armistice offer. No talks have been announced.</p>
 
-<p>The ceasefire framework has been fragile. Russia struck civilian buses in Zaporizhzhia on the same day the formal framework was signed on December 12. Zelensky has warned allies against normalizing Russia during the holiday period while fighting continues. France and several other European states have pushed for the gaps between the three windows to be closed, to prevent Russian forces from using the intervening days to advance.</p>
+<p>Russia had announced three 48-hour pauses on Monday. It warned that any Ukrainian violation would bring "an adequate response." The formal holiday ceasefire agreement was signed earlier, though fighting has continued in several sectors.</p>
 
-<canvas id="ceasefire-timeline" width="600" height="220" style="display:block; margin: 20px 0;"></canvas>
+<p>Belgium and Canada said Wednesday that they were joining a European anti-ballistic missile coalition discussed at the Paris security talks.</p>
+
+<canvas id="mc-time" width="640" height="220" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  const canvas = document.getElementById('ceasefire-timeline');
-  const rc = rough.canvas(canvas);
-  const ctx = canvas.getContext('2d');
-  const W = 600, H = 220;
-  const lineY = 90;
-
-  rc.line(30, lineY, W - 20, lineY, { stroke: '#333', roughness: 0.5 });
-
-  const events = [
-    { x: 60,  label: 'Trump: Putin\nagreed to\nceasefires', date: 'Dec 11', above: true },
-    { x: 170, label: 'Formal\nceasefire\nframework\nsigned', date: 'Dec 12', above: false },
-    { x: 290, label: 'Russia specifies\nthree 48-hr\nwindows', date: 'Dec 14', above: true },
-    { x: 420, label: 'Macron proposes\nunbroken\nDec 24-Jan 8', date: 'Dec 16', above: false },
-    { x: 540, label: 'Proposed\nceasefire\nstarts', date: 'Dec 24', above: true },
-  ];
-
-  events.forEach(e => {
-    const isLatest = e.date === 'Dec 16';
-    const isFuture = e.date === 'Dec 24';
-    rc.circle(e.x, lineY, isFuture ? 8 : isLatest ? 11 : 9, {
-      fill: isFuture ? 'transparent' : isLatest ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.35)',
-      fillStyle: 'solid', stroke: isFuture ? '#888' : '#333', roughness: 0.5
-    });
-    const lines = e.label.split('\n');
-    if (e.above) {
-      rc.line(e.x, lineY - 6, e.x, lineY - 26, { stroke: '#555', roughness: 0.4 });
-      ctx.font = '10px serif';
-      ctx.fillStyle = isFuture ? '#999' : '#333';
-      ctx.textAlign = 'center';
-      lines.forEach((ln, i) => ctx.fillText(ln, e.x, lineY - 48 + i * 12));
-      ctx.font = '9px serif';
-      ctx.fillStyle = '#888';
-      ctx.fillText(e.date, e.x, lineY - 48 + lines.length * 12 + 2);
-    } else {
-      rc.line(e.x, lineY + 6, e.x, lineY + 26, { stroke: '#555', roughness: 0.4 });
-      ctx.font = '9px serif';
-      ctx.fillStyle = '#888';
-      ctx.textAlign = 'center';
-      ctx.fillText(e.date, e.x, lineY + 42);
-      ctx.font = '10px serif';
-      ctx.fillStyle = '#333';
-      lines.forEach((ln, i) => ctx.fillText(ln, e.x, lineY + 54 + i * 12));
-    }
-  });
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('Ukraine ceasefire proposal sequence, December 11-24, 2026.', 30, H - 8);
+timeline('mc-time', [["Dec 11", "Trump says Putin\nagreed to pauses", false], ["Dec 12", "Ceasefire\nagreement signed", false], ["Dec 14", "Russia sets out\nthree windows", false], ["Dec 16", "Macron proposes\nunbroken truce", true]], "How the holiday ceasefire plan developed.");
 })();
 </script>
-
-<h2>Sanctions and the anti-missile coalition</h2>
-
-<p>Macron's offer to lift sanctions in exchange for an armistice represented a significant departure from the European position, which has generally held that sanctions can only be lifted after Russian forces withdraw from occupied Ukrainian territory. The offer was not coordinated with other European governments before Macron made it at the G20. Germany and Poland said Wednesday that any sanctions relief would require a full withdrawal, not just a ceasefire.</p>
-
-<p>At Paris security talks on Wednesday, Belgium and Canada said they were joining a European anti-ballistic missile coalition. The coalition, which France and several other EU states had been forming since October, is designed to provide coverage against ballistic missile attacks on European cities. Canada's membership would bring North American radar and interceptor capabilities into the network. No formal treaty was announced; members said the arrangement would operate under existing NATO structures.</p>
 
 <p>See also: <a href="../2026-12-14/russia-ceasefires.html">Dec 14: Russia announces three holiday ceasefires in Ukraine.</a></p>
-<p>See also: <a href="../2026-12-11/trump-putin-ceasefire.html">Dec 11: Trump says Putin agreed to holiday ceasefires. Zelensky supports.</a></p>
-<p>See also: <a href="../2026-12-13/ukraine-warning.html">Dec 13: Zelensky warns allies not to normalize Russia while attacks continue.</a></p>
-<p>See also: <a href="../2026-12-15/ukraine-pows.html">Dec 15: Ukraine and Russia exchange 500 prisoners each in largest swap of the war.</a></p>
+<p>See also: <a href="../2026-12-11/trump-putin-ceasefire.html">Dec 11: Trump says Putin agreed to holiday ceasefires.</a></p>
+<p>See also: <a href="../2026-12-13/ukraine-warning.html">Dec 13: Zelensky warns allies not to normalize Russia.</a></p>
+<p>See also: <a href="../2026-12-15/ukraine-pows.html">Dec 15: Ukraine and Russia swap prisoners of war.</a></p>
 
-<p><a href="https://www.reuters.com/world/europe/ukraine-war/" target="_blank">Reuters: Ukraine war coverage</a></p>
+<p><a href="https://www.reuters.com/world/europe/" target="_blank">Reuters: Europe coverage</a></p>
 
 <p><a href="../2026-12-16.html">back to December 16</a> · <a href="../../index.html">home</a></p>
 

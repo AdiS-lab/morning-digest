@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Protest against Eisenkot government turns violent in Tel Aviv. - December 26, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+<script>
+var INK='rgba(0,0,0,0.6)', SOFT='rgba(0,0,0,0.2)';
+function setup(id){var c=document.getElementById(id);return {c:c,rc:rough.canvas(c,{options:{seed:7}}),x:c.getContext('2d'),W:c.width,H:c.height};}
+function text(g,s,x,y,o){o=o||{};g.x.font=o.font||'11px serif';g.x.fillStyle=o.color||'#333';g.x.textAlign=o.align||'center';String(s).split('\n').forEach(function(l,i){g.x.fillText(l,x,y+i*13);});}
+function box(g,x,y,w,h,fill){var o={stroke:'#333',roughness:0.6};if(fill){o.fill=fill;o.fillStyle='solid';}g.rc.rectangle(x,y,w,h,o);}
+function line(g,a,b,c,d,col){g.rc.line(a,b,c,d,{stroke:col||'#333',roughness:0.5});}
+function caption(g,s){text(g,s,10,g.H-8,{align:'left',color:'#666'});}
+function timeline(id,ev,cap){var g=setup(id),y=90,pad=75,step=(g.W-2*pad)/(ev.length-1);line(g,20,y,g.W-20,y);
+ev.forEach(function(e,i){var x=pad+i*step,f=e[2],n=e[1].split('\n').length;
+g.rc.circle(x,y,f?14:9,{fill:f?INK:SOFT,fillStyle:'solid',stroke:'#333',roughness:0.5});
+if(i%2===0){line(g,x,y-9,x,y-20,'#555');text(g,e[0],x,y-28-n*13,{font:'bold 11px serif'});text(g,e[1],x,y-28-(n-1)*13);}
+else{line(g,x,y+9,x,y+20,'#555');text(g,e[0],x,y+34,{font:'bold 11px serif'});text(g,e[1],x,y+49);}});caption(g,cap);}
+function hbar(id,rows,max,cap,head){var g=setup(id),x0=170,sc=(g.W-x0-110)/max;text(g,head,10,16,{align:'left',color:'#666'});
+line(g,x0,26,x0,30+rows.length*40);
+rows.forEach(function(r,i){var y=34+i*40,w=Math.max(r[1]*sc,3);text(g,r[0],x0-10,y+15,{align:'right'});box(g,x0,y,w,22,r[3]?INK:SOFT);text(g,r[2],x0+w+8,y+15,{align:'left',font:'12px serif'});});caption(g,cap);}
+function table(id,cols,rows,cap){var g=setup(id),rh=44,y0=10,total=cols.reduce(function(a,c){return a+c[1];},0),x=10;
+box(g,10,y0,total,24,'rgba(0,0,0,0.08)');
+cols.forEach(function(c){text(g,c[0],x+8,y0+16,{align:'left',font:'bold 11px serif'});x+=c[1];});
+rows.forEach(function(r,i){var y=y0+24+i*rh,cx=10;cols.forEach(function(c,j){box(g,cx,y,c[1],rh);text(g,r[j],cx+8,y+(r[j].indexOf('\n')<0?26:19),{align:'left'});cx+=c[1];});});caption(g,cap);}
+</script>
+
+<p><a href="../2026-12-26.html">back to December 26</a> · <a href="../../index.html">home</a></p>
+
+<h1>Protest against Eisenkot government turns violent in Tel Aviv.</h1>
+
+<h2>Saturday night</h2>
+
+<p>Supporters of former Prime Minister Benjamin Netanyahu rallied in Tel Aviv on December 26. Estimates of the crowd ranged from thousands to tens of thousands. Protesters broke through police lines at Kaplan Junction and blocked the Ayalon Highway for about seven hours. It reopened shortly before 4 a.m. on Sunday.</p>
+
+<p>A Border Police vehicle was set on fire. Police said rioters threw rocks and firecrackers and stabbed a police horse. Reporters were attacked, some protesters chanted anti-Arab slogans, and Arab residents were reported attacked. Police said about 100 people were arrested. Counts of injured officers ranged from 31 to 37. Rescue services said they treated about 123 people.</p>
+
+<canvas id="ta-compare" width="600" height="230" style="display:block; margin: 20px 0;"></canvas>
+<script>
+hbar("ta-compare", [["Officers hurt, Dec 19",43,"43",false],["Officers hurt, Dec 26",37,"31 to 37",true],["Arrests, Dec 19",45,"45",false],["Arrests, Dec 26",100,"about 100",true]], 100, "Police figures for the last two Saturday protests. Dec 26 officer bar shows the high count.", "people");
+</script>
+
+<h2>The two leaders</h2>
+
+<p>Netanyahu called the rallies a fight for Israelis' home and identity. He urged supporters to avoid violence. He also called Arab parties "the greatest enemies of democracy" and accused the government of selling out the country to supporters of terrorism.</p>
+
+<p>Prime Minister <b>Gadi Eisenkot</b> said those were lies designed to set the streets ablaze. He defended peaceful protest and promised a firm hand against violence. He said he would convene security officials and ministers on a comprehensive response to the violence and racism.</p>
+
+<h2>Background</h2>
+
+<p>The Knesset approved Eisenkot's government on December 10 by 58 votes to 50. It relies on outside support from two Arab-led parties. This was the third weekly protest Netanyahu has called since then.</p>
+
+<canvas id="ta-time" width="640" height="200" style="display:block; margin: 20px 0;"></canvas>
+<script>
+timeline("ta-time", [["Dec 10","Eisenkot takes\noffice",false],["Dec 13","Rallies for and\nagainst",false],["Dec 19","Highway blocked,\n43 officers hurt",false],["Dec 26","Riot and highway\nblockade",true]], "Protests since the new government took office.");
+</script>
+
+<p>See also: <a href="beirut-strike.html">Dec 26: Israel kills Hezbollah commander near Beirut.</a></p>
+<p>See also: <a href="../2026-12-20/israel-protests.html">Dec 20: Largest rally since Eisenkot took office.</a></p>
+<p>See also: <a href="../2026-12-10/eisenkot-pm.html">Dec 10: Eisenkot sworn in as prime minister.</a></p>
+
+<p><a href="https://www.jpost.com/israel-news/politics-and-diplomacy/article-919389" target="_blank">Jerusalem Post: Right-wing protests turn violent in Tel Aviv</a></p>
+
+<p><a href="../2026-12-26.html">back to December 26</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from Jerusalem Post, Times of Israel, Haaretz, NBC News, Al Jazeera, Israel National News and others. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

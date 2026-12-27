@@ -31,10 +31,10 @@
   rc.line(pad.left, lineY, W - pad.right, lineY, { stroke: '#333', roughness: 0.5 });
 
   const events = [
-    { x: 80,  year: '2020', label: 'UAE and\nBahrain\nnormalize', above: true, highlight: false },
-    { x: 190, year: 'Sep 2020', label: 'Sudan\nnormalizes', above: false, highlight: false },
+    { x: 80,  year: 'Sep 2020', label: 'UAE and\nBahrain\nnormalize', above: true, highlight: false },
+    { x: 190, year: 'Oct 2020', label: 'Sudan\nnormalizes', above: false, highlight: false },
     { x: 300, year: 'Dec 2020', label: 'Morocco\nnormalizes', above: true, highlight: true },
-    { x: 420, year: 'Sep 2023', label: 'Morocco-Israel\nembassies\nreaffirmed', above: false, highlight: false },
+    { x: 420, year: 'Sep 2026', label: 'Full\nembassies\ncommitment', above: false, highlight: false },
     { x: 530, year: 'Dec 2026', label: 'Morocco\nappoints\nambassador', above: true, highlight: true },
   ];
 
@@ -84,13 +84,13 @@
 
 <p>The appointment of a resident ambassador is a standard diplomatic step that Morocco had not taken for the first six years of the relationship, citing public opinion and sensitivity around the Palestinian question. Eisenkot's government has signaled an interest in deepening the accords and has moved quickly on several normalization items in its first days in office. Israel has not yet confirmed its own ambassador appointment to Rabat, though officials said one would follow shortly.</p>
 
-<canvas id="accords-table" width="560" height="210" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="accords-table" width="560" height="230" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
   const canvas = document.getElementById('accords-table');
   const rc = rough.canvas(canvas);
   const ctx = canvas.getContext('2d');
-  const W = 560, H = 210;
+  const W = 560, H = 230;
 
   const headers = ['Country', 'Year', 'Resident ambassador'];
   const rows = [

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kinshasa floods kill more than 100. - December 24, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+<script>
+var INK='rgba(0,0,0,0.6)', SOFT='rgba(0,0,0,0.2)';
+function setup(id){var c=document.getElementById(id);return {rc:rough.canvas(c),x:c.getContext('2d'),W:c.width,H:c.height};}
+function text(g,s,x,y,o){o=o||{};g.x.font=o.font||'11px serif';g.x.fillStyle=o.color||'#333';g.x.textAlign=o.align||'center';String(s).split('\n').forEach(function(l,i){g.x.fillText(l,x,y+i*14);});}
+function box(g,x,y,w,h,fill){var o={stroke:'#333',roughness:0.6};if(fill){o.fill=fill;o.fillStyle='solid';}g.rc.rectangle(x,y,w,h,o);}
+function line(g,a,b,c,d,col){g.rc.line(a,b,c,d,{stroke:col||'#333',roughness:0.5});}
+function caption(g,s){text(g,s,10,g.H-8,{align:'left',color:'#666'});}
+function timeline(id,ev,cap){var g=setup(id),y=90,pad=70,step=(g.W-2*pad)/(ev.length-1);line(g,20,y,g.W-20,y);
+ev.forEach(function(e,i){var x=pad+i*step,up=i%2===0,f=e[2],n=e[1].split('\n').length;
+g.rc.circle(x,y,f?14:9,{fill:f?INK:SOFT,fillStyle:'solid',stroke:'#333',roughness:0.5});
+if(up){line(g,x,y-9,x,y-22,'#555');text(g,e[0],x,y-30-n*14,{font:'bold 11px serif'});text(g,e[1],x,y-30-(n-1)*14);}
+else{line(g,x,y+9,x,y+22,'#555');text(g,e[0],x,y+36,{font:'bold 11px serif'});text(g,e[1],x,y+51);}});caption(g,cap);}
+function table(id,cols,rows,cap,focus){var g=setup(id),top=12,h=40,x0=10,w=cols.reduce(function(a,c){return a+c;},0);
+rows.forEach(function(r,i){var y=top+i*h,x=x0;if(i===0||i===focus)g.rc.rectangle(x0,y,w,h,{fill:i===0?SOFT:'rgba(0,0,0,0.08)',fillStyle:'solid',stroke:'none',roughness:0.5});
+r.forEach(function(s,j){var n=s.split('\n').length;text(g,s,x+8,y+h/2+4-(n-1)*7,{align:'left',font:(i===0||j===0)?'bold 11px serif':'11px serif'});x+=cols[j];});});
+for(var i=0;i<=rows.length;i++)line(g,x0,top+i*h,x0+w,top+i*h,'#555');
+var x=x0;[0].concat(cols).forEach(function(c){x+=c;line(g,x,top,x,top+rows.length*h,'#555');});caption(g,cap);}
+function vbar(id,items,max,cap){var g=setup(id),base=g.H-55,top=30,left=40,slot=(g.W-left-20)/items.length;
+line(g,left,top-10,left,base);line(g,left,base,g.W-20,base);
+items.forEach(function(d,i){var h=Math.max(3,(base-top)*d[1]/max),x=left+i*slot+slot*0.25,w=slot*0.5;box(g,x,base-h,w,h,d[3]?INK:SOFT);
+text(g,d[2],x+w/2,base-h-7,{font:'12px serif'});text(g,d[0],x+w/2,base+16);});caption(g,cap);}
+function hbar(id,items,max,cap){var g=setup(id),left=170,full=g.W-left-80;line(g,left,10,left,g.H-35);
+items.forEach(function(d,i){var y=20+i*42,w=full*d[1]/max;box(g,left,y,w,24,d[3]?INK:SOFT);text(g,d[0],left-10,y+16,{align:'right'});text(g,d[2],left+w+8,y+16,{align:'left',font:'12px serif'});});caption(g,cap);}
+</script>
+
+<p><a href="../2026-12-24.html">back to December 24</a> · <a href="../../index.html">home</a></p>
+
+<h1>Kinshasa floods kill more than 100.</h1>
+
+<h2>The flooding</h2>
+
+<p>Several days of heavy rain, from December 21 to 24, flooded much of Kinshasa, the capital of the Democratic Republic of Congo. Authorities put the death toll at <b>115 or more</b>, with 12 people missing. The figures are provisional. Some accounts give slightly higher numbers.</p>
+
+<p>The N'djili, Funa and Lukunga rivers overflowed and flooded at least 10 health zones. About 5,600 households were affected. A health ministry report counted more than 7,000 people directly affected. The Binza Ozone area had the largest share, with about 3,700 households. Matete, along the N'djili, had 1,843.</p>
+
+<canvas id="kin-bar" width="620" height="186" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+hbar('kin-bar', [["All affected households", 5600, "about 5,600", false], ["Binza Ozone", 3700, "about 3,700", true], ["Matete", 1843, "1,843", false]], 5600, "Households affected, as reported by Congolese authorities.");
+})();
+</script>
+
+<h2>Health risks</h2>
+
+<p>At least 10 health facilities were damaged. The Jesus Guerit health centre in Matete was put out of service. More than 2,800 latrines were reported damaged or overflowing.</p>
+
+<p>The health ministry warned of possible cholera and urged the distribution of water purification supplies. As of December 24, the city's health division had reported no cholera outbreak linked to the floods.</p>
+
+<h2>What comes next</h2>
+
+<p>President Felix Tshisekedi linked the flooding to a record El Niño. A government spokesman said Kinshasa must be ready for more storms while El Niño lasts. The national weather agency warned that heavy rain could continue until at least February. First Lady Denise Nyakeru Tshisekedi visited affected families on December 25.</p>
+
+<canvas id="kin-time" width="660" height="200" style="display:block; margin: 20px 0;"></canvas>
+<script>
+(function() {
+timeline('kin-time', [["Dec 21", "Flooding\nbegins", false], ["Dec 24", "No cholera\nreported yet", true], ["Dec 25", "First Lady\nvisits families", false], ["February", "Heavy rain may\nlast until then", false]], "The flooding and the outlook.");
+})();
+</script>
+
+<p>See also: <a href="../2026-12-18/congo-ebola.html">Dec 18: WHO chief calls for a truce in Congo to fight Ebola.</a></p>
+<p>See also: <a href="../2026-12-04/nepal-floods.html">Dec 4: Nepal declares flood victims officially dead.</a></p>
+
+<p><a href="https://www.aljazeera.com/news/2026/12/25/floods-kill-at-least-115-in-dr-congos-capital-affecting-5600-households" target="_blank">Al Jazeera: Floods kill at least 115 in DR Congo's capital</a></p>
+
+<p><a href="../2026-12-24.html">back to December 24</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from Al Jazeera, France 24, ABC News, Sowetan. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

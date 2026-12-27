@@ -14,7 +14,7 @@
 
 <h2>Three vessels hit on Day 13</h2>
 
-<p>Iran's Islamic Revolutionary Guard Corps announced on Thursday that three commercial tankers struck sea mines and caught fire in the Strait of Hormuz. All three vessels were in international waters, according to the United States Navy. The fires were brought under control by afternoon. No crew fatalities were confirmed, though several sailors were treated for injuries. The incidents raised the total number of mine strikes recorded by the International Maritime Organization since the blockade began to more than 150.</p>
+<p>Iran's Islamic Revolutionary Guard Corps announced on Thursday that three commercial tankers struck sea mines and caught fire in the Strait of Hormuz. All three vessels were in international waters, according to the United States Navy. The fires were brought under control by afternoon. No crew fatalities were confirmed, though several sailors were treated for injuries. The incidents raised the total number of ship incidents recorded around the strait by the International Maritime Organization since the blockade began to more than 150.</p>
 
 <p>The incidents occurred over a span of roughly four hours in the early morning. Two of the tankers were crude carriers flagged to Panama. The third was a liquefied natural gas carrier flagged to the Marshall Islands. Lloyd's of London said war risk premiums for Hormuz passage were revised upward following the strikes.</p>
 
@@ -89,7 +89,7 @@
   ctx.font = '10px serif';
   ctx.fillStyle = '#333';
   ctx.textAlign = 'left';
-  ctx.fillText('$142', px(1) + 8, py(142) - 4);
+  ctx.fillText('$142', px(1) + 8, py(142) + 16);
 
   // Title
   ctx.font = '11px serif';
@@ -117,7 +117,7 @@
   const ctx = canvas.getContext('2d');
   const rc = rough.canvas(canvas);
   const W = 520, H = 195;
-  const pad = { top: 20, right: 20, bottom: 35, left: 150 };
+  const pad = { top: 20, right: 45, bottom: 35, left: 150 };
   const plotW = W - pad.left - pad.right;
   const maxVal = 85;
 

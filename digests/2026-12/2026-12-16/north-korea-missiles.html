@@ -3,10 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>North Korea fires ballistic missiles toward Yellow Sea. Third weapons test this week. - December 16, 2026</title>
+  <title>North Korea fires ballistic missiles toward Yellow Sea. - December 16, 2026</title>
   <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
 </head>
 <body>
+<script>
+var INK='rgba(0,0,0,0.6)', SOFT='rgba(0,0,0,0.2)';
+function setup(id){var c=document.getElementById(id);return {c:c,rc:rough.canvas(c),x:c.getContext('2d'),W:c.width,H:c.height};}
+function text(g,s,x,y,o){o=o||{};g.x.font=o.font||'11px serif';g.x.fillStyle=o.color||'#333';g.x.textAlign=o.align||'center';String(s).split('\n').forEach(function(l,i){g.x.fillText(l,x,y+i*13);});}
+function box(g,x,y,w,h,fill,stroke){var o={stroke:stroke||'#333',roughness:0.6};if(fill){o.fill=fill;o.fillStyle='solid';}g.rc.rectangle(x,y,w,h,o);}
+function line(g,a,b,c,d,col,wd){g.rc.line(a,b,c,d,{stroke:col||'#333',roughness:0.5,strokeWidth:wd||1});}
+function caption(g,s){text(g,s,10,g.H-8,{align:'left',color:'#666'});}
+function timeline(id,ev,cap){var g=setup(id),y=100,pad=70,step=(g.W-2*pad)/(ev.length-1);line(g,20,y,g.W-20,y);
+ev.forEach(function(e,i){var x=pad+i*step,up=i%2===0,f=i===ev.focus;var last=e[2];
+g.rc.circle(x,y,last?13:9,{fill:last?INK:SOFT,fillStyle:'solid',stroke:'#333',roughness:0.5});
+var n=e[1].split('\n').length;
+if(up){line(g,x,y-8,x,y-20,'#555');text(g,e[0],x,y-28-n*13,{font:'bold 11px serif'});text(g,e[1],x,y-28-(n-1)*13);}
+else{line(g,x,y+8,x,y+20,'#555');text(g,e[0],x,y+34,{font:'bold 11px serif'});text(g,e[1],x,y+49);}});caption(g,cap);}
+</script>
 
 <p><a href="../2026-12-16.html">back to December 16</a> · <a href="../../index.html">home</a></p>
 
@@ -14,148 +28,41 @@
 
 <h2>Wednesday's launches</h2>
 
-<p>North Korea launched multiple close-range ballistic missiles toward the Yellow Sea on Wednesday afternoon, South Korea's Ministry of National Defense said. The launches came from North Pyongan province, roughly 90 miles north of Pyongyang. South Korean and U.S. forces tracked the missiles, which fell into international waters. Japan's Defense Ministry said the launches did not threaten Japanese territory. South Korea placed its military on heightened alert following the launches.</p>
+<p>North Korea launched multiple close-range ballistic missiles toward the Yellow Sea on Wednesday afternoon, South Korea's Ministry of National Defense said. The launches came from North Pyongan province, roughly 90 miles north of Pyongyang.</p>
 
-<p>It was North Korea's third day of weapons tests in a week, following short-range missiles fired toward eastern waters on December 10 and December 14. The tests were the most concentrated series of launches since a similar run in June 2026. Senior North Korean official Kim Jong Sik said Tuesday that U.S.-South Korean joint activities had given "further impetus for accelerating our nuclear activities."</p>
+<p><b>It was North Korea's third day of weapons tests in a week.</b> Short-range missiles were fired toward eastern waters on December 14. Wednesday's launches went the other way, to the west.</p>
 
-<canvas id="nk-tests" width="520" height="280" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="nk-map" width="640" height="220" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  const canvas = document.getElementById('nk-tests');
-  const rc = rough.canvas(canvas);
-  const ctx = canvas.getContext('2d');
-  const W = 520, H = 280;
-  const pad = { top: 20, right: 30, bottom: 50, left: 45 };
-  const plotW = W - pad.left - pad.right;
-  const plotH = H - pad.top - pad.bottom;
-
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const tests  = [1, 2, 0, 1, 0, 3, 0, 1, 1, 1, 0, 3];
-  const maxVal = 4;
-  const n = months.length;
-  const barW = plotW / n * 0.6;
-  const gap   = plotW / n;
-
-  [1, 2, 3, 4].forEach(v => {
-    const y = pad.top + (1 - v / maxVal) * plotH;
-    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
-    ctx.font = '10px serif';
-    ctx.fillStyle = '#888';
-    ctx.textAlign = 'right';
-    ctx.fillText(v, pad.left - 6, y + 4);
-  });
-
-  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-
-  ctx.save();
-  ctx.translate(12, pad.top + plotH / 2);
-  ctx.rotate(-Math.PI / 2);
-  ctx.font = '10px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'center';
-  ctx.fillText('test days', 0, 0);
-  ctx.restore();
-
-  tests.forEach((v, i) => {
-    if (v === 0) {
-      ctx.font = '10px serif';
-      ctx.fillStyle = '#888';
-      ctx.textAlign = 'center';
-      ctx.fillText(months[i], pad.left + i * gap + gap / 2, H - pad.bottom + 16);
-      return;
-    }
-    const x = pad.left + i * gap + (gap - barW) / 2;
-    const bh = (v / maxVal) * plotH;
-    const y = pad.top + plotH - bh;
-    const isDec = i === 11;
-    rc.rectangle(x, y, barW, bh, {
-      fill: isDec ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)',
-      fillStyle: 'solid', stroke: '#333', roughness: 0.7
-    });
-    ctx.font = isDec ? 'bold 10px serif' : '10px serif';
-    ctx.fillStyle = '#333';
-    ctx.textAlign = 'center';
-    ctx.fillText(months[i], pad.left + i * gap + gap / 2, H - pad.bottom + 16);
-    ctx.font = '10px serif';
-    ctx.fillStyle = isDec ? '#fff' : '#333';
-    if (bh > 18) ctx.fillText(v, x + barW / 2, y + bh / 2 + 4);
-  });
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('North Korea weapons test days by month, 2026. December total through Dec 16.', pad.left, H - 5);
+var g=setup('nk-map');
+box(g,230,30,180,150,SOFT);text(g,'North Korea',320,108,{font:'bold 11px serif'});
+g.rc.circle(300,140,7,{fill:INK,fillStyle:'solid',roughness:0.5});text(g,'Pyongyang',308,144,{align:'left'});
+g.rc.circle(300,60,9,{fill:INK,fillStyle:'solid',roughness:0.5});text(g,'North Pyongan',310,54,{align:'left'});
+text(g,'Yellow Sea\n(west)',80,100,{font:'bold 11px serif'});text(g,'Eastern waters',560,100,{font:'bold 11px serif'});
+function arrow(a,b,c,d,col){line(g,a,b,c,d,col,2);var t=Math.atan2(d-b,c-a);[2.6,-2.6].forEach(function(s){line(g,c,d,c+10*Math.cos(t+s),d+10*Math.sin(t+s),col,2);});}
+arrow(292,62,130,92,'#333');text(g,'Dec 16',190,64);
+arrow(414,110,505,100,'#777');text(g,'Dec 14',460,90);
+caption(g,'Direction of fire. Schematic, not to scale. The December 14 launch site is not reported here.');
 })();
 </script>
 
-<h2>Pattern of tests</h2>
+<h2>The message from Pyongyang</h2>
 
-<p>North Korea has conducted multiple weapons test series in 2026, typically in clusters of two to four events over a short period. Prior clusters occurred in February, June, and August. The December cluster follows the same pattern. The June series, which involved three test days, coincided with U.S.-South Korean joint air exercises. The December tests come ahead of a ruling party meeting in Pyongyang set for late December, at which Kim Jong Un is expected to announce defense policy priorities for 2027.</p>
+<p>Senior North Korean official Kim Jong Sik spoke on Tuesday, a day before the launches. He said U.S.-South Korean joint activities had given "further impetus for accelerating our nuclear activities."</p>
 
-<p>Kim Jong Sik, a senior official in North Korea's weapons development program, said Tuesday that "decisive steps to strengthen our nuclear posture" would be proposed at the late-December party meeting. South Korean analysts said the tests are likely intended to demonstrate progress ahead of that meeting and to signal displeasure with the pace of diplomatic engagement with Washington. The Trump administration has not publicly responded to the December test series.</p>
+<p>Decisive steps to strengthen North Korea's nuclear posture would be proposed at a ruling party meeting set for late December. That meeting is the next event to watch.</p>
 
-<canvas id="nk-timeline" width="560" height="210" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="nk-time" width="640" height="220" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
-  const canvas = document.getElementById('nk-timeline');
-  const rc = rough.canvas(canvas);
-  const ctx = canvas.getContext('2d');
-  const W = 560, H = 210;
-  const lineY = 85;
-
-  rc.line(30, lineY, W - 20, lineY, { stroke: '#333', roughness: 0.5 });
-
-  const events = [
-    { x: 60,  label: 'Short-range\nmissiles,\neastern waters', date: 'Dec 10', above: true },
-    { x: 200, label: 'Short-range\nmissiles,\neastern waters', date: 'Dec 14', above: false },
-    { x: 350, label: 'Ballistic missiles,\nYellow Sea,\nN. Pyongan', date: 'Dec 16', above: true },
-    { x: 490, label: 'Ruling party\nmeeting,\nnuclear posture', date: 'Late Dec', above: false },
-  ];
-
-  events.forEach(e => {
-    const isLatest = e.date === 'Dec 16';
-    const isFuture = e.date === 'Late Dec';
-    rc.circle(e.x, lineY, isFuture ? 8 : isLatest ? 12 : 9, {
-      fill: isFuture ? 'transparent' : isLatest ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.35)',
-      fillStyle: 'solid', stroke: isFuture ? '#888' : '#333', roughness: 0.5
-    });
-    const lines = e.label.split('\n');
-    if (e.above) {
-      rc.line(e.x, lineY - 6, e.x, lineY - 26, { stroke: '#555', roughness: 0.4 });
-      ctx.font = '10px serif';
-      ctx.fillStyle = isFuture ? '#999' : '#333';
-      ctx.textAlign = 'center';
-      lines.forEach((ln, i) => ctx.fillText(ln, e.x, lineY - 46 + i * 12));
-      ctx.font = '9px serif';
-      ctx.fillStyle = '#888';
-      ctx.fillText(e.date, e.x, lineY - 46 + lines.length * 12 + 2);
-    } else {
-      rc.line(e.x, lineY + 6, e.x, lineY + 26, { stroke: '#555', roughness: 0.4 });
-      ctx.font = '9px serif';
-      ctx.fillStyle = '#888';
-      ctx.textAlign = 'center';
-      ctx.fillText(e.date, e.x, lineY + 42);
-      ctx.font = '10px serif';
-      ctx.fillStyle = isFuture ? '#999' : '#333';
-      lines.forEach((ln, i) => ctx.fillText(ln, e.x, lineY + 54 + i * 12));
-    }
-  });
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('North Korea weapons test sequence, December 2026, and upcoming party meeting.', 30, H - 8);
+timeline('nk-time', [["Dec 14", "Short-range missiles\ntoward the east", false], ["Dec 15", "Official warns of\nnuclear steps", false], ["Dec 16", "Ballistic missiles\ntoward Yellow Sea", true], ["Late Dec", "Ruling party\nmeeting", false]], "Recent launches and the meeting ahead.");
 })();
 </script>
 
-<h2>Regional response</h2>
 
-<p>South Korea's military said it was monitoring the situation closely and had convened an emergency meeting of its national security council. Japan's coast guard issued a navigation advisory for the Yellow Sea region. The U.S. Indo-Pacific Command said U.S. and South Korean forces were tracking the launches and that there was no immediate threat to U.S. territory or its allies. The launches did not appear to involve nuclear-capable intermediate or intercontinental missiles.</p>
 
-<p>The Yellow Sea launches are distinct from North Korea's earlier December tests, which were directed toward eastern waters and involved shorter-range systems. The Yellow Sea direction is considered more provocative by South Korea because it places missiles on a trajectory toward South Korean waters. No debris or missile fragments had been recovered as of Wednesday evening. South Korea and Japan were expected to file a joint protest with the UN Security Council.</p>
-
-<p><a href="https://www.reuters.com/world/asia-pacific/north-korea/" target="_blank">Reuters: North Korea coverage</a></p>
+<p><a href="https://www.reuters.com/world/asia-pacific/" target="_blank">Reuters: Asia Pacific coverage</a></p>
 
 <p><a href="../2026-12-16.html">back to December 16</a> · <a href="../../index.html">home</a></p>
 

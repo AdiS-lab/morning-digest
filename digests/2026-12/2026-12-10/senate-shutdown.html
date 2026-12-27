@@ -33,7 +33,7 @@
   const bars = [
     { label: 'Yes (344)', value: 344, fill: '#2a8c46', stroke: '#1f6b34' },
     { label: 'No (74)', value: 74, fill: '#c33', stroke: '#a22' },
-    { label: 'Not voting (17)', value: 17, fill: 'rgba(0,0,0,0.18)', stroke: '#888' },
+    { label: 'Not voting (15)', value: 15, fill: 'rgba(0,0,0,0.18)', stroke: '#888' },
   ];
 
   bars.forEach((b, i) => {
@@ -54,7 +54,7 @@
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
-  ctx.fillText('House vote on continuing resolution, December 9. 435 seats total.', pad.left, H - 8);
+  ctx.fillText('House vote on the continuing resolution, December 9.', pad.left, H - 8);
 })();
 </script>
 
@@ -64,13 +64,13 @@
 
 <p>Defense Secretary Pete Hegseth's draft memo outlining procedures to pause Ukraine support remained unsigned as of Thursday evening. The memo, reported earlier this week, would halt shipments of certain munitions pending a policy review. Congressional Democrats said the memo was evidence that the administration planned to use a shutdown as a pretext for a policy change that Congress had not authorized. Republican leaders said they expected the Senate to pass the CR and avert the shutdown before the deadline.</p>
 
-<canvas id="shutdown-timeline" width="600" height="195" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="shutdown-timeline" width="600" height="225" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
   const canvas = document.getElementById('shutdown-timeline');
   const rc = rough.canvas(canvas);
   const ctx = canvas.getContext('2d');
-  const W = 600, H = 195;
+  const W = 600, H = 225;
   const pad = { left: 40, right: 40, top: 28, bottom: 30 };
   const plotW = W - pad.left - pad.right;
   const lineY = H / 2;
@@ -78,18 +78,17 @@
   rc.line(pad.left, lineY, W - pad.right, lineY, { stroke: '#333', roughness: 0.5 });
 
   const events = [
-    { pos: 0.0,  label: 'Nov 30\nFY27 funds\nexpired',         above: false },
-    { pos: 0.25, label: 'Dec 9\nHouse passes\nCR 344-74',       above: true },
-    { pos: 0.52, label: 'Dec 10\nSenate takes\nup CR',          above: false },
-    { pos: 0.80, label: 'Dec 11\nmidnight\ndeadline',           above: true },
-    { pos: 1.0,  label: 'Mar 19\nCR expires\nif passed',        above: false },
+    { pos: 0.03, label: 'Dec 9\nHouse passes\nCR 344-74',   above: true },
+    { pos: 0.34, label: 'Dec 10\nSenate takes\nup CR',      above: false },
+    { pos: 0.65, label: 'Dec 11\nmidnight\ndeadline',       above: true },
+    { pos: 0.96, label: 'Mar 19\nCR expires\nif passed',    above: false },
   ];
 
   events.forEach(ev => {
     const x = pad.left + ev.pos * plotW;
     const stemLen = 52;
     const stemY = ev.above ? lineY - stemLen : lineY + stemLen;
-    const isFocal = ev.pos >= 0.75 && ev.pos < 1.0;
+    const isFocal = ev.pos === 0.65;
 
     rc.circle(x, lineY, 8, {
       fill: isFocal ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.2)',
@@ -102,10 +101,7 @@
     ctx.fillStyle = isFocal ? '#333' : '#555';
     ctx.textAlign = 'center';
     if (ev.above) {
-      lines.forEach((l, li) => ctx.fillText(l, x, stemY - 14 + (li - (lines.length - 1)) * 11 + (lines.length - 1) * 11));
-      ctx.fillText(lines[0], x, stemY - 24);
-      ctx.fillText(lines[1], x, stemY - 13);
-      if (lines[2]) ctx.fillText(lines[2], x, stemY - 2);
+      lines.forEach((l, li) => ctx.fillText(l, x, stemY - 26 + li * 11));
     } else {
       ctx.fillText(lines[0], x, stemY + 12);
       ctx.fillText(lines[1], x, stemY + 23);
@@ -124,7 +120,7 @@
 
 <p>If the Senate passes the CR, the government remains funded through March 19 at fiscal year 2026 spending levels. Farm program subsidies and certain disaster assistance payments would continue under existing authority even without a new farm bill. Section 702 surveillance authority, which expired in September, would not be renewed by the CR and would require separate legislation.</p>
 
-<p>If the Senate fails to pass a bill by midnight Friday and the government shuts down, roughly 800,000 federal workers would be furloughed or required to work without pay. Military personnel would remain at their posts but their paychecks would be delayed. Trump's threat to freeze Ukraine aid in a shutdown scenario would likely face immediate legal challenge from congressional appropriators. See also: <a href="../2026-12-09/house-stopgap.html">Dec 9: House passes stopgap 344 to 74. Senate pursues rival package before Friday shutdown deadline.</a> See also: <a href="../2026-12-08/trump-shutdown-ukraine.html">Dec 8: Trump threatens to freeze Ukraine aid and withdraw U.S. troops if government shuts down.</a></p>
+<p>If the Senate fails to pass a bill by midnight Friday and the government shuts down, roughly 800,000 federal workers would be furloughed or required to work without pay. Military personnel would remain at their posts but their paychecks would be delayed. Trump's threat to freeze Ukraine aid in a shutdown scenario would likely face immediate legal challenge from congressional appropriators. See also: <a href="../2026-12-09/house-stopgap.html">Dec 9: House passes stopgap spending bill 344 to 74. Senate on a different path.</a> See also: <a href="../2026-12-08/trump-shutdown-ukraine.html">Dec 8: Trump threatens to withdraw troops and cut Ukraine aid if Congress does not prevent a shutdown.</a></p>
 
 <p><a href="https://www.npr.org/sections/politics/" target="_blank">NPR: Politics</a></p>
 

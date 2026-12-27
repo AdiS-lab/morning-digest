@@ -91,22 +91,13 @@
     ctx.font = '10px serif';
     ctx.fillStyle = '#666';
     ctx.fillText(pt.sub, pt.x, H - pad.bottom + 29);
-    ctx.fillText(pt.sub, pt.x, H - pad.bottom + 42);
 
-    // Value labels: alternate above/below to avoid overlap in mid-section
-    var yOff = (i === 1 || i === 4) ? 15 : -12;
+    // Value labels: first sits right of its dot to clear the axis
+    var yOff = i === 0 ? 4 : ((i === 1 || i === 4) ? 18 : -12);
     ctx.font = '11px serif';
     ctx.fillStyle = isKey ? '#c33' : '#333';
-    ctx.textAlign = 'center';
-    ctx.fillText('$' + pt.price, pt.x, pt.y + yOff);
-  });
-
-  // Fix sub label: re-draw cleanly
-  pts.forEach(function(pt) {
-    ctx.font = '10px serif';
-    ctx.fillStyle = '#666';
-    ctx.textAlign = 'center';
-    ctx.fillText(pt.sub, pt.x, H - pad.bottom + 29);
+    ctx.textAlign = i === 0 ? 'left' : 'center';
+    ctx.fillText('$' + pt.price, i === 0 ? pt.x + 9 : pt.x, pt.y + yOff);
   });
 
   ctx.font = '11px serif';
@@ -161,7 +152,7 @@
   });
 
   rc.line(col1W, padTop, col1W, padTop + headerH + rows.length * rowH, { stroke: '#333', roughness: 0.4 });
-  rc.rectangle(0, padTop, W, headerH + rows.length * rowH, { stroke: '#333', roughness: 0.5, fill: 'none' });
+  rc.rectangle(0, padTop, W, headerH + rows.length * rowH, { stroke: '#333', roughness: 0.5 });
 
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';

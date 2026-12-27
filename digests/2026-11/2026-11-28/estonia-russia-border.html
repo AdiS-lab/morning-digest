@@ -50,10 +50,10 @@
 
     var labelY, sub1Y, sub2Y;
     if (ev.above) {
-      labelY = lineY - 54;
+      labelY = lineY - 70;
       sub1Y = labelY + 15;
       sub2Y = labelY + 28;
-      rc.line(x, lineY - 5, x, lineY - 41, { stroke: '#333', roughness: 0.4 });
+      rc.line(x, lineY - 5, x, lineY - 34, { stroke: '#333', roughness: 0.4 });
     } else {
       labelY = lineY + 48;
       sub1Y = labelY + 14;
@@ -148,7 +148,7 @@
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
-  ctx.fillText('Estonia-Russia road crossings: 2023 peak daily traffic. All five closing December 1, 2026.', pad.left, H - 6);
+  ctx.fillText('Estonia-Russia road crossings. All five close December 1, 2026.', pad.left, H - 2);
 })();
 </script>
 

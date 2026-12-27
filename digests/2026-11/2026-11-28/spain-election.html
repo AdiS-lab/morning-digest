@@ -19,14 +19,14 @@
 
 <p>Opposition leader <b>Alberto Feijoo</b> of the People's Party has campaigned on economic stability and reversal of recent progressive legislation. Polls conducted before the five-day blackout showed the PP with a narrow lead of three to five percentage points in vote share. Sanchez said internal PSOE data pointed to a surge in left-wing turnout in Catalonia and the Basque Country that the published polls had not captured. Neither claim could be verified before voting began.</p>
 
-<canvas id="seatsBar" width="560" height="310" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="seatsBar" width="560" height="330" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
   var canvas = document.getElementById('seatsBar');
   var ctx = canvas.getContext('2d');
   var rc = rough.canvas(canvas);
-  var W = 560, H = 310;
-  var pad = { top: 20, right: 110, bottom: 40, left: 148 };
+  var W = 560, H = 330;
+  var pad = { top: 20, right: 110, bottom: 60, left: 148 };
   var plotW = W - pad.left - pad.right;
   var plotH = H - pad.top - pad.bottom;
 
