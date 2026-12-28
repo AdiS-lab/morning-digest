@@ -14,9 +14,9 @@
 
 <h2>Iran escalates its warnings</h2>
 
-<p>Iran's Foreign Affairs Ministry issued a statement Wednesday warning every Gulf state against assisting U.S. enforcement of the blockade. The ministry said any country that aided American naval operations would bear responsibility for the consequences. The statement was directed at Saudi Arabia, the United Arab Emirates, Kuwait, and Bahrain, all of which have provided some level of basing or logistical support without publicly joining the enforcement coalition.</p>
+<p>Iran's Foreign Affairs Ministry said Wednesday that Iran will act if the United States does not end its naval blockade. The ministry warned Gulf states against assisting U.S. enforcement. Any country that did so, it said, would be held responsible.</p>
 
-<p>Mohsen Rezaei, secretary of Iran's Supreme National Security Council, told state media separately that Iran had prepared options to break the blockade. He said the options were ready and that Iran was weighing the costs and timing. Rezaei did not describe the options. Trump told reporters at the White House that negotiations with Iran were a dead end and that the United States would not pursue a settlement. Senate Democrats introduced a measure to cut funding for the naval operation, but it had no path forward in the Republican-controlled Senate.</p>
+<p>Mohsen Rezaei, secretary of Iran's Supreme National Security Council, told state media separately that Iran had <b>prepared options to break the blockade</b>. Trump told reporters he was no longer pursuing a negotiated settlement and called talks a dead end. Senate Democrats introduced a measure to cut funding for the naval blockade.</p>
 
 <canvas id="crude-chart" style="display:block; margin:20px 0;"></canvas>
 <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
@@ -30,15 +30,15 @@
   var pad = { top: 30, right: 30, bottom: 55, left: 70 };
   var plotW = W - pad.left - pad.right;
   var plotH = H - pad.top - pad.bottom;
-  var data = [75, 141, 143, 145, 146, 147, 147, 147, 95, 96, 96, 98];
-  var labels = ['Pre','D1','D2','D3','D4','D5','D6','D7','D8','D9','D10','D11'];
-  var dates = ['Nov 21','Nov 22','','','','','Nov 27','Nov 28','','','Dec 1','Dec 2'];
-  var minV = 60, maxV = 160;
+  var data = [141, 145, 145, 140, 147, 147, 147, 95, 94, 98, 98];
+  var labels = ['D1','D2','D3','D4','D5','D6','D7','D8','D9','D10','D11'];
+  var dates = ['Nov 22','23','24','25','26','27','28','29','30','Dec 1','Dec 2'];
+  var minV = 80, maxV = 160;
   function toX(i){ return pad.left + (i / (data.length - 1)) * plotW; }
   function toY(v){ return pad.top + plotH - ((v - minV) / (maxV - minV)) * plotH; }
   rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
   rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  [60,80,100,120,140].forEach(function(v){
+  [80,100,120,140,160].forEach(function(v){
     var y = toY(v);
     rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
     ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'right';
@@ -53,7 +53,7 @@
     ctx.fillText(d, toX(i), H - pad.bottom + 26); }
   });
   for(var i = 0; i < data.length - 1; i++){
-    var isFall = (i === 7);
+    var isFall = (i === 6);
     rc.line(toX(i), toY(data[i]), toX(i+1), toY(data[i+1]), {
       stroke: isFall ? '#c33' : 'rgba(0,0,0,0.6)',
       roughness: 0.8, strokeWidth: isFall ? 2.5 : 1.5
@@ -65,13 +65,14 @@
       fillStyle: 'solid', roughness: 0.5
     });
   });
-  ctx.font = '11px serif'; ctx.textAlign = 'center';
-  ctx.fillStyle = '#333'; ctx.textAlign = 'left'; ctx.fillText('$75', toX(0) + 6, toY(75) + 14); ctx.textAlign = 'center';
-  ctx.fillStyle = '#333'; ctx.fillText('$147', toX(5), toY(147) - 9);
-  ctx.fillStyle = '#c33'; ctx.fillText('$95', toX(8), toY(95) + 17);
-  ctx.fillStyle = '#2255aa'; ctx.fillText('$98', toX(11), toY(98) - 9);
+  ctx.font = '12px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'left';
+  ctx.fillText('$141', toX(0) + 4, toY(141) + 18);
+  ctx.textAlign = 'center';
+  ctx.fillText('$147', toX(5), toY(147) - 9);
+  ctx.fillStyle = '#c33'; ctx.fillText('$95', toX(7), toY(95) + 18);
+  ctx.fillStyle = '#333'; ctx.fillText('$98', toX(10), toY(98) - 9);
   ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
-  ctx.fillText('Brent crude (USD/barrel), estimated. Pre-blockade through Day 11.', pad.left, H - 6);
+  ctx.fillText('Brent crude per barrel, rounded, as reported in the daily digests.', pad.left, H - 6);
 })();
 </script>
 
@@ -79,7 +80,7 @@
 
 <p>IMF PortWatch recorded three commercial transits of the Strait of Hormuz on November 29, the most recent date with available data. The pre-crisis daily baseline was approximately 85 transits. The strait has been effectively closed to commercial shipping since November 22. Brent crude held above $98 a barrel on Wednesday, sustained by concern that Iran's military threats were more than posturing.</p>
 
-<p>Saudi Arabia and the UAE have not publicly joined the U.S.-led enforcement coalition. Both countries export oil through the strait and are wary of being drawn into an Iranian counterstrike. Kuwait and Bahrain have allowed U.S. basing. Qatar has continued diplomatic outreach with no announced result. Pakistan joined the coalition task force on Day 9.</p>
+<p>Oil has swung widely since the crisis began. Brent reached $147 in late November and traded near $95 over the weekend of November 29. It held above $98 on Wednesday.</p>
 
 <canvas id="hormuz-timeline" style="display:block; margin:20px 0;"></canvas>
 <script>
@@ -90,13 +91,13 @@
   var ctx = canvas.getContext('2d');
   var rc = rough.canvas(canvas);
   var events = [
-    { date: 'Nov 22', label: 'Iran announces Hormuz closure. Day 1 of blockade.' },
-    { date: 'Nov 24', label: 'First mine strikes confirmed. 3 tankers hit.' },
-    { date: 'Nov 28', label: 'Qatar opens diplomatic track. Iran sets 5 conditions.' },
-    { date: 'Nov 29', label: 'Brent crude falls to $95, down from a high of $147.' },
-    { date: 'Nov 30', label: 'Commercial transits drop to near zero. Pakistan joins coalition.' },
-    { date: 'Dec 1',  label: 'Iran threatens military operation to break blockade.' },
-    { date: 'Dec 2',  label: 'Trump: talks are a dead end. Iran warns Gulf states.' }
+    { date: 'Nov 22', label: 'Iran says it will close the strait within 72 hours.' },
+    { date: 'Nov 24', label: 'Iran sets seven conditions for talks.' },
+    { date: 'Nov 25', label: 'Two tankers strike naval mines, Iran says.' },
+    { date: 'Nov 29', label: 'Iran says two more tankers struck mines.' },
+    { date: 'Nov 30', label: 'Iran offers 48-hour reopening on three conditions.' },
+    { date: 'Dec 1',  label: 'Rezaei says Iran is prepared to break the blockade.' },
+    { date: 'Dec 2',  label: 'Trump calls talks a dead end. Iran warns Gulf states.' }
   ];
   var lineX = 110;
   var startY = 28;
@@ -120,9 +121,9 @@
 
 <h2>What comes next</h2>
 
-<p>Iran's warnings have shifted from diplomatic conditions to descriptions of prepared military options. That is the clearest escalatory signal since the blockade began. The United States has not publicly responded to Rezaei's comments. The U.S. Fifth Fleet has reinforced its presence in the southern Gulf over the past eleven days. Trump ruling out further talks removes the main diplomatic track.</p>
+<p>Iran's language has moved from conditions for talks toward military options. Trump ruling out a negotiated settlement removes the clearest diplomatic exit. Qatar said on Tuesday it was still working to revive talks between the two sides.</p>
 
-<p>Qatar's foreign minister is expected to return to Tehran this week. Iran's conditions for resuming talks remain unchanged from Day 1. The United States has formally rejected two of them and has not addressed the others. With talks declared dead, the standoff is likely to extend into the second week of December.</p>
+
 
 <p>Related: <a href="../2026-12-01/hormuz-day10.html">Day 10: Iran threatens military action (Dec 1)</a> · <a href="../../2026-11/2026-11-30/hormuz-day9.html">Day 9 (Nov 30)</a> · <a href="../2026-12-03/hormuz-day12.html">Day 12 (Dec 3)</a></p>
 

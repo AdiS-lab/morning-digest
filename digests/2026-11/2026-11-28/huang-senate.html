@@ -19,91 +19,38 @@
 
 <p><b>Attorney General Todd Blanche said the Justice Department found no evidence of personal wrongdoing by Huang</b> before his reinstatement on November 24, but Blanche declined to say whether the broader investigation into Huang personally remained open. Democrats said Blanche's statement was not a clearance and that sworn testimony before Congress would be a different standard. Republican Senator Tom Cotton called the upcoming hearings an opportunity to establish the full scope of the diversion and said the question of criminal liability for Nvidia executives remained open.</p>
 
-<canvas id="stockLine" width="580" height="280" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="stockLine" width="600" height="220" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
   var canvas = document.getElementById('stockLine');
   var ctx = canvas.getContext('2d');
   var rc = rough.canvas(canvas);
-  var W = 580, H = 280;
-  var pad = { top: 30, right: 30, bottom: 55, left: 70 };
-  var plotW = W - pad.left - pad.right;
-  var plotH = H - pad.top - pad.bottom;
-
-  var points = [
-    { label: 'Nov 5', sub: 'Pre-scandal', price: 580 },
-    { label: 'Nov 6', sub: 'Crash day', price: 420 },
-    { label: 'Nov 9', sub: 'Scandal deepens', price: 360 },
-    { label: 'Nov 13', sub: 'Huang resigns', price: 310 },
-    { label: 'Nov 24', sub: 'Reinstated', price: 405 },
-    { label: 'Nov 28', sub: 'Today', price: 395 }
-  ];
-  var minP = 270, maxP = 610;
-  var n = points.length;
-  var xStep = plotW / (n - 1);
-
-  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-
-  [300, 350, 400, 450, 500, 550, 600].forEach(function(val) {
-    var y = H - pad.bottom - (val - minP) / (maxP - minP) * plotH;
-    rc.line(pad.left - 4, y, pad.left, y, { stroke: '#333', roughness: 0.3 });
-    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
-    ctx.font = '11px serif';
-    ctx.fillStyle = '#333';
-    ctx.textAlign = 'right';
-    ctx.fillText('$' + val, pad.left - 8, y + 4);
-  });
-
-  ctx.save();
-  ctx.translate(14, pad.top + plotH / 2);
-  ctx.rotate(-Math.PI / 2);
-  ctx.textAlign = 'center';
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#333';
-  ctx.fillText('Nvidia share price (USD)', 0, 0);
-  ctx.restore();
-
-  var pts = points.map(function(p, i) {
-    return {
-      x: pad.left + i * xStep,
-      y: H - pad.bottom - (p.price - minP) / (maxP - minP) * plotH,
-      price: p.price,
-      label: p.label,
-      sub: p.sub
-    };
-  });
-
-  for (var i = 0; i < pts.length - 1; i++) {
-    rc.line(pts[i].x, pts[i].y, pts[i+1].x, pts[i+1].y, { stroke: 'rgba(0,0,0,0.6)', roughness: 0.6, strokeWidth: 2 });
+  function text(t, x, y, font, color, align) {
+    ctx.font = font || '11px serif';
+    ctx.fillStyle = color || '#333';
+    ctx.textAlign = align || 'left';
+    ctx.fillText(t, x, y);
   }
-
-  pts.forEach(function(pt, i) {
-    var isKey = (i === 0 || i === 3);
-    var dotFill = isKey ? '#c33' : 'rgba(0,0,0,0.6)';
-    rc.circle(pt.x, pt.y, 8, { fill: dotFill, fillStyle: 'solid', stroke: dotFill, roughness: 0.5 });
-
-    rc.line(pt.x, H - pad.bottom, pt.x, H - pad.bottom + 4, { stroke: '#333', roughness: 0.3 });
-    ctx.font = '11px serif';
-    ctx.fillStyle = '#333';
-    ctx.textAlign = 'center';
-    ctx.fillText(pt.label, pt.x, H - pad.bottom + 16);
-    ctx.font = '10px serif';
-    ctx.fillStyle = '#666';
-    ctx.fillText(pt.sub, pt.x, H - pad.bottom + 29);
-
-    // Value labels: first sits right of its dot to clear the axis
-    var yOff = i === 0 ? 4 : ((i === 1 || i === 4) ? 18 : -12);
-    ctx.font = '11px serif';
-    ctx.fillStyle = isKey ? '#c33' : '#333';
-    ctx.textAlign = i === 0 ? 'left' : 'center';
-    ctx.fillText('$' + pt.price, i === 0 ? pt.x + 9 : pt.x, pt.y + yOff);
+  var events = [
+    ['Nov 13', 'Huang', 'resigns'],
+    ['Nov 24', 'Huang', 'reinstated'],
+    ['Nov 28', 'S&P weighs', 'rating cut'],
+    ['About Dec 1', 'Closed House', 'interview'],
+    ['Dec 3', 'Senate Banking', 'hearing']
+  ];
+  var y = 105, x0 = 65, step = 470 / 4;
+  rc.line(20, y, 580, y, { stroke: '#333', roughness: 0.5 });
+  events.forEach(function(e, i) {
+    var x = x0 + i * step, up = i % 2 === 0, key = i === 4;
+    var c = key ? 'rgba(0,0,0,0.8)' : 'rgba(0,0,0,0.35)';
+    rc.line(x, y, x, up ? y - 28 : y + 28, { stroke: '#333', roughness: 0.5 });
+    rc.circle(x, y, key ? 14 : 10, { fill: c, fillStyle: 'solid', stroke: '#333', roughness: 0.6 });
+    var top = up ? y - 64 : y + 43;
+    text(e[0], x, top, 'bold 11px serif', '#333', 'center');
+    text(e[1], x, top + 14, '11px serif', '#333', 'center');
+    text(e[2], x, top + 27, '11px serif', '#333', 'center');
   });
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('Nvidia share price at key dates during the export control scandal, Nov 5-28, 2026 (approximate).', pad.left, H - 6);
+  text('From resignation to the Senate hearing, 2026. Not to scale.', 20, 210, '11px serif', '#666');
 })();
 </script>
 

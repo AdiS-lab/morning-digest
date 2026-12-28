@@ -29,9 +29,9 @@
   var pad = { top: 30, right: 30, bottom: 50, left: 65 };
   var plotW = W - pad.left - pad.right;
   var plotH = H - pad.top - pad.bottom;
-  var labels = ['Nov 22', 'Nov 23', 'Nov 24', 'Nov 25', 'Nov 26', 'Nov 27', 'Nov 28'];
-  var sublabels = ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7'];
-  var prices = [141, 143, 145, 146, 146.5, 146.5, 147];
+  var labels = ['Nov 22', 'Nov 25', 'Nov 26', 'Nov 27', 'Nov 28'];
+  var sublabels = ['Day 1', 'Day 4', 'Day 5', 'Day 6', 'Day 7'];
+  var prices = [141, 140, 147, 147, 147];
   var minP = 136, maxP = 152;
 
   rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
@@ -75,7 +75,7 @@
     ctx.font = isLast ? 'bold 11px serif' : '11px serif';
     ctx.fillStyle = isLast ? '#c33' : '#333';
     ctx.textAlign = i === 0 ? 'left' : 'center';
-    ctx.fillText('$' + prices[i], i === 0 ? pt.x + 6 : pt.x, pt.y - 12);
+    ctx.fillText('$' + prices[i] + (i === 1 ? '+' : ''), i === 0 ? pt.x + 6 : pt.x, pt.y - 12);
   });
 
   ctx.save();
@@ -90,7 +90,7 @@
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
-  ctx.fillText('Brent crude spot price during the Hormuz closure, Days 1-7, Nov 22-28, 2026.', pad.left, H - 6);
+  ctx.fillText('Brent crude as reported in our digests. Days 2 and 3 not shown.', pad.left, H - 6);
 })();
 </script>
 
@@ -100,55 +100,40 @@
 
 <p>The IEA estimated that roughly 17 percent of global oil supply remained blocked or rerouted. Japan, India, and South Korea all reported elevated spot procurement costs. India's petroleum minister flew to Muscat to coordinate with Oman's mediating team. Japan activated emergency oil reserve release protocols. South Korea asked the U.S. for a temporary sanctions waiver to allow state oil purchases from Iran. The administration said no waiver was under consideration. Shipping insurers raised war-risk premiums for Gulf transits to their highest levels since 2019.</p>
 
-<canvas id="condTable" width="560" height="258" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="condTable" width="560" height="262" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
   var canvas = document.getElementById('condTable');
   var ctx = canvas.getContext('2d');
   var rc = rough.canvas(canvas);
-  var W = 560, H = 258;
-  var rowH = 28;
-  var headerH = 28;
-  var padTop = 10;
-  var col1W = 310;
+  function text(t, x, y, font, color, align) {
+    ctx.font = font || '11px serif';
+    ctx.fillStyle = color || '#333';
+    ctx.textAlign = align || 'left';
+    ctx.fillText(t, x, y);
+  }
   var rows = [
-    ['1. Permanent end to U.S. military ops vs Iran', 'Rejected'],
-    ['2. Remove Gulf of Oman naval blockade', 'Under discussion'],
-    ['3. Full lift of economic sanctions', 'Rejected'],
-    ['4. Written U.S. security guarantees', 'Rejected'],
-    ['5. End U.S. arms sales to Gulf states', 'No response'],
-    ['6. Recognize Iranian nuclear rights', 'No response'],
-    ['7. U.S. acknowledgment of past aggression', 'Rejected']
+    ["1. Halt U.S. naval operations in the Persian Gulf", "Rejected"],
+    ["2. Lift sanctions on the Iranian economy", "Rejected"],
+    ["3. Release about $6 billion in frozen funds", "Rejected"],
+    ["4. Recognize right to civilian nuclear power", "Rejected"],
+    ["5. Formal declaration ending hostilities", "Rejected"],
+    ["6. Withdraw U.S. forces from Bahrain", "Rejected"],
+    ["7. End \"hostile interference\" in internal affairs", "Rejected"]
   ];
-
-  rc.rectangle(0, padTop, W, headerH, { fill: 'rgba(0,0,0,0.08)', fillStyle: 'solid', stroke: '#333', roughness: 0.4 });
-  ctx.font = 'bold 11px serif';
-  ctx.fillStyle = '#333';
-  ctx.textAlign = 'left';
-  ctx.fillText('Iran\'s condition', 8, padTop + headerH / 2 + 4);
-  ctx.fillText('U.S. response', col1W + 8, padTop + headerH / 2 + 4);
-
-  rows.forEach(function(row, i) {
-    var y = padTop + headerH + i * rowH;
-    if (i % 2 === 1) {
-      rc.rectangle(0, y, W, rowH, { fill: 'rgba(0,0,0,0.04)', fillStyle: 'solid', stroke: 'none', roughness: 0.2 });
-    }
-    ctx.font = '11px serif';
-    ctx.fillStyle = '#333';
-    ctx.textAlign = 'left';
-    ctx.fillText(row[0], 8, y + rowH / 2 + 4);
-    var statusColor = row[1] === 'Rejected' ? '#c33' : (row[1] === 'Under discussion' ? '#2a8c46' : '#888');
-    ctx.fillStyle = statusColor;
-    ctx.fillText(row[1], col1W + 8, y + rowH / 2 + 4);
+  var W = 560, top = 10, rowH = 28, total = rowH * (rows.length + 1);
+  rc.rectangle(1, top, W - 2, rowH, { fill: 'rgba(0,0,0,0.08)', fillStyle: 'solid', stroke: '#333', roughness: 0.5 });
+  text('Iran\'s condition', 8, top + 18, 'bold 11px serif');
+  text('U.S. response', 390 + 8, top + 18, 'bold 11px serif');
+  rows.forEach(function(r, i) {
+    var y = top + rowH * (i + 1);
+    rc.line(1, y, W - 1, y, { stroke: 'rgba(0,0,0,0.2)', roughness: 0.3 });
+    text(r[0], 8, y + 18);
+    text(r[1], 390 + 8, y + 18);
   });
-
-  rc.line(col1W, padTop, col1W, padTop + headerH + rows.length * rowH, { stroke: '#333', roughness: 0.4 });
-  rc.rectangle(0, padTop, W, headerH + rows.length * rowH, { stroke: '#333', roughness: 0.5 });
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText("Iran's conditions for reopening the strait and U.S. responses as of Day 7, Nov 28, 2026.", 2, H - 4);
+  rc.line(390, top, 390, top + total, { stroke: '#333', roughness: 0.5 });
+  rc.rectangle(1, top, W - 2, total, { stroke: '#333', roughness: 0.5 });
+  text('Seven conditions Iran issued on Nov 24. The U.S. rejected all seven.', 2, 262 - 6, '11px serif', '#666');
 })();
 </script>
 

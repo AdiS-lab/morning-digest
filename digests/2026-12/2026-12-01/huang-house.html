@@ -32,8 +32,8 @@
   var endX = W - 30;
   rc.line(startX, lineY, endX, lineY, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
   var events = [
-    { label: 'Nov 11\nHuang\nresigns', above: true, x: 0.0 },
-    { label: 'Nov 20\nHuang\nreturns', above: false, x: 0.25 },
+    { label: 'Nov 13\nHuang\nresigns', above: true, x: 0.0 },
+    { label: 'Nov 24\nHuang\nreturns', above: false, x: 0.25 },
     { label: 'Nov 25\nTrump\npardon talk', above: true, x: 0.46 },
     { label: 'Nov 28\nSenate\nBanking\n(closed)', above: false, x: 0.65 },
     { label: 'Dec 1\nHouse\n(closed)', above: true, x: 0.84 },
@@ -74,51 +74,23 @@
 <script>
 (function(){
   var canvas = document.getElementById('stock-chart');
-  canvas.width = 620; canvas.height = 220;
-  var W = 620, H = 220;
+  canvas.width = 580; canvas.height = 180;
   var ctx = canvas.getContext('2d');
   var rc = rough.canvas(canvas);
-  var pad = { top: 30, right: 30, bottom: 50, left: 65 };
-  var plotW = W - pad.left - pad.right;
-  var plotH = H - pad.top - pad.bottom;
-  var data = [148, 145, 141, 118, 112, 108, 112, 115, 118, 116];
-  var labels = ['Nov 10','Nov 11','Nov 12','Nov 13','Nov 20','Nov 25','Nov 27','Nov 28','Nov 30','Dec 1'];
-  var minV = 100, maxV = 160;
-  function toX(i){ return pad.left + (i / (data.length - 1)) * plotW; }
-  function toY(v){ return pad.top + plotH - ((v - minV) / (maxV - minV)) * plotH; }
-  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  [100, 110, 120, 130, 140, 150].forEach(function(v){
-    var y = toY(v);
-    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
-    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'right';
-    ctx.fillText('$' + v, pad.left - 6, y + 4);
+  var W = 580, H = 180;
+  var items = [ { l: 'Nov 11', v: 5, t: 'more than 5%' }, { l: 'Nov 13', v: 2, t: '2%' }, { l: 'Dec 1', v: 1.8, t: '1.8%' } ];
+  var x0 = 90, scale = 60;
+  rc.line(x0, 20, x0, 140, { stroke: '#333', roughness: 0.5 });
+  items.forEach(function(d, i){
+    var y = 32 + i * 36;
+    rc.rectangle(x0, y, d.v * scale, 20, { fill: i === 2 ? 'rgba(180,40,40,0.6)' : 'rgba(0,0,0,0.3)', fillStyle: 'solid', roughness: 0.8 });
+    ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'right';
+    ctx.fillText(d.l, x0 - 10, y + 14);
+    ctx.textAlign = 'left';
+    ctx.fillText(d.t, x0 + d.v * scale + 8, y + 14);
   });
-  ctx.font = '10px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'center';
-  labels.forEach(function(l, i){
-    var lines = l.split(' ');
-    lines.forEach(function(line, li){ ctx.fillText(line, toX(i), H - pad.bottom + 13 + li * 11); });
-  });
-  for(var i = 0; i < data.length - 1; i++){
-    var isDrop = (i === 0 || i === 1);
-    rc.line(toX(i), toY(data[i]), toX(i+1), toY(data[i+1]), {
-      stroke: isDrop ? '#c33' : 'rgba(0,0,0,0.6)',
-      roughness: 0.8, strokeWidth: isDrop ? 2 : 1.5
-    });
-  }
-  data.forEach(function(v, i){
-    var isCurrent = (i === data.length - 1);
-    rc.circle(toX(i), toY(v), 7, {
-      fill: isCurrent ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)',
-      fillStyle: 'solid', roughness: 0.5
-    });
-  });
-  ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'center';
-  ctx.fillText('$148', toX(0), toY(148) - 9);
-  ctx.fillStyle = '#c33'; ctx.fillText('$108', toX(5), toY(108) - 9);
-  ctx.fillStyle = '#333'; ctx.fillText('$116', toX(9), toY(116) - 9);
   ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
-  ctx.fillText('Nvidia share price (USD), selected dates Nov 10 through Dec 1, 2026. Estimated.', pad.left, H - 4);
+  ctx.fillText('Reported one-day falls in Nvidia shares. Selected days, not a full price history.', 20, H - 10);
 })();
 </script>
 
@@ -126,7 +98,7 @@
 
 <p>Huang's public testimony before the Senate Banking Committee remains scheduled for December 3. That session will be open to the press and public. Congressional officials said they planned to ask Huang about the outside law firm review, Nvidia's future China sales strategy, and his communications with the White House about the pardon discussions that were reported in late November. Huang has not been charged with any crime. No law enforcement agency has publicly said it is investigating him.</p>
 
-<p>The Commerce Department has not said whether its own review of Nvidia's export control compliance is ongoing or complete. The White House has not commented on whether a pardon is under consideration. Nvidia's board has not announced whether Huang's return as CEO is permanent or subject to further review. The company's stock is down roughly 22 percent from its pre-scandal high.</p>
+<p>The Commerce Department has not said whether its own review of Nvidia's export control compliance is ongoing or complete. The White House has not commented on whether a pardon is under consideration. Nvidia's board has not announced whether Huang's return as CEO is permanent or subject to further review.</p>
 
 <p>Related: <a href="../../2026-11/2026-11-30/huang-washington.html">Huang meets with White House officials (Nov 30)</a> · <a href="../../2026-11/2026-11-28/huang-senate.html">Huang testifies before Senate Banking Committee (Nov 28)</a> · <a href="../2026-12-02/nvidia-teter.html">Nvidia's top lawyer testifies, Huang at GTC (Dec 2)</a> · <a href="../2026-12-03/huang-banking.html">Huang testifies publicly before Senate Banking (Dec 3)</a></p>
 

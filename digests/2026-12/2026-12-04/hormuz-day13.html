@@ -28,13 +28,13 @@
   const pad = { top: 30, right: 25, bottom: 55, left: 65 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;
-  const yMin = 80, yMax = 150, yRange = yMax - yMin;
+  const yMin = 80, yMax = 160, yRange = yMax - yMin;
 
   function px(day) { return pad.left + ((day - 1) / 12) * plotW; }
   function py(val) { return H - pad.bottom - ((val - yMin) / yRange) * plotH; }
 
   // Gridlines
-  [80, 100, 120, 140].forEach(function(v) {
+  [80, 100, 120, 140, 160].forEach(function(v) {
     const y = py(v);
     rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.07)', roughness: 0.3 });
     ctx.font = '10px serif';
@@ -56,12 +56,12 @@
     ctx.fillText('Day ' + d, x, H - pad.bottom + 16);
   });
 
-  // Data: Brent crude approximate (Day 1 = Nov 22 blockade start, Day 13 = Dec 4 confirmed $92.89)
-  const prices = [142, 144, 139, 136, 133, 127, 124, 118, 112, 107, 101, 97, 93];
+  // Reported Brent values only (Day 1 = Nov 22). No figure for Days 2 and 3.
+  const points = [[1, 141], [4, 140], [5, 147], [6, 147], [7, 147], [8, 95], [9, 94], [10, 98], [11, 98], [12, 94], [13, 92.89]];
 
   // Line
-  for (let i = 0; i < prices.length - 1; i++) {
-    rc.line(px(i + 1), py(prices[i]), px(i + 2), py(prices[i + 1]), {
+  for (let i = 0; i < points.length - 1; i++) {
+    rc.line(px(points[i][0]), py(points[i][1]), px(points[i + 1][0]), py(points[i + 1][1]), {
       stroke: 'rgba(0,0,0,0.6)',
       strokeWidth: 1.5,
       roughness: 0.6
@@ -69,9 +69,9 @@
   }
 
   // Dots
-  prices.forEach(function(v, i) {
-    const isLast = i === prices.length - 1;
-    rc.circle(px(i + 1), py(v), isLast ? 10 : 7, {
+  points.forEach(function(p) {
+    const isLast = p[0] === 13;
+    rc.circle(px(p[0]), py(p[1]), isLast ? 10 : 7, {
       stroke: '#333',
       fill: isLast ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.15)',
       fillStyle: 'solid',
@@ -79,26 +79,23 @@
     });
   });
 
-  // Last value label
-  ctx.font = 'bold 10px serif';
-  ctx.fillStyle = '#111';
-  ctx.textAlign = 'left';
-  ctx.fillText('$92.89', px(13) + 8, py(93) + 4);
-
-  // First value label
-  ctx.font = '10px serif';
+  // Value labels
+  ctx.font = '12px serif';
   ctx.fillStyle = '#333';
-  ctx.textAlign = 'left';
-  ctx.fillText('$142', px(1) + 8, py(142) + 16);
+  ctx.textAlign = 'center';
+  ctx.fillText('$141', px(1) + 12, py(141) + 20);
+  ctx.fillText('$147', px(6), py(147) - 10);
+  ctx.fillText('$95', px(8), py(95) + 20);
+  ctx.fillText('$92.89', px(13) - 8, py(92.89) + 20);
 
   // Title
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
-  ctx.fillText('Brent crude price, blockade Day 1 to Day 13 (approximate)', pad.left, 18);
+  ctx.fillText('Brent crude per barrel, reported values, Day 1 to Day 13', pad.left, 18);
 })();
 </script>
-<p><small>Brent crude fell from above $142 at the start of the blockade to $92.89 on Day 13.</small></p>
+<p><small>Brent peaked near $147 in the first week and was $92.89 on Day 13. No figure was reported for Days 2 and 3.</small></p>
 
 <h2>Iran announces wider operations</h2>
 
@@ -125,9 +122,9 @@
 
   const bars = [
     { label: 'Pre-crisis baseline', val: 85 },
-    { label: 'Days 1-5 average', val: 34 },
-    { label: 'Days 6-10 average', val: 24 },
-    { label: 'Days 11-13 average', val: 19 },
+    { label: 'U.S.-assisted average', val: 36 },
+    { label: 'Nov 22 transits', val: 2 },
+    { label: 'Nov 29 transits', val: 3 },
   ];
 
   const barH = 28;
@@ -169,16 +166,16 @@
 
     // Value (right of bar)
     ctx.textAlign = 'left';
-    ctx.fillText(bar.val + '/day', pad.left + barW(bar.val) + 5, y + barH / 2 + 4);
+    ctx.fillText(bar.val, pad.left + barW(bar.val) + 5, y + barH / 2 + 4);
   });
 
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
-  ctx.fillText('Recorded ship transits per day, ships/day', pad.left, H - 8);
+  ctx.fillText('Ships per day, reported figures', pad.left, H - 8);
 })();
 </script>
-<p><small>Recorded transits through the strait remain far below the pre-crisis baseline of 85 ships per day.</small></p>
+<p><small>Reported traffic remains far below the pre-crisis baseline of 85 ships per day. The U.S.-assisted average was reported on November 30 and counts assisted crossings only.</small></p>
 
 <p>The International Maritime Organization has now recorded more than 150 ship incidents around the strait since the blockade began. The IMO has called on all parties to allow safe passage and has convened an emergency session in London. The blockade is now in its thirteenth day.</p>
 

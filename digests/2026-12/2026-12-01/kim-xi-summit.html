@@ -35,9 +35,9 @@
     { label: 'Mar 2018\nFirst Kim-Xi\nmeeting', above: true, x: 0.0 },
     { label: 'Feb 2019\nHanoi\nsummit fails', above: false, x: 0.17 },
     { label: 'Jan 2020\nCOVID border\nclosures', above: true, x: 0.35 },
-    { label: 'Nov 2022\nXi re-elected\ngeneral sec.', above: false, x: 0.55 },
-    { label: 'Sep 2025\nXi visits\nPyongyang', above: true, x: 0.75 },
-    { label: 'Nov 30\nKim departs\nfor Beijing', above: false, x: 0.88 },
+    { label: 'Oct 2022\nXi re-elected\ngeneral sec.', above: false, x: 0.55 },
+    { label: 'Sep 2025\nKim visits\nBeijing', above: true, x: 0.75 },
+    { label: 'Nov 30\nVisit\nannounced', above: false, x: 0.88 },
     { label: 'Dec 1\nKim-Xi\nsummit', above: true, x: 1.0 }
   ];
   events.forEach(function(ev){
@@ -71,57 +71,31 @@
 <script>
 (function(){
   var canvas = document.getElementById('trade-chart');
-  canvas.width = 580; canvas.height = 220;
-  var W = 580, H = 220;
+  canvas.width = 580; canvas.height = 190;
   var ctx = canvas.getContext('2d');
   var rc = rough.canvas(canvas);
-  var pad = { top: 30, right: 30, bottom: 50, left: 60 };
-  var plotW = W - pad.left - pad.right;
-  var plotH = H - pad.top - pad.bottom;
-  var data = [
-    { year: '2018', val: 2.4 },
-    { year: '2019', val: 2.7 },
-    { year: '2020', val: 0.5 },
-    { year: '2021', val: 0.6 },
-    { year: '2022', val: 1.2 },
-    { year: '2023', val: 1.8 },
-    { year: '2024', val: 2.0 },
-    { year: '2025', val: 2.1 },
-    { year: '2026', val: 2.2 }
+  var rows = [
+    ['Topic', 'Raised by'],
+    ['Traditional friendship', 'Xi, in remarks to Kim'],
+    ['Infrastructure, movement of goods and people', 'Xi, in remarks to Kim'],
+    ['Economic cooperation', 'South Korean intelligence forecast'],
+    ['Arms trade', 'South Korean intelligence forecast'],
+    ['Hormuz coalition', 'South Korean intelligence forecast']
   ];
-  var maxV = 3.0;
-  var barW = Math.floor(plotW / (data.length * 1.5));
-  var totalGap = plotW - data.length * barW;
-  var gap = totalGap / (data.length + 1);
-  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  [0.5, 1.0, 1.5, 2.0, 2.5].forEach(function(v){
-    var y = H - pad.bottom - (v / maxV) * plotH;
-    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
-    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'right';
-    ctx.fillText('$' + v.toFixed(1) + 'B', pad.left - 6, y + 4);
-  });
-  data.forEach(function(d, i){
-    var x = pad.left + gap + i * (barW + gap);
-    var bh = (d.val / maxV) * plotH;
-    var y = H - pad.bottom - bh;
-    var isCovid = d.year === '2020' || d.year === '2021';
-    var isCurrent = d.year === '2026';
-    rc.rectangle(x, y, barW, bh, {
-      fill: isCovid ? 'rgba(180,40,40,0.25)' : (isCurrent ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)'),
-      fillStyle: 'solid', roughness: 0.8
+  var colW = [300, 250];
+  rows.forEach(function(row, ri){
+    var x = 10, y = 8 + ri * 26;
+    row.forEach(function(cell, ci){
+      var opt = { roughness: 0.5, stroke: '#aaa' };
+      if (ri === 0) { opt.fill = 'rgba(0,0,0,0.2)'; opt.fillStyle = 'solid'; }
+      rc.rectangle(x, y, colW[ci], 26, opt);
+      ctx.font = ri === 0 ? 'bold 11px serif' : '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'left';
+      ctx.fillText(cell, x + 8, y + 17);
+      x += colW[ci];
     });
-    ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'center';
-    ctx.fillText(d.year, x + barW / 2, H - pad.bottom + 15);
   });
-  ctx.save();
-  ctx.translate(13, (pad.top + H - pad.bottom) / 2);
-  ctx.rotate(-Math.PI / 2);
-  ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'center';
-  ctx.fillText('Trade (USD)', 0, 0);
-  ctx.restore();
-  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
-  ctx.fillText('Estimated NK-China bilateral trade, 2018-2026 (USD billions). COVID years shown in red.', pad.left, H - 4);
+  ctx.font = '11px serif'; ctx.fillStyle = '#666';
+  ctx.fillText('Reported and expected topics for the summit.', 10, 182);
 })();
 </script>
 

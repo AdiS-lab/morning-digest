@@ -55,7 +55,7 @@
   [0, 500, 1000, 1500, 2000].forEach(v => {
     const x = pad.left + (v / maxVal) * plotW;
     rc.line(x, H - pad.bottom, x, H - pad.bottom + 5, { stroke: '#333', roughness: 0.4 });
-    ctx.font = '10px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'center';
+    ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'center';
     ctx.fillText(v, x, H - pad.bottom + 17);
   });
 
@@ -103,16 +103,16 @@
     const y = startY + (ri + 1) * rowH;
     row.forEach((cell, ci) => {
       rc.rectangle(cx, y, colWidths[ci], rowH, {
-        fill: 'rgba(0,0,0,0.0)', fillStyle: 'solid', stroke: '#888', roughness: 0.4,
+        fill: ri === 0 ? 'rgba(0,0,0,0.12)' : 'rgba(0,0,0,0.0)', fillStyle: 'solid', stroke: '#888', roughness: 0.4,
       });
-      ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'left';
+      ctx.font = ri === 0 ? 'bold 11px serif' : '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'left';
       ctx.fillText(cell, cx + 7, y + rowH / 2 + 4);
       cx += colWidths[ci];
     });
   });
 
   ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
-  ctx.fillText('Selected Putin press conference claims vs. independent assessments, December 10, 2026.', startX, startY + 5 * rowH + 18);
+  ctx.fillText('Selected Putin press conference claims vs. independent assessments. Shaded row: the nuclear claim.', startX, startY + 5 * rowH + 18);
 })();
 </script>
 

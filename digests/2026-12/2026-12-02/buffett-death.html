@@ -14,115 +14,81 @@
 
 <h2>A six-decade record</h2>
 
-<p>Buffett took control of Berkshire Hathaway in 1965 when it was a struggling New England textile company. Over six decades he transformed it into a conglomerate spanning insurance, railroads, energy, consumer goods, and finance. By 2026 Berkshire's market capitalization exceeded $1 trillion. Buffett stepped down as chief executive at the start of 2026, handing leadership to Greg Abel, who had been running the non-insurance businesses since 2018. Howard Buffett, Warren's son, was installed as chairman of the board on Tuesday.</p>
+<p>Buffett took control of Berkshire Hathaway in 1965 when it was a struggling New England textile company. Over six decades he transformed it into a conglomerate spanning insurance, railroads, energy, consumer goods, and finance. By 2026 Berkshire's market capitalization exceeded $1 trillion. Buffett stepped down as chief executive at the start of 2026, handing leadership to Greg Abel, who had been running the non-insurance businesses since 2018. Howard Buffett, Warren's son, was installed as chairman of the board.</p>
 
 <p>Buffett's investment record was built on a few repeated principles: buy businesses with durable competitive advantages, hold them for years or decades, avoid excessive debt, and act when markets are fearful. His annual letters to Berkshire shareholders, written since 1977, became a widely read body of work in business and investing. He lived in the same house in Omaha, Nebraska, he purchased in 1958.</p>
 
-<canvas id="brk-chart" style="display:block; margin:20px 0;"></canvas>
+<canvas id="buffett-timeline" style="display:block; margin:20px 0;"></canvas>
 <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
 <script>
 (function(){
-  var canvas = document.getElementById('brk-chart');
-  canvas.width = 580; canvas.height = 240;
-  var W = 580, H = 240;
+  var canvas = document.getElementById('buffett-timeline');
+  canvas.width = 580; canvas.height = 220;
   var ctx = canvas.getContext('2d');
   var rc = rough.canvas(canvas);
-  var pad = { top: 30, right: 30, bottom: 50, left: 70 };
-  var plotW = W - pad.left - pad.right;
-  var plotH = H - pad.top - pad.bottom;
-  // Approximate Berkshire book value per share, log10 of index (1965=100)
-  var pts = [
-    { yr: '1965', lv: Math.log10(100) },
-    { yr: '1975', lv: Math.log10(1800) },
-    { yr: '1985', lv: Math.log10(22000) },
-    { yr: '1995', lv: Math.log10(155000) },
-    { yr: '2005', lv: Math.log10(480000) },
-    { yr: '2015', lv: Math.log10(1050000) },
-    { yr: '2025', lv: Math.log10(2100000) }
+  var events = [
+    { date: '1965',        label: 'Buffett takes control of Berkshire, then a textile company.' },
+    { date: '2010',        label: 'Launches the Giving Pledge with Bill Gates.' },
+    { date: '2021',        label: 'Names Greg Abel as his successor.' },
+    { date: 'Jan 2026',    label: 'Abel takes over as chief executive.' },
+    { date: 'Dec 1, 2026', label: 'Buffett dies at age 96.' }
   ];
-  var minL = 2, maxL = 7;
-  function toX(i){ return pad.left + (i / (pts.length - 1)) * plotW; }
-  function toY(v){ return pad.top + plotH - ((v - minL) / (maxL - minL)) * plotH; }
-  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  [2,3,4,5,6,7].forEach(function(v){
-    var y = toY(v);
-    var labs = {2:'$100',3:'$1K',4:'$10K',5:'$100K',6:'$1M',7:'$10M'};
-    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
-    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'right';
-    ctx.fillText(labs[v], pad.left - 5, y + 4);
+  rc.line(110, 20, 110, 180, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
+  events.forEach(function(e, i){
+    var y = 20 + i * 40;
+    rc.circle(110, y, 10, { fill: i === 4 ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.2)', fillStyle: 'solid', roughness: 0.6 });
+    ctx.font = 'bold 11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'right';
+    ctx.fillText(e.date, 98, y + 4);
+    ctx.font = '11px serif'; ctx.textAlign = 'left';
+    ctx.fillText(e.label, 124, y + 4);
   });
-  pts.forEach(function(p, i){
-    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'center';
-    ctx.fillText(p.yr, toX(i), H - pad.bottom + 15);
-  });
-  for(var i = 0; i < pts.length - 1; i++){
-    rc.line(toX(i), toY(pts[i].lv), toX(i+1), toY(pts[i+1].lv), {
-      stroke: 'rgba(0,0,0,0.6)', roughness: 0.8, strokeWidth: 1.8
-    });
-  }
-  pts.forEach(function(p, i){
-    rc.circle(toX(i), toY(p.lv), 7, {
-      fill: i === pts.length - 1 ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.3)',
-      fillStyle: 'solid', roughness: 0.5
-    });
-  });
-  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
-  ctx.fillText('Berkshire Hathaway book value per share, log scale, 1965-2025. Approximate.', pad.left, H - 6);
+  ctx.font = '11px serif'; ctx.fillStyle = '#666';
+  ctx.fillText('Six decades at Berkshire Hathaway.', 10, 210);
 })();
 </script>
 
 <h2>Succession and market reaction</h2>
 
-<p>Berkshire's board confirmed Greg Abel as chief executive in a statement Tuesday evening. Abel had been running day-to-day operations for the company's non-insurance businesses for several years. Howard Buffett was appointed chairman of the board to maintain family oversight. The transition had been expected by markets for years. Buffett had publicly designated Abel as his successor in 2021.</p>
+<p>Abel continues as chief executive. He had run the company's non-insurance businesses for years before taking the top job. Howard Buffett's role as chairman keeps the family involved in oversight.</p>
 
-<p>Berkshire Class A shares fell 3.1 percent in extended trading Tuesday and opened lower Wednesday. Analysts said the decline reflected emotional reaction rather than any change in business fundamentals. Abel had been managing most operations already. China's state media ran extended tributes, citing Buffett's long investment in Chinese companies and his public support for open trade.</p>
+<p>Berkshire Class A shares fell 3.1 percent in extended trading Tuesday and opened lower Wednesday. China's state media ran extended tributes, citing Buffett's long investment in Chinese companies and his public support for open trade.</p>
 
-<canvas id="giving-chart" style="display:block; margin:20px 0;"></canvas>
+<canvas id="roles-table" style="display:block; margin:20px 0;"></canvas>
 <script>
 (function(){
-  var canvas = document.getElementById('giving-chart');
-  canvas.width = 580; canvas.height = 220;
-  var W = 580, H = 220;
+  var canvas = document.getElementById('roles-table');
+  canvas.width = 550; canvas.height = 170;
   var ctx = canvas.getContext('2d');
   var rc = rough.canvas(canvas);
-  var pad = { top: 20, right: 20, bottom: 40, left: 200 };
-  var plotW = W - pad.left - pad.right;
-  var plotH = H - pad.top - pad.bottom;
-  var bars = [
-    { label: 'Gates Foundation', v: 39.3 },
-    { label: 'Susan Thompson Buffett Fdn', v: 3.5 },
-    { label: 'Sherwood Foundation', v: 2.9 },
-    { label: 'NoVo Foundation', v: 2.8 },
-    { label: 'Howard G. Buffett Fdn', v: 2.4 }
+  var rows = [
+    ['Role', 'Holder', 'Note'],
+    ['Chief executive', 'Greg Abel', 'In the job since the start of 2026.'],
+    ['Chairman of the board', 'Howard Buffett', 'Warren Buffett\'s son.'],
+    ['Chairman Emeritus', 'Warren Buffett', 'Title held until his death.']
   ];
-  var maxV = 42;
-  var barH = Math.floor(plotH / (bars.length * 1.6));
-  var gapH = Math.floor((plotH - bars.length * barH) / (bars.length + 1));
-  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  bars.forEach(function(b, i){
-    var y = pad.top + gapH + i * (barH + gapH);
-    var bw = (b.v / maxV) * plotW;
-    rc.rectangle(pad.left, y, bw, barH, {
-      fill: i === 0 ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.25)',
-      fillStyle: 'solid', roughness: 0.8
+  var colW = [140, 110, 260], rowH = 30, x0 = 20, y0 = 10;
+  rc.rectangle(x0, y0, 510, rowH, { fill: 'rgba(0,0,0,0.08)', fillStyle: 'solid', roughness: 0.5 });
+  rows.forEach(function(row, ri){
+    var x = x0, y = y0 + ri * rowH;
+    row.forEach(function(cell, ci){
+      ctx.font = ri === 0 ? 'bold 11px serif' : '11px serif';
+      ctx.fillStyle = '#333'; ctx.textAlign = 'left';
+      ctx.fillText(cell, x + 6, y + 19);
+      x += colW[ci];
     });
-    ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'right';
-    ctx.fillText(b.label, pad.left - 8, y + barH / 2 + 4);
-    ctx.textAlign = 'left';
-    ctx.fillText('$' + b.v + 'B', pad.left + bw + 6, y + barH / 2 + 4);
+    rc.line(x0, y + rowH, x0 + 510, y + rowH, { stroke: 'rgba(0,0,0,0.2)', roughness: 0.5 });
   });
-  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
-  ctx.fillText('Buffett charitable giving by foundation, lifetime total (USD billions). Approximate.', 10, H - 6);
+  rc.rectangle(x0, y0, 510, rows.length * rowH, { stroke: '#333', roughness: 0.5 });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666';
+  ctx.fillText('Berkshire Hathaway leadership after the succession.', x0, y0 + rows.length * rowH + 20);
 })();
 </script>
 
 <h2>Legacy</h2>
 
-<p>Buffett donated more than $55 billion to the Gates Foundation and other charities over his lifetime. The majority went to the Bill and Melinda Gates Foundation, which works on global health and education. His 2010 Giving Pledge, made alongside Bill Gates, called on the world's wealthiest to commit the majority of their fortunes to philanthropy. By 2026 more than 240 billionaires had signed it.</p>
+<p>Buffett donated more than $55 billion to the Gates Foundation and other charities over his lifetime. The majority went to the Bill and Melinda Gates Foundation, which works on global health and education. His 2010 Giving Pledge, made alongside Bill Gates, called on the world's wealthiest to commit the majority of their fortunes to philanthropy.</p>
 
-<p>Tributes arrived from heads of state, investors, and business leaders on Wednesday. Abel said in a statement that Buffett had given Berkshire every tool it needed to thrive without him. The company's annual shareholder meeting in Omaha, known as Woodstock for Capitalists, draws tens of thousands of attendees each May.</p>
+<p>Tributes arrived from heads of state, investors, and business leaders on Wednesday. The company's annual shareholder meeting in Omaha, known as Woodstock for Capitalists, draws tens of thousands of attendees each May.</p>
 
 <p><small>Source: <a href="https://www.reuters.com">Reuters</a></small></p>
 

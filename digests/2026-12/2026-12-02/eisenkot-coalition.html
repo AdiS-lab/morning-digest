@@ -14,117 +14,75 @@
 
 <h2>The coalition deals</h2>
 
-<p>Eisenkot's Yashar party announced finalized coalition agreements Wednesday with two additional blocs. Naftali Bennett's Tikva Hadasha signed a deal. Yair Lapid's Yesh Atid signed a separate deal. Eisenkot said the coalition was organized around three priorities: ending the Iran conflict, securing hostage releases, and restoring judicial oversight that Netanyahu's government had curtailed. He said he was in talks with smaller parties to secure a firm majority above the 61-seat threshold.</p>
+<p>Eisenkot's Yashar party announced finalized coalition agreements Wednesday with two additional blocs. Naftali Bennett's Tikva Hadasha signed a deal. Yair Lapid's Yesh Atid signed a separate deal. Eisenkot said the coalition was organized around three priorities: ending the Iran conflict, securing hostage releases, and restoring judicial oversight. He said he was in talks with smaller parties to secure a firm majority above the 61-seat threshold.</p>
 
-<p>President Trump told reporters he had spoken with Eisenkot and that they were aligned on Iran. Trump said Eisenkot understood what a credible response to Iran required. Trump's public comments in support of an opposition leader during an active conflict were unusual. Netanyahu's Likud party accused Eisenkot of colluding with foreign governments to remove a sitting prime minister during wartime.</p>
+<p>President Trump told reporters he had spoken with Eisenkot and that they were aligned on Iran. Netanyahu's Likud party accused Eisenkot of colluding with foreign governments to remove a sitting prime minister during wartime.</p>
 
 <canvas id="knesset-map" style="display:block; margin:20px 0;"></canvas>
 <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
 <script>
 (function(){
   var canvas = document.getElementById('knesset-map');
-  canvas.width = 600; canvas.height = 265;
-  var W = 600, H = 265;
+  canvas.width = 600; canvas.height = 240;
   var ctx = canvas.getContext('2d');
   var rc = rough.canvas(canvas);
-  // 120 seats: 12 cols x 10 rows
-  // Coalition approaching 61: Yashar ~25, Yesh Atid ~17, Tikva Hadasha ~9, minor allies ~7 = 58
-  // Opposition: Likud ~30, Relig.Zionism+Otzma ~14, UTJ ~10, other ~8 = 62
-  var cols = 12, rows = 10;
-  var cellW = 44, cellH = 15, r = 5;
-  var startX = (W - cols * cellW) / 2;
-  var startY = 46;
   ctx.font = 'bold 11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'left';
-  ctx.fillText('Knesset: 120 seats. 61 needed to form a government.', startX, 28);
-  var colors = [];
-  for(var i = 0; i < 25; i++) colors.push('#2255aa');  // Yashar
-  for(var i = 0; i < 17; i++) colors.push('#2a8c46');  // Yesh Atid
-  for(var i = 0; i < 9;  i++) colors.push('#c33');     // Tikva Hadasha
-  for(var i = 0; i < 7;  i++) colors.push('#888');     // minor coalition allies
-  for(var i = 0; i < 62; i++) colors.push('rgba(0,0,0,0.15)'); // opposition
-  for(var row = 0; row < rows; row++){
-    for(var col = 0; col < cols; col++){
-      var idx = row * cols + col;
-      if(idx >= 120) break;
-      var cx = startX + col * cellW + cellW / 2;
-      var cy = startY + row * cellH + cellH / 2;
-      rc.circle(cx, cy, r * 2, {
-        fill: colors[idx], fillStyle: 'solid', roughness: 0.3,
-        stroke: colors[idx] === 'rgba(0,0,0,0.15)' ? '#bbb' : colors[idx],
-        strokeWidth: 0.5
-      });
-    }
+  ctx.fillText('Knesset: 120 seats. 61 needed to form a government.', 36, 20);
+  for(var i = 0; i < 120; i++){
+    var x = 58 + (i % 12) * 44, y = 42 + Math.floor(i / 12) * 16;
+    rc.circle(x, y, 11, {
+      fill: i < 61 ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.2)', fillStyle: 'solid', roughness: 0.5,
+      stroke: i === 60 ? '#c33' : '#777', strokeWidth: i === 60 ? 2.5 : 0.5
+    });
   }
-  // Legend
-  var ly = startY + rows * cellH + 18;
-  rc.circle(startX + 7, ly, 10, { fill: '#2255aa', fillStyle: 'solid', roughness: 0.3, stroke: '#2255aa' });
-  ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'left';
-  ctx.fillText('Yashar (25)', startX + 15, ly + 4);
-  rc.circle(startX + 92, ly, 10, { fill: '#2a8c46', fillStyle: 'solid', roughness: 0.3, stroke: '#2a8c46' });
-  ctx.fillText('Yesh Atid (17)', startX + 100, ly + 4);
-  rc.circle(startX + 196, ly, 10, { fill: '#c33', fillStyle: 'solid', roughness: 0.3, stroke: '#c33' });
-  ctx.fillText('Tikva Hadasha (9)', startX + 204, ly + 4);
-  rc.circle(startX + 310, ly, 10, { fill: '#888', fillStyle: 'solid', roughness: 0.3, stroke: '#888' });
-  ctx.fillText('Allies (7)', startX + 318, ly + 4);
-  rc.circle(startX + 390, ly, 10, { fill: 'rgba(0,0,0,0.15)', fillStyle: 'solid', roughness: 0.3, stroke: '#bbb' });
-  ctx.fillText('Opposition (62)', startX + 398, ly + 4);
-  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
-  ctx.fillText('Seat estimate as of Dec 2. Eisenkot bloc: 58. Talks ongoing with smaller parties.', startX, H - 6);
+  ctx.font = '11px serif'; ctx.fillStyle = '#666';
+  ctx.fillText('Dark: 61 seats needed for a majority. Not the current bloc count.', 36, 224);
 })();
 </script>
 
 <h2>Netanyahu's response and the path to 61</h2>
 
-<p>Netanyahu's Likud party holds approximately 30 seats. His governing coalition includes far-right factions and Haredi parties that have held together during the Iran conflict. Eisenkot's bloc of roughly 58 seats is still several seats short of a firm majority. He is in talks with additional smaller parties. Including all parties he is courting could bring the bloc to 64 or 65 seats.</p>
+<p>Eisenkot says his bloc is close to 61 seats but has not reached a firm majority. He is still in talks with additional smaller parties. Likud's charge of foreign collusion signals that Netanyahu's side will contest the process.</p>
 
-<p>Eisenkot has said he would not pursue a ceasefire that left Iran's nuclear program intact. His position on the Iran conflict's core security question is close to Netanyahu's, though he has been sharply critical of how Netanyahu managed both the conflict and the hostage negotiations. Trump's backing gives Eisenkot political cover on the right.</p>
+<p>Trump's public statement that he and Eisenkot are aligned on Iran is notable. It comes while Netanyahu still holds office and the conflict is active.</p>
 
-<canvas id="parties-chart" style="display:block; margin:20px 0;"></canvas>
+<canvas id="partners-table" style="display:block; margin:20px 0;"></canvas>
 <script>
 (function(){
-  var canvas = document.getElementById('parties-chart');
-  canvas.width = 580; canvas.height = 270;
-  var W = 580, H = 270;
+  var canvas = document.getElementById('partners-table');
+  canvas.width = 600; canvas.height = 200;
   var ctx = canvas.getContext('2d');
   var rc = rough.canvas(canvas);
-  var pad = { top: 20, right: 20, bottom: 40, left: 170 };
-  var plotW = W - pad.left - pad.right;
-  var plotH = H - pad.top - pad.bottom;
-  var bars = [
-    { label: 'Likud (Netanyahu)',       v: 30, group: 'opp' },
-    { label: 'Yashar (Eisenkot)',        v: 25, group: 'eis' },
-    { label: 'Relig. Zionism + Otzma',  v: 14, group: 'opp' },
-    { label: 'Yesh Atid (Lapid)',        v: 17, group: 'eis' },
-    { label: 'UTJ (Haredi)',             v: 10, group: 'opp' },
-    { label: 'Tikva Hadasha (Bennett)',  v:  9, group: 'eis' },
-    { label: 'Other opposition',         v:  8, group: 'opp' },
-    { label: 'Coalition allies',         v:  7, group: 'eis' }
+  var rows = [
+    ['Party', 'Leader', 'Status on December 2'],
+    ['Yashar', 'Gadi Eisenkot', 'Leads the proposed coalition.'],
+    ['Tikva Hadasha', 'Naftali Bennett', 'Coalition agreement finalized.'],
+    ['Yesh Atid', 'Yair Lapid', 'Coalition agreement finalized.'],
+    ['Smaller parties', 'Various', 'Still in talks.']
   ];
-  var maxV = 32;
-  var barH = Math.floor(plotH / (bars.length * 1.55));
-  var gapH = Math.floor((plotH - bars.length * barH) / (bars.length + 1));
-  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  bars.forEach(function(b, i){
-    var y = pad.top + gapH + i * (barH + gapH);
-    var bw = (b.v / maxV) * plotW;
-    var fill = b.group === 'eis' ? '#2255aa' : 'rgba(0,0,0,0.45)';
-    rc.rectangle(pad.left, y, bw, barH, { fill: fill, fillStyle: 'solid', roughness: 0.7 });
-    ctx.font = '11px serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'right';
-    ctx.fillText(b.label, pad.left - 7, y + barH / 2 + 4);
-    ctx.textAlign = 'left';
-    ctx.fillText(b.v, pad.left + bw + 6, y + barH / 2 + 4);
+  var colW = [120, 120, 320], rowH = 30, x0 = 20, y0 = 10;
+  rc.rectangle(x0, y0, 560, rowH, { fill: 'rgba(0,0,0,0.08)', fillStyle: 'solid', roughness: 0.5 });
+  rows.forEach(function(row, ri){
+    var x = x0, y = y0 + ri * rowH;
+    row.forEach(function(cell, ci){
+      ctx.font = ri === 0 ? 'bold 11px serif' : '11px serif';
+      ctx.fillStyle = '#333'; ctx.textAlign = 'left';
+      ctx.fillText(cell, x + 6, y + 19);
+      x += colW[ci];
+    });
+    rc.line(x0, y + rowH, x0 + 560, y + rowH, { stroke: 'rgba(0,0,0,0.2)', roughness: 0.5 });
   });
-  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
-  ctx.fillText('Knesset seats by party. Blue: Eisenkot bloc. Dark: opposition. Approximate.', pad.left, H - 6);
+  rc.rectangle(x0, y0, 560, rows.length * rowH, { stroke: '#333', roughness: 0.5 });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666';
+  ctx.fillText('Coalition partners. Seat totals by party were not reported.', x0, y0 + rows.length * rowH + 20);
 })();
 </script>
 
 <h2>What comes next</h2>
 
-<p>If Eisenkot reaches 61 seats, he would ask Israeli President Isaac Herzog for a mandate to form a government. Herzog would have discretion to grant that mandate or give Netanyahu additional time. The process can take weeks. Netanyahu could attempt to call early elections, though that would require a Knesset vote and months to organize.</p>
+<p>If Eisenkot secures 61 seats, he can seek to form a government through President Isaac Herzog and the Knesset. The smaller parties will decide how firm that majority is.</p>
 
-<p>The coalition's three stated priorities, ending the Iran conflict, hostage releases, and judicial oversight, would each require significant political negotiation. Trump's statement of alignment may ease Eisenkot's path with right-leaning parties he still needs to bring in.</p>
+
 
 <p>Related: <a href="../2026-12-07/eisenkot-government.html">Eisenkot forms government (Dec 7)</a></p>
 

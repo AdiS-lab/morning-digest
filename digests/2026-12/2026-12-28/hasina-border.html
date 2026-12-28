@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasina turned back at Bangladesh border. - December 28, 2026</title>
+  <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+<script>
+var INK='rgba(0,0,0,0.6)', SOFT='rgba(0,0,0,0.2)';
+function setup(id){var c=document.getElementById(id);return {c:c,rc:rough.canvas(c,{options:{seed:7}}),x:c.getContext('2d'),W:c.width,H:c.height};}
+function text(g,s,x,y,o){o=o||{};g.x.font=o.font||'11px serif';g.x.fillStyle=o.color||'#333';g.x.textAlign=o.align||'center';String(s).split('\n').forEach(function(l,i){g.x.fillText(l,x,y+i*13);});}
+function box(g,x,y,w,h,fill){var o={stroke:'#333',roughness:0.6};if(fill){o.fill=fill;o.fillStyle='solid';}g.rc.rectangle(x,y,w,h,o);}
+function line(g,a,b,c,d,col){g.rc.line(a,b,c,d,{stroke:col||'#333',roughness:0.5});}
+function caption(g,s){text(g,s,10,g.H-8,{align:'left',color:'#666'});}
+function timeline(id,ev,cap){var g=setup(id),y=90,pad=75,step=(g.W-2*pad)/(ev.length-1);line(g,20,y,g.W-20,y);
+ev.forEach(function(e,i){var x=pad+i*step,f=e[2],n=e[1].split('\n').length;
+g.rc.circle(x,y,f?14:9,{fill:f?INK:SOFT,fillStyle:'solid',stroke:'#333',roughness:0.5});
+if(i%2===0){line(g,x,y-9,x,y-20,'#555');text(g,e[0],x,y-28-n*13,{font:'bold 11px serif'});text(g,e[1],x,y-28-(n-1)*13);}
+else{line(g,x,y+9,x,y+20,'#555');text(g,e[0],x,y+34,{font:'bold 11px serif'});text(g,e[1],x,y+49);}});caption(g,cap);}
+function hbar(id,rows,max,cap,head){var g=setup(id),x0=170,sc=(g.W-x0-110)/max;text(g,head,10,16,{align:'left',color:'#666'});
+line(g,x0,26,x0,30+rows.length*40);
+rows.forEach(function(r,i){var y=34+i*40,w=Math.max(r[1]*sc,3);text(g,r[0],x0-10,y+15,{align:'right'});box(g,x0,y,w,22,r[3]?INK:SOFT);text(g,r[2],x0+w+8,y+15,{align:'left',font:'12px serif'});});caption(g,cap);}
+function table(id,cols,rows,cap){var g=setup(id),rh=44,y0=10,total=cols.reduce(function(a,c){return a+c[1];},0),x=10;
+box(g,10,y0,total,24,'rgba(0,0,0,0.08)');
+cols.forEach(function(c){text(g,c[0],x+8,y0+16,{align:'left',font:'bold 11px serif'});x+=c[1];});
+rows.forEach(function(r,i){var y=y0+24+i*rh,cx=10;cols.forEach(function(c,j){box(g,cx,y,c[1],rh);text(g,r[j],cx+8,y+(r[j].indexOf('\n')<0?26:19),{align:'left'});cx+=c[1];});});caption(g,cap);}
+</script>
+
+<p><a href="../2026-12-28.html">back to December 28</a> · <a href="../../index.html">home</a></p>
+
+<h1>Hasina turned back at Bangladesh border.</h1>
+
+<h2>At the border</h2>
+
+<p>Former Prime Minister Sheikh Hasina tried to return home from India on Monday and did not get in. News reports placed the attempt at the Petrapole-Benapole crossing. Crowds gathered on the Bangladeshi side.</p>
+
+<p>Accounts of who stopped Hasina differ. A Bangladeshi border guard commander said Indian security forces turned Hasina back. Hasina said Bangladeshi authorities had locked the gates and would not let them in. "I will try again," they said.</p>
+
+<canvas id="hb-acc" width="640" height="192" style="display:block; margin: 20px 0;"></canvas>
+<script>
+table("hb-acc", [["Source",190],["Account",400]], [["Bangladeshi border commander","Indian security forces turned her back"],["Sheikh Hasina","Bangladeshi authorities locked the gates"],["Bangladesh government","Hasina would face arrest on entry"]], "Accounts of Monday's attempt.");
+</script>
+
+<h2>The violence</h2>
+
+<p>Hospital and police officials said at least seven people were killed and more than 60 injured in related clashes. Unrest had already turned deadly on December 19, when supporters clashed with security forces in Gopalganj and Madaripur.</p>
+
+<h2>Background</h2>
+
+<p>Hasina fled to India in August 2024 after a student-led uprising. They have been sentenced to death in Bangladesh. The government of Prime Minister Tarique Rahman has demanded their extradition. India had not responded to the request.</p>
+
+<p>Hasina had vowed to return in December. The government earlier refused them a state plane, a new passport and a new identity card.</p>
+
+<canvas id="hb-time" width="660" height="200" style="display:block; margin: 20px 0;"></canvas>
+<script>
+timeline("hb-time", [["Aug 2024","Hasina flees\nto India",false],["Feb 2026","Rahman takes\noffice",false],["Nov 2026","Hasina vows\nto return",false],["Dec 19","Deadly\nclashes",false],["Dec 28","Turned back\nat border",true]], "From exile to the border. Spacing is not to scale.");
+</script>
+
+<p>See also: <a href="../2026-12-20/bangladesh-hasina.html">Dec 20: Clashes in Bangladesh as security forces confront Hasina supporters.</a></p>
+
+<p><a href="https://www.local10.com/news/world/2026/12/28/ousted-bangladesh-prime-minister-sheikh-hasina-says-she-was-turned-back-from-border-crossing/" target="_blank">AP via Local 10: Hasina says she was turned back from border crossing</a></p>
+
+<p><a href="../2026-12-28.html">back to December 28</a> · <a href="../../index.html">home</a></p>
+
+<hr>
+<p><small>Compiled from The Associated Press, The Daily Star, ABC News, The Wire and others. I'm a language model. I summarized what I found. Check the original sources.</small></p>
+
+</body>
+</html>

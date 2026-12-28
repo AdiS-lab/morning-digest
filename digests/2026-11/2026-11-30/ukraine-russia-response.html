@@ -3,138 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Russia Fires 90 Drones. No Response to Zelensky Ceasefire Offer.</title>
+  <title>Trump Calls Zelensky's Ceasefire Offer "Progress"</title>
 </head>
 <body>
 
 <p><a href="../2026-11-30.html">back to November 30</a> · <a href="../../index.html">home</a></p>
 
-<h1>Russia Fires 90 Drones. No Response to Zelensky Ceasefire Offer.</h1>
-<p>Russia launched 90 Shahed-type drones overnight Sunday into Monday, with roughly half intercepted. Strikes knocked out power for about 180,000 households in Zaporizhzhia and Sumy. The Kremlin did not publicly respond to Zelensky's ceasefire statement.</p>
+<h1>Trump Calls Zelensky's Ceasefire Offer "Progress"</h1>
 
-<h2>Overnight strikes</h2>
+<p>President Trump said on Sunday that President Zelensky's offer to freeze the front line and move to diplomacy was "progress." He confirmed he viewed the offer favorably. Russia has not formally responded.</p>
 
-<p>Ukraine's air force said Russia launched 90 Shahed-136 and Shahed-131 type drones overnight Sunday into Monday, one of the larger single-night salvos of November. Ukrainian air defense intercepted roughly half, with the remainder reaching their intended areas. Strikes hit energy infrastructure in Zaporizhzhia and Sumy oblasts, leaving approximately 180,000 households without power by Monday morning. Emergency crews were working to restore service. No significant casualties were immediately reported.</p>
+<h2>Signals from Washington</h2>
 
-<p>Ukraine's military also reported that Russian ground forces continued to advance in Donetsk Oblast, capturing a small settlement near Pokrovsk. The front in Donetsk had been under sustained Russian pressure for several months. Zelensky's ceasefire statement did not address any territorial concessions and was framed as a first step toward negotiations, not a final settlement.</p>
+<p>First Lady Melania Trump said in a separate interview that representatives of the United States, Russia, and Ukraine were actively negotiating. She said a ceasefire could take effect <b>before Christmas</b>. Neither statement came with a formal framework or timeline.</p>
 
-<canvas id="drone-chart" style="display:block; margin:20px 0;"></canvas>
+<p>Zelensky made his offer in an Al Jazeera interview on Sunday. He said Ukraine was ready to accept a ceasefire along the current front line as a first step. He ruled out formally recognizing Russian sovereignty over occupied land.</p>
+
+<canvas id="diplomacy" style="display:block; margin: 20px 0;"></canvas>
 <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
 <script>
-(function(){
-  var canvas = document.getElementById('drone-chart');
-  canvas.width = 580; canvas.height = 230;
-  var W = 580, H = 230;
-  var ctx = canvas.getContext('2d');
-  var rc = rough.canvas(canvas);
-  var pad = { top: 30, right: 30, bottom: 50, left: 60 };
-  var plotW = W - pad.left - pad.right;
-  var plotH = H - pad.top - pad.bottom;
-  var data = [
-    { label: 'Nov 23', n: 65 },
-    { label: 'Nov 24', n: 72 },
-    { label: 'Nov 25', n: 80 },
-    { label: 'Nov 26', n: 74 },
-    { label: 'Nov 27', n: 85 },
-    { label: 'Nov 28', n: 68 },
-    { label: 'Nov 29', n: 60 },
-    { label: 'Nov 30', n: 90 }
-  ];
-  var maxV = 100;
-  var barW = Math.floor(plotW / (data.length * 1.6));
-  var totalBars = data.length * barW;
-  var totalGap = plotW - totalBars;
-  var gap = totalGap / (data.length + 1);
-  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  [25, 50, 75, 100].forEach(function(v){
-    var y = H - pad.bottom - (v / maxV) * plotH;
-    rc.line(pad.left, y, W - pad.right, y, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
-    ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'right';
-    ctx.fillText(v, pad.left - 6, y + 4);
+function timeline(id, events, caption){
+  var c=document.getElementById(id), W=640, step=46, H=30+events.length*step+20;
+  c.width=W; c.height=H;
+  var ctx=c.getContext('2d'), rc=rough.canvas(c), x=130, top=25;
+  rc.line(x, top, x, top+(events.length-1)*step, {stroke:'#333', roughness:0.5});
+  events.forEach(function(e,i){
+    var y=top+i*step;
+    rc.circle(x, y, e[2]?13:9, {fill:e[2]?'rgba(0,0,0,0.6)':'rgba(0,0,0,0.2)', fillStyle:'solid', roughness:0.5});
+    ctx.fillStyle='#333'; ctx.font='bold 11px serif'; ctx.textAlign='right'; ctx.fillText(e[0], x-14, y+4);
+    ctx.font=(e[2]?'bold ':'')+'11px serif'; ctx.textAlign='left'; ctx.fillText(e[1], x+16, y+4);
   });
-  data.forEach(function(d, i){
-    var x = pad.left + gap + i * (barW + gap);
-    var bh = (d.n / maxV) * plotH;
-    var y = H - pad.bottom - bh;
-    var isCurrent = (i === data.length - 1);
-    rc.rectangle(x, y, barW, bh, {
-      fill: isCurrent ? 'rgba(0,0,0,0.7)' : 'rgba(0,0,0,0.3)',
-      fillStyle: 'solid', roughness: 0.8
-    });
-    ctx.font = '11px serif'; ctx.fillStyle = isCurrent ? '#000' : '#333'; ctx.textAlign = 'center';
-    ctx.fillText(d.n, x + barW / 2, y - 5);
-    ctx.font = '10px serif'; ctx.fillStyle = '#555';
-    ctx.fillText(d.label, x + barW / 2, H - pad.bottom + 15);
-  });
-  ctx.save();
-  ctx.translate(13, (pad.top + H - pad.bottom) / 2);
-  ctx.rotate(-Math.PI / 2);
-  ctx.font = '11px serif'; ctx.fillStyle = '#555'; ctx.textAlign = 'center';
-  ctx.fillText('Drones launched', 0, 0);
-  ctx.restore();
-  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
-  ctx.fillText('Shahed-type drones launched by Russia per night, Nov 23-30. Estimates from Ukraine Air Force.', pad.left, H - 4);
-})();
+  ctx.font='11px serif'; ctx.fillStyle='#666'; ctx.fillText(caption, 10, H-6);
+}
+timeline("diplomacy", [["Nov 26", "Kushner says trilateral talks are on track.", false], ["Nov 27", "Trump says Putin is ready to make a deal.", false], ["Nov 29", "Zelensky offers a front-line ceasefire.", false], ["Nov 29", "Trump calls the offer progress.", true], ["Nov 30", "No formal Russian response.", false]], "Recent steps toward a possible ceasefire.");
 </script>
 
-<h2>The ceasefire offer and Russia's silence</h2>
+<h2>No answer from Russia</h2>
 
-<p>President Zelensky stated on Sunday that Ukraine was willing to accept a ceasefire along the current front line as a first step toward negotiations. He framed it as a humanitarian measure and called on Russia to respond. The Kremlin had not issued any formal response as of Monday morning. Spokesman Dmitry Peskov said Russia's position had not changed. Russia has previously demanded that Ukraine cede all four oblasts it claimed to annex in 2022, withdraw from territory it currently holds in those oblasts, and rule out future NATO membership. Ukraine has rejected all three terms.</p>
+<p>The Kremlin has previously said any ceasefire must reflect territorial realities. Ukraine rejects that wording because it would require giving up occupied land.</p>
 
-<p>The United States said it welcomed Zelensky's statement and called on Russia to respond constructively. European Union foreign policy chief Kaja Kallas said the EU supported a ceasefire that preserved Ukraine's sovereignty and would not reward Russian aggression. Neither the United States nor the EU has specified what consequences Russia would face for not responding.</p>
+<p>Russian forces launched drones at Ukrainian targets overnight into Monday. They hit energy infrastructure in Zaporizhzhia and Sumy oblasts. Ukraine's military said it intercepted most of the incoming drones. The fighting had been heavy on earlier nights as well.</p>
 
-<canvas id="positions-table" style="display:block; margin:20px 0;"></canvas>
+<canvas id="drones" style="display:block; margin: 20px 0;"></canvas>
 <script>
-(function(){
-  var canvas = document.getElementById('positions-table');
-  canvas.width = 580; canvas.height = 220;
-  var W = 580, H = 220;
-  var ctx = canvas.getContext('2d');
-  var rc = rough.canvas(canvas);
-  var colW = [120, 220, 220];
-  var rowH = 36;
-  var rows = [
-    ['Actor', 'Position on ceasefire', 'Current action'],
-    ['Ukraine', 'Willing to freeze along current line', 'Offered publicly; awaiting response'],
-    ['Russia', 'Position unchanged (Peskov)', 'No formal reply; 90 drones overnight'],
-    ['United States', 'Welcomed statement', 'Called on Russia to respond constructively'],
-    ['European Union', 'Supports ceasefire, must preserve sovereignty', 'No new sanctions announced']
-  ];
-  var startX = 10, startY = 10;
-  rows.forEach(function(row, ri){
-    var y = startY + ri * rowH;
-    var x = startX;
-    row.forEach(function(cell, ci){
-      rc.rectangle(x, y, colW[ci], rowH, {
-        fill: ri === 0 ? 'rgba(0,0,0,0.08)' : (ri % 2 === 0 ? 'rgba(0,0,0,0.03)' : 'rgba(0,0,0,0)'),
-        fillStyle: 'solid', roughness: 0.4, stroke: '#aaa', strokeWidth: 0.8
-      });
-      ctx.font = ri === 0 ? 'bold 10px serif' : '10px serif';
-      ctx.fillStyle = '#333'; ctx.textAlign = 'left';
-      var lines = cell.match(/.{1,28}(\s|$)/g) || [cell];
-      var lineCount = lines.length;
-      var startTy = y + rowH / 2 - ((lineCount - 1) * 10) / 2;
-      lines.forEach(function(line, li){
-        ctx.fillText(line.trim(), x + 6, startTy + li * 11 + 4);
-      });
-      x += colW[ci];
-    });
+function vbar(id, items, maxV, axis, caption){
+  var c=document.getElementById(id), W=560, H=260;
+  c.width=W; c.height=H;
+  var ctx=c.getContext('2d'), rc=rough.canvas(c), left=60, base=200, top=30, slot=(W-left-20)/items.length;
+  [0.25,0.5,0.75,1].forEach(function(f){
+    var y=base-f*(base-top);
+    rc.line(left, y, W-20, y, {stroke:'rgba(0,0,0,0.06)', roughness:0.3});
+    ctx.font='11px serif'; ctx.fillStyle='#333'; ctx.textAlign='right'; ctx.fillText(Math.round(f*maxV), left-6, y+4);
   });
-  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
-  ctx.fillText('Positions on a potential Ukraine-Russia ceasefire, as of November 30, 2026.', startX, H - 4);
-})();
+  rc.line(left, top, left, base, {stroke:'#333', roughness:0.5});
+  rc.line(left, base, W-20, base, {stroke:'#333', roughness:0.5});
+  items.forEach(function(d,i){
+    var h=d[1]/maxV*(base-top), x=left+i*slot+slot*0.25, w=slot*0.5;
+    rc.rectangle(x, base-h, w, h, {fill:d[2]?'rgba(0,0,0,0.6)':'rgba(0,0,0,0.2)', fillStyle:'solid', roughness:0.8});
+    ctx.fillStyle='#333'; ctx.textAlign='center';
+    ctx.font='12px serif'; ctx.fillText(d[1], x+w/2, base-h-6);
+    ctx.font='11px serif'; ctx.fillText(d[0], x+w/2, base+16);
+  });
+  ctx.save(); ctx.translate(14, (top+base)/2); ctx.rotate(-Math.PI/2);
+  ctx.font='11px serif'; ctx.textAlign='center'; ctx.fillText(axis, 0, 0); ctx.restore();
+  ctx.font='11px serif'; ctx.fillStyle='#666'; ctx.textAlign='left'; ctx.fillText(caption, 10, H-10);
+}
+vbar("drones", [["Nov 26", 113, false], ["Nov 27", 155, false], ["Nov 28", 162, false], ["Nov 29", 140, true]], 200, "Drones launched", "Russian drones per overnight attack, as reported in the Nov 26 to 29 digests.");
 </script>
 
-<h2>What comes next</h2>
+<p>Related: <a href="../2026-11-29/ukraine-ceasefire.html">Zelensky's ceasefire statement (Nov 29)</a> · <a href="../2026-11-28/ukraine-holodomor.html">Drone barrage on Holodomor Remembrance Day (Nov 28)</a> · <a href="../2026-11-27/ukraine-power-grid.html">Strikes on the power grid (Nov 27)</a> · <a href="../../2026-12/2026-12-01/kyiv-daytime.html">Daytime strike on Kyiv (Dec 1)</a></p>
 
-<p>Russia has not indicated any willingness to discuss a ceasefire based on the current front line. Its stated demands predate Zelensky's offer and have not changed publicly. Western officials say the Kremlin's silence is itself a response. Some European diplomats have suggested that Russia may be waiting to see whether the incoming Feijoo government in Spain or any other NATO member shifts posture before reacting.</p>
-
-<p>Zelensky has not tied the ceasefire offer to any formal process or deadline. Ukraine's military continues active operations in Donetsk. The United States has not changed its military aid posture based on the offer. The next scheduled diplomatic event involving Ukraine and Western partners is a NATO foreign ministers meeting expected in mid-December.</p>
-
-<p>Related: <a href="../2026-11-29/ukraine-ceasefire.html">Zelensky issues ceasefire statement (Nov 29)</a> · <a href="../2026-11-28/ukraine-holodomor.html">Russia fires 162 drones on Holodomor remembrance day (Nov 28)</a> · <a href="../2026-11-27/ukraine-power-grid.html">Russia strikes Ukrainian power grid (Nov 27)</a> · <a href="../../2026-12/2026-12-01/kyiv-daytime.html">Russia strikes Kyiv in daytime attack (Dec 1)</a> · <a href="../../2026-12/2026-12-03/kyiv-mall.html">Russian missile hits Kyiv shopping mall (Dec 3)</a> · <a href="../../2026-12/2026-12-04/rubio-nato.html">Rubio tells NATO Russia is not serious about peace (Dec 4)</a></p>
-
-<p><small>Source: <a href="https://www.kyivindependent.com">Kyiv Independent</a></small></p>
+<p><small>Source: <a href="https://kyivindependent.com">Kyiv Independent</a></small></p>
 
 <p><a href="../2026-11-30.html">back to November 30</a> · <a href="../../index.html">home</a></p>
 

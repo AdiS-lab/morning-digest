@@ -16,7 +16,7 @@
 
 <p>Trump, speaking to reporters Tuesday, said Turkey was a valuable NATO ally and that he wanted to restore its access to the F-35 program. He said Ankara had indicated a willingness to remove its Russian-made S-400 surface-to-air missile systems as a condition of any sale. Turkey has been excluded from the F-35 program since July 2019, when Washington removed it after Ankara took delivery of S-400 batteries from Russia.</p>
 
-<p>Defense Secretary Pete Hegseth told reporters that any transfer of the S-400 systems would need to be physically verified before the United States could certify Turkey's eligibility and proceed with a sale. Reports from Middle East Eye and Bloomberg said Turkey was in discussions to transfer the systems to a third country. Greece called for formal consultations with the United States. NATO allies said restoring Turkey to the program would strengthen alliance interoperability. No formal sale has been approved and no congressional notification has been filed.</p>
+<p>Defense Secretary Pete Hegseth told reporters that any transfer of the S-400 systems would need to be physically verified before the United States could certify Turkey's eligibility and proceed with a sale. Reports from Middle East Eye and Bloomberg said Turkey was in discussions to transfer the systems to a third country. Greece called for formal consultations with the United States. NATO allies said restoring Turkey to the program would strengthen alliance interoperability. No formal sale has been approved.</p>
 
 <canvas id="timeline-chart" style="display:block; margin:20px 0;"></canvas>
 <script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
@@ -61,66 +61,46 @@
 
 <p>Turkey purchased the S-400 after the United States declined to offer the Patriot air defense system on acceptable terms. NATO and the United States have argued that operating Russian-made air defense systems alongside F-35 aircraft creates a security risk: the S-400's radar could collect data on the F-35's electronic signature. Turkey has disputed that assessment.</p>
 
-<p>Greece has called for formal consultations. Greece has long viewed Turkish air power as a potential threat, and successive Greek governments have argued that supplying Turkey with cutting-edge fighters shifts the balance in the Aegean. Turkey has the second-largest military in NATO by personnel and plays a critical role in the alliance's southern flank. NATO Secretary General Rutte said restoring Turkey to the program would strengthen alliance capability.</p>
+<p>Greece has called for formal consultations. Greece has long viewed Turkish air power as a potential threat, and successive Greek governments have argued that supplying Turkey with cutting-edge fighters shifts the balance in the Aegean. Turkey has the second-largest military in NATO by personnel and plays a critical role in the alliance's southern flank. NATO allies said restoring Turkey to the program would strengthen alliance interoperability.</p>
 
-<canvas id="nato-chart" style="display:block; margin:20px 0;"></canvas>
+<canvas id="positions-table" style="display:block; margin:20px 0;"></canvas>
 <script>
 (function(){
-  var canvas = document.getElementById('nato-chart');
-  canvas.width = 580; canvas.height = 250;
-  var W = 580, H = 250;
+  var canvas = document.getElementById('positions-table');
+  canvas.width = 600; canvas.height = 230;
   var ctx = canvas.getContext('2d');
   var rc = rough.canvas(canvas);
-  var pad = { top: 20, right: 20, bottom: 40, left: 150 };
-  var plotW = W - pad.left - pad.right;
-  var plotH = H - pad.top - pad.bottom;
-  var bars = [
-    { label: 'Norway',          v: 52,  highlight: false },
-    { label: 'Netherlands',     v: 46,  highlight: false },
-    { label: 'United Kingdom',  v: 48,  highlight: false },
-    { label: 'Poland',          v: 32,  highlight: false },
-    { label: 'Italy',           v: 30,  highlight: false },
-    { label: 'Denmark',         v: 27,  highlight: false },
-    { label: 'Belgium',         v: 24,  highlight: false },
-    { label: 'Turkey',          v:  0,  highlight: true  }
+  var rows = [
+    ['Who', 'Position as of December 2'],
+    ['Trump', 'Wants Turkey back in the F-35 program.'],
+    ['Hegseth', 'S-400 transfer must be physically verified first.'],
+    ['Turkey', 'Willing to remove the S-400s, according to Trump.'],
+    ['Greece', 'Calls for consultations with the United States.'],
+    ['NATO allies', 'Say a return would strengthen interoperability.']
   ];
-  var maxV = 55;
-  var barH = Math.floor(plotH / (bars.length * 1.55));
-  var gapH = Math.floor((plotH - bars.length * barH) / (bars.length + 1));
-  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  bars.forEach(function(b, i){
-    var y = pad.top + gapH + i * (barH + gapH);
-    if(b.v > 0){
-      var bw = (b.v / maxV) * plotW;
-      rc.rectangle(pad.left, y, bw, barH, {
-        fill: b.highlight ? '#c33' : 'rgba(0,0,0,0.3)',
-        fillStyle: 'solid', roughness: 0.7
-      });
-      ctx.textAlign = 'left'; ctx.fillStyle = '#333'; ctx.font = '11px serif';
-      ctx.fillText(b.v, pad.left + bw + 6, y + barH / 2 + 4);
-    } else {
-      // Turkey: draw a stub with dashes
-      rc.line(pad.left, y + barH / 2, pad.left + 18, y + barH / 2, {
-        stroke: '#c33', roughness: 0.5, strokeWidth: 1.5, strokeLineDash: [4, 3]
-      });
-      ctx.textAlign = 'left'; ctx.fillStyle = '#c33'; ctx.font = '11px serif';
-      ctx.fillText('0 (excluded)', pad.left + 24, y + barH / 2 + 4);
-    }
-    ctx.font = b.highlight ? 'bold 11px serif' : '11px serif';
-    ctx.fillStyle = b.highlight ? '#c33' : '#333'; ctx.textAlign = 'right';
-    ctx.fillText(b.label, pad.left - 7, y + barH / 2 + 4);
+  var colW = [110, 450], rowH = 30, x0 = 20, y0 = 10;
+  rc.rectangle(x0, y0, 560, rowH, { fill: 'rgba(0,0,0,0.08)', fillStyle: 'solid', roughness: 0.5 });
+  rows.forEach(function(row, ri){
+    var x = x0, y = y0 + ri * rowH;
+    row.forEach(function(cell, ci){
+      ctx.font = ri === 0 ? 'bold 11px serif' : '11px serif';
+      ctx.fillStyle = '#333'; ctx.textAlign = 'left';
+      ctx.fillText(cell, x + 6, y + 19);
+      x += colW[ci];
+    });
+    rc.line(x0, y + rowH, x0 + 560, y + rowH, { stroke: 'rgba(0,0,0,0.2)', roughness: 0.5 });
   });
-  ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
-  ctx.fillText('F-35 aircraft in service or on order, selected European NATO members.', pad.left, H - 6);
+  rc.rectangle(x0, y0, 560, rows.length * rowH, { stroke: '#333', roughness: 0.5 });
+  ctx.font = '11px serif'; ctx.fillStyle = '#666';
+  ctx.fillText('Where each side stands. No formal sale has been approved.', x0, y0 + rows.length * rowH + 20);
 })();
 </script>
 
 <h2>What comes next</h2>
 
-<p>A formal sale would require Turkey to complete the S-400 transfer to a third country and have that transfer physically verified by the United States. That process has no announced timeline. After verification, the United States would need to certify Turkey's eligibility under CAATSA, the law used to sanction Ankara in 2020. Hegseth said the administration was prepared to move quickly once verification was complete.</p>
+<p>A formal sale would require Turkey to complete the S-400 transfer to a third country and have that transfer physically verified by the United States. That process has no announced timeline. After verification, the United States would need to certify Turkey's eligibility under CAATSA, the law used to sanction Ankara in 2020.</p>
 
-<p>Turkey maintained its F-16 fleet during its seven years outside the F-35 program. F-16 upgrades approved by the Biden administration in January 2024 are still being delivered. Turkey's reintegration into the F-35 program could also revive discussions about restoring some Turkish industrial components that were removed when Ankara was excluded in 2019. Turkish firms had manufactured fuselage sections and other structural parts under the original agreement.</p>
+<p>Turkish firms made fuselage sections and other structural parts under the original F-35 agreement. A return could revive talks about restoring that industrial role.</p>
 
 <p><small>Source: <a href="https://www.reuters.com">Reuters</a></small></p>
 

@@ -12,6 +12,63 @@
   ],
   "digests": [
     {
+      "date": "2026-12-28",
+      "file": "2026-12/2026-12-28.html",
+      "summary": "The U.S. strikes Cuba. A student-backed candidate wins Serbia's presidency. Hasina is turned back at the Bangladesh border. Sudan recalls its ambassador to Ethiopia. Vance and Bessent asked Iran for direct talks.",
+      "stories": [
+        {
+          "headline": "U.S. strikes Cuba.",
+          "file": "2026-12/2026-12-28/us-strikes-cuba.html",
+          "tags": [
+            "cuba",
+            "latin-america",
+            "military",
+            "trump"
+          ]
+        },
+        {
+          "headline": "Student-backed candidate wins Serbian presidency.",
+          "file": "2026-12/2026-12-28/saicic-wins-serbia.html",
+          "tags": [
+            "serbia",
+            "elections",
+            "europe",
+            "balkans"
+          ]
+        },
+        {
+          "headline": "Hasina turned back at Bangladesh border.",
+          "file": "2026-12/2026-12-28/hasina-border.html",
+          "tags": [
+            "bangladesh",
+            "hasina",
+            "india",
+            "tarique-rahman"
+          ]
+        },
+        {
+          "headline": "Sudan recalls ambassador to Ethiopia.",
+          "file": "2026-12/2026-12-28/sudan-ethiopia.html",
+          "tags": [
+            "sudan",
+            "ethiopia",
+            "africa",
+            "rsf"
+          ]
+        },
+        {
+          "headline": "Vance and Bessent asked Iran for direct talks.",
+          "file": "2026-12/2026-12-28/iran-direct-talks.html",
+          "tags": [
+            "iran",
+            "diplomacy",
+            "hormuz",
+            "us-politics"
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-27",
       "file": "2026-12/2026-12-27.html",
       "summary": "Serbia votes for a new president. Ukraine says it hit a Russian missile parts plant with its own missiles. Israel bombs eastern Lebanon. A tanker is hit off Saudi Arabia. U.S. lawmakers warn against military action in Cuba.",

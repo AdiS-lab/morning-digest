@@ -117,7 +117,7 @@
   [1996, 2000, 2005, 2009, 2015, 2020, 2026].forEach(yr => {
     const x = xY(yr);
     rc.line(x, lineY, x, lineY + 6, { stroke: '#333', roughness: 0.4 });
-    ctx.font = '10px serif';
+    ctx.font = '11px serif';
     ctx.fillStyle = '#555';
     ctx.textAlign = 'center';
     ctx.fillText(yr, x, lineY + 18);
@@ -126,7 +126,7 @@
   // Eisenkot sworn in marker
   const exY = xY(2026 + 11.3/12);
   rc.circle(exY, lineY, 9, { fill: '#2255aa', fillStyle: 'solid', stroke: '#1a4088', roughness: 0.5 });
-  ctx.font = '10px serif';
+  ctx.font = '11px serif';
   ctx.fillStyle = '#2255aa';
   ctx.textAlign = 'center';
   ctx.fillText('Eisenkot', exY, lineY + 40);

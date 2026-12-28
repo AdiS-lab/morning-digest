@@ -32,17 +32,15 @@
   var endX = W - 30;
   rc.line(startX, lineY, endX, lineY, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
   var events = [
-    { label: 'Feb\nUndersea cable\ncut, Baltic', above: true, x: 0.0 },
-    { label: 'May\nWarehouse fire\nPoland', above: false, x: 0.22 },
-    { label: 'Aug\nRailway sabotage\nFinland', above: true, x: 0.42 },
-    { label: 'Oct\nLogistics firm\nattack, Germany', above: false, x: 0.63 },
-    { label: 'Nov 28\nArson attempt\nEstonia drone factory', above: true, x: 0.82 },
-    { label: 'Dec 1\nEstonia closes\nborder', above: false, x: 1.0 }
+    { label: 'Nov\nArson attempt\nin Viimsi', above: true, x: 0.0 },
+    { label: 'Nov 24\nRussia warns\nof open war', above: false, x: 0.33 },
+    { label: 'Nov 28\nEstonia cites\nGRU evidence', above: true, x: 0.66 },
+    { label: 'Dec 1\nBorder\nclosed', above: false, x: 1.0 }
   ];
   events.forEach(function(ev){
     var x = startX + ev.x * (endX - startX);
     var isCurrent = ev.x === 1.0;
-    var isArson = ev.x === 0.82;
+    var isArson = ev.x === 0.0;
     rc.circle(x, lineY, 10, {
       fill: isCurrent ? 'rgba(0,0,0,0.7)' : (isArson ? 'rgba(180,40,40,0.5)' : 'rgba(0,0,0,0.3)'),
       fillStyle: 'solid', roughness: 0.5
@@ -60,7 +58,7 @@
   ctx.font = '10px serif'; ctx.fillStyle = '#888'; ctx.textAlign = 'center';
   ctx.fillText('2026', startX + (endX - startX) * 0.5, lineY + 60);
   ctx.font = '11px serif'; ctx.fillStyle = '#666'; ctx.textAlign = 'left';
-  ctx.fillText('Selected Russian hybrid and sabotage incidents in NATO Europe, 2026. Attributed by host governments.', 30, H - 8);
+  ctx.fillText('From the arson attempt to the border closure, November to December 2026.', 30, H - 8);
 })();
 </script>
 

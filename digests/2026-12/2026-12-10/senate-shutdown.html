@@ -97,15 +97,15 @@
     rc.line(x, lineY, x, stemY, { stroke: '#333', roughness: 0.4 });
 
     const lines = ev.label.split('\n');
-    ctx.font = isFocal ? 'bold 10px serif' : '10px serif';
+    ctx.font = isFocal ? 'bold 11px serif' : '11px serif';
     ctx.fillStyle = isFocal ? '#333' : '#555';
     ctx.textAlign = 'center';
     if (ev.above) {
-      lines.forEach((l, li) => ctx.fillText(l, x, stemY - 26 + li * 11));
+      lines.forEach((l, li) => ctx.fillText(l, x, stemY - 28 + li * 12));
     } else {
       ctx.fillText(lines[0], x, stemY + 12);
-      ctx.fillText(lines[1], x, stemY + 23);
-      if (lines[2]) ctx.fillText(lines[2], x, stemY + 34);
+      ctx.fillText(lines[1], x, stemY + 24);
+      if (lines[2]) ctx.fillText(lines[2], x, stemY + 36);
     }
   });
 

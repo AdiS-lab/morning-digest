@@ -41,7 +41,7 @@
 
   events.forEach(ev => {
     // Dot
-    rc.circle(lineX, ev.y, 10, { fill: ev.date === 'Dec 6' ? '#c33' : 'rgba(0,0,0,0.5)', fillStyle: 'solid', stroke: '#333', roughness: 0.5 });
+    rc.circle(lineX, ev.y, 10, { fill: ev.date === 'Dec 6' ? 'rgba(0,0,0,0.9)' : 'rgba(0,0,0,0.2)', fillStyle: 'solid', stroke: '#333', roughness: 0.5 });
 
     if (ev.side === 'left') {
       // Tick left
@@ -69,7 +69,7 @@
       // Tick right
       rc.line(lineX + 5, ev.y, lineX + 60, ev.y, { stroke: '#333', roughness: 0.4 });
       ctx.font = 'bold 11px serif';
-      ctx.fillStyle = ev.date === 'Dec 6' ? '#c33' : '#333';
+      ctx.fillStyle = '#333';
       ctx.textAlign = 'left';
       ctx.fillText(ev.date, lineX + 65, ev.y - 10);
       ctx.font = '11px serif';
@@ -153,7 +153,7 @@
     ctx.fillText(row.action, colX[1] + 6, y + rowH / 2 + 4);
 
     // Status with color
-    const statusColor = row.status === 'Rejected' ? '#c33' : row.status === 'Stalled' ? '#888' : '#2a8c46';
+    const statusColor = row.status === 'Rejected' ? '#c33' : '#333';
     ctx.fillStyle = statusColor;
     ctx.font = 'bold 11px serif';
     ctx.fillText(row.status, colX[2] + 6, y + rowH / 2 + 4);

@@ -17,7 +17,7 @@
 
 <p>Estonian Foreign Minister Margus Tsahkna announced Saturday that Estonia would close all five of its road and pedestrian border crossings with Russia effective December 1 for at least six months. He cited clear evidence that Russia's GRU military intelligence service had directed an arson attempt on the Threod Systems drone manufacturer in Viimsi, near Tallinn, in November. <b>Eight people, described as Latvian nationals, were arrested in connection with the attack.</b> Prime Minister Karsten Michal called the incident part of Russia's broader hybrid war against Europe.</p>
 
-<p>The Narva crossing, which connects the city of Narva to Russia's Ivangorod, will be among those shut. Narva had been the busiest of the five crossings, handling the majority of truck and passenger traffic between Estonia and Russia. Only a rail freight link will remain open. Moscow denied the sabotage allegations and accused Estonia of erecting a new Iron Curtain. The Russian foreign ministry warned of a risk of open conflict. NATO Secretary General Rutte said the alliance fully supported Estonia's right to manage its border.</p>
+<p>The Narva crossing, which connects the city of Narva to Russia's Ivangorod, will be among those shut. Only a rail freight link will remain open. Moscow denied the sabotage allegations and accused Estonia of erecting a new Iron Curtain. The Russian foreign ministry warned of a risk of open conflict. NATO Secretary General Rutte said the alliance fully supported Estonia's right to manage its border.</p>
 
 <canvas id="timeline" width="600" height="240" style="display:block; margin: 20px 0;"></canvas>
 <script>
@@ -33,7 +33,7 @@
   rc.line(lineX1, lineY, lineX2, lineY, { stroke: '#333', roughness: 0.5, strokeWidth: 1.5 });
 
   var events = [
-    { x: 0.05, label: 'Nov 2024', sub: 'Estonia bans\nRussian-flagged vehicles', above: true },
+    { x: 0.08, label: 'Before Nov 24', sub: 'Estonia says it will\nclose border Dec 1', above: true },
     { x: 0.28, label: 'Nov 2026', sub: 'GRU directs arson\nat Threod Systems, Viimsi', above: false },
     { x: 0.50, label: 'Nov 24', sub: 'Russia threatens\nEstonia with open war', above: true },
     { x: 0.72, label: 'Nov 28', sub: 'FM Tsahkna announces\nborder closure', above: false },
@@ -76,7 +76,7 @@
   ctx.font = '11px serif';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
-  ctx.fillText('Key events leading to Estonia\'s border closure, 2024-2026.', padL, H - 6);
+  ctx.fillText('Key events around Estonia\'s border closure, 2026. Not to scale.', padL, H - 6);
 })();
 </script>
 
@@ -86,69 +86,37 @@
 
 <p>NATO Secretary General Mark Rutte said the collective defense commitment under <b>Article 5 of the North Atlantic Treaty applied without qualification</b> to all alliance members including Estonia. Rutte said any military action against an ally would be met by the full alliance. NATO's Enhanced Forward Presence battle group in Estonia, led by the United Kingdom, was described as at a heightened readiness level. Latvia, Lithuania, and Finland issued statements of solidarity.</p>
 
-<canvas id="crossingsBar" width="540" height="260" style="display:block; margin: 20px 0;"></canvas>
+<canvas id="crossingsBar" width="560" height="178" style="display:block; margin: 20px 0;"></canvas>
 <script>
 (function() {
   var canvas = document.getElementById('crossingsBar');
   var ctx = canvas.getContext('2d');
   var rc = rough.canvas(canvas);
-  var W = 540, H = 260;
-  var pad = { top: 20, right: 120, bottom: 50, left: 160 };
-  var plotW = W - pad.left - pad.right;
-  var plotH = H - pad.top - pad.bottom;
-
-  var crossings = [
-    { name: 'Narva / Ivangorod', type: 'Highway, busiest', peak: 850 },
-    { name: 'Koidula / Pechory', type: 'Cargo, south', peak: 310 },
-    { name: 'Luhamaa / Shumilkino', type: 'Mixed, south', peak: 270 },
-    { name: 'Sillamae', type: 'Coastal, added 2024', peak: 140 },
-    { name: 'Varska', type: 'Rural, southeast', peak: 80 }
+  function text(t, x, y, font, color, align) {
+    ctx.font = font || '11px serif';
+    ctx.fillStyle = color || '#333';
+    ctx.textAlign = align || 'left';
+    ctx.fillText(t, x, y);
+  }
+  var rows = [
+    ["Estonia", "GRU directed the arson. Road crossings shut at least 6 months."],
+    ["Russia", "Denies sabotage. Warns of a risk of open conflict."],
+    ["NATO", "Rutte backs Estonia\u0027s right to manage its border."],
+    ["Germany", "Merz says Russian hybrid attacks are escalating."]
   ];
-  var maxVal = 950;
-  var barH = 28;
-  var gap = 10;
-
-  rc.line(pad.left, pad.top, pad.left, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-  rc.line(pad.left, H - pad.bottom, W - pad.right, H - pad.bottom, { stroke: '#333', roughness: 0.5 });
-
-  [0, 200, 400, 600, 800].forEach(function(val) {
-    var x = pad.left + (val / maxVal) * plotW;
-    rc.line(x, H - pad.bottom, x, H - pad.bottom + 4, { stroke: '#333', roughness: 0.3 });
-    rc.line(x, pad.top, x, H - pad.bottom, { stroke: 'rgba(0,0,0,0.06)', roughness: 0.3 });
-    ctx.font = '11px serif';
-    ctx.fillStyle = '#333';
-    ctx.textAlign = 'center';
-    ctx.fillText(val, x, H - pad.bottom + 16);
+  var W = 560, top = 10, rowH = 28, total = rowH * (rows.length + 1);
+  rc.rectangle(1, top, W - 2, rowH, { fill: 'rgba(0,0,0,0.08)', fillStyle: 'solid', stroke: '#333', roughness: 0.5 });
+  text('Who', 8, top + 18, 'bold 11px serif');
+  text('Position', 150 + 8, top + 18, 'bold 11px serif');
+  rows.forEach(function(r, i) {
+    var y = top + rowH * (i + 1);
+    rc.line(1, y, W - 1, y, { stroke: 'rgba(0,0,0,0.2)', roughness: 0.3 });
+    text(r[0], 8, y + 18);
+    text(r[1], 150 + 8, y + 18);
   });
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#333';
-  ctx.textAlign = 'center';
-  ctx.fillText('avg. vehicles / day (2023 peak, before restrictions)', pad.left + plotW / 2, H - pad.bottom + 34);
-
-  crossings.forEach(function(c, i) {
-    var y = pad.top + 10 + i * (barH + gap);
-    var bw = (c.peak / maxVal) * plotW;
-    rc.rectangle(pad.left, y, bw, barH, { fill: 'rgba(0,0,0,0.18)', fillStyle: 'solid', stroke: '#333', roughness: 0.7 });
-
-    ctx.font = '11px serif';
-    ctx.fillStyle = '#333';
-    ctx.textAlign = 'right';
-    ctx.fillText(c.name, pad.left - 8, y + barH / 2 - 4);
-    ctx.font = '10px serif';
-    ctx.fillStyle = '#666';
-    ctx.fillText(c.type, pad.left - 8, y + barH / 2 + 10);
-
-    ctx.font = '11px serif';
-    ctx.fillStyle = '#888';
-    ctx.textAlign = 'left';
-    ctx.fillText(c.peak + '  CLOSING DEC 1', pad.left + bw + 8, y + barH / 2 + 5);
-  });
-
-  ctx.font = '11px serif';
-  ctx.fillStyle = '#666';
-  ctx.textAlign = 'left';
-  ctx.fillText('Estonia-Russia road crossings. All five close December 1, 2026.', pad.left, H - 2);
+  rc.line(150, top, 150, top + total, { stroke: '#333', roughness: 0.5 });
+  rc.rectangle(1, top, W - 2, total, { stroke: '#333', roughness: 0.5 });
+  text('Positions on the closure and hybrid attacks, Nov 28, 2026.', 2, 178 - 6, '11px serif', '#666');
 })();
 </script>
 
