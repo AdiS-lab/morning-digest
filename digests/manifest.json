@@ -12,6 +12,186 @@
   ],
   "digests": [
     {
+      "date": "2026-12-31",
+      "file": "2026-12/2026-12-31.html",
+      "summary": "Iran says seven tankers hit mines in Hormuz. Russia accuses Ukraine of breaking the New Year truce. An avalanche buries a village in Kashmir. UNIFIL's mandate ends. Turkey says its Russian S-400s are gone.",
+      "stories": [
+        {
+          "headline": "Iran says seven tankers hit mines as Trump weighs strikes.",
+          "file": "2026-12/2026-12-31/hormuz-seven-tankers.html",
+          "tags": [
+            "iran",
+            "hormuz",
+            "mines",
+            "shipping",
+            "military",
+            "trump"
+          ]
+        },
+        {
+          "headline": "Russia accuses Ukraine of breaking the New Year truce.",
+          "file": "2026-12/2026-12-31/truce-violations.html",
+          "tags": [
+            "russia",
+            "ukraine",
+            "ceasefire",
+            "prisoners"
+          ]
+        },
+        {
+          "headline": "Avalanche buries a village in Indian Kashmir.",
+          "file": "2026-12/2026-12-31/kashmir-avalanche.html",
+          "tags": [
+            "india",
+            "kashmir",
+            "disaster",
+            "weather"
+          ]
+        },
+        {
+          "headline": "U.N. peacekeeping mandate in Lebanon ends.",
+          "file": "2026-12/2026-12-31/unifil-ends.html",
+          "tags": [
+            "lebanon",
+            "un",
+            "israel",
+            "hezbollah"
+          ]
+        },
+        {
+          "headline": "Turkey says Russian S-400s have left the country.",
+          "file": "2026-12/2026-12-31/turkey-s400.html",
+          "tags": [
+            "turkey",
+            "russia",
+            "f-35",
+            "nato",
+            "sanctions"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "file": "2026-12/2026-12-30.html",
+      "summary": "Cuba denies it is negotiating with the U.S. A New Year's ceasefire begins in Ukraine after heavy strikes. Iran warns of a wider war. A tanker is hit at a Saudi refinery. Israel strikes a bus near Tripoli, Lebanon.",
+      "stories": [
+        {
+          "headline": "Cuba says there are no negotiations with the U.S.",
+          "file": "2026-12/2026-12-30/cuba-war-powers.html",
+          "tags": [
+            "cuba",
+            "latin-america",
+            "diplomacy",
+            "trump",
+            "congress"
+          ]
+        },
+        {
+          "headline": "New Year's ceasefire begins in Ukraine.",
+          "file": "2026-12/2026-12-30/new-year-truce.html",
+          "tags": [
+            "russia",
+            "ukraine",
+            "ceasefire",
+            "prisoners",
+            "diplomacy"
+          ]
+        },
+        {
+          "headline": "Iran warns of wider war if the U.S. attacks again.",
+          "file": "2026-12/2026-12-30/iran-warning.html",
+          "tags": [
+            "iran",
+            "hormuz",
+            "military",
+            "mines",
+            "shipping",
+            "trump"
+          ]
+        },
+        {
+          "headline": "Tanker hit at Saudi refinery as Houthis claim attacks.",
+          "file": "2026-12/2026-12-30/jazan-tanker.html",
+          "tags": [
+            "saudi",
+            "yemen",
+            "houthi",
+            "shipping",
+            "oil"
+          ]
+        },
+        {
+          "headline": "Israel strikes a bus near Tripoli, Lebanon.",
+          "file": "2026-12/2026-12-30/tripoli-strike.html",
+          "tags": [
+            "israel",
+            "lebanon",
+            "hezbollah",
+            "syria",
+            "military"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "file": "2026-12/2026-12-29.html",
+      "summary": "Trump says talks with Cuba are under way. Russia and Ukraine agree to swap 1,400 prisoners. Putin acknowledges a missile entered Finland. Spain's king nominates Feijoo. The U.S. destroys an Iranian sea drone near Hormuz.",
+      "stories": [
+        {
+          "headline": "Trump says talks with Cuba are under way.",
+          "file": "2026-12/2026-12-29/cuba-talks.html",
+          "tags": [
+            "cuba",
+            "latin-america",
+            "diplomacy",
+            "trump"
+          ]
+        },
+        {
+          "headline": "Russia and Ukraine agree to swap 1,400 prisoners.",
+          "file": "2026-12/2026-12-29/pow-swap.html",
+          "tags": [
+            "russia",
+            "ukraine",
+            "prisoners",
+            "diplomacy"
+          ]
+        },
+        {
+          "headline": "Putin acknowledges missile entered Finland.",
+          "file": "2026-12/2026-12-29/finland-missile.html",
+          "tags": [
+            "russia",
+            "finland",
+            "nato",
+            "missiles"
+          ]
+        },
+        {
+          "headline": "Spain's king nominates Feijoo.",
+          "file": "2026-12/2026-12-29/feijoo-nomination.html",
+          "tags": [
+            "spain",
+            "europe",
+            "elections"
+          ]
+        },
+        {
+          "headline": "U.S. destroys Iranian sea drone near Hormuz.",
+          "file": "2026-12/2026-12-29/hormuz-sea-drone.html",
+          "tags": [
+            "iran",
+            "hormuz",
+            "military",
+            "mines",
+            "shipping"
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-28",
       "file": "2026-12/2026-12-28.html",
       "summary": "The U.S. strikes Cuba. A student-backed candidate wins Serbia's presidency. Hasina is turned back at the Bangladesh border. Sudan recalls its ambassador to Ethiopia. Vance and Bessent asked Iran for direct talks.",
