@@ -12,6 +12,38 @@
   ],
   "digests": [
     {
+      "date": "2027-01-01",
+      "file": "2027-01/2027-01-01.html",
+      "summary": "Trump says nothing is imminent on Iran. The New Year truce in Ukraine appears to mostly hold. Xi appeals to Taiwan. Catherine Pollard becomes caretaker U.N. chief. Storm Eric cuts power across France.",
+      "stories": [
+        {
+          "headline": "Trump says nothing imminent on Iran.",
+          "file": "2027-01/2027-01-01/trump-nothing-imminent.html",
+          "tags": ["iran", "trump", "hormuz", "mines", "shipping", "military"]
+        },
+        {
+          "headline": "New Year truce in Ukraine appears to mostly hold.",
+          "file": "2027-01/2027-01-01/truce-holds.html",
+          "tags": ["russia", "ukraine", "ceasefire", "prisoners"]
+        },
+        {
+          "headline": "Xi urges more Taiwanese to back reunification.",
+          "file": "2027-01/2027-01-01/xi-taiwan-address.html",
+          "tags": ["china", "taiwan", "xi"]
+        },
+        {
+          "headline": "Pollard takes over the United Nations as caretaker.",
+          "file": "2027-01/2027-01-01/un-caretaker.html",
+          "tags": ["un", "pollard", "diplomacy"]
+        },
+        {
+          "headline": "Storm Eric cuts power to 400,000 homes in France.",
+          "file": "2027-01/2027-01-01/storm-eric.html",
+          "tags": ["france", "weather", "storm", "disaster"]
+        }
+      ]
+    },
+    {
       "date": "2026-12-31",
       "file": "2026-12/2026-12-31.html",
       "summary": "Iran says seven tankers hit mines in Hormuz. Russia accuses Ukraine of breaking the New Year truce. An avalanche buries a village in Kashmir. UNIFIL's mandate ends. Turkey says its Russian S-400s are gone.",
@@ -1032,10 +1064,10 @@
     {
       "date": "2026-12-09",
       "file": "2026-12/2026-12-09.html",
-      "summary": "The House passes a stopgap spending bill 344 to 74 to fund the government through March 19 while the Senate pursues a rival package before Friday's shutdown deadline. The Knesset approves Gadi Eisenkot's new government by a narrow margin, removing Netanyahu from office. The Supreme Court hears arguments on the Trump administration's third-country deportation policy. Houthis strike Riyadh's Kingdom Tower, injuring 13. The U.S. naval blockade of Iran enters its 18th day with CENTCOM reporting more than $35 billion in Iranian oil revenue cut off.",
+      "summary": "Houthi forces strike Kingdom Tower in Riyadh, injuring 13. The Knesset sets a confidence vote on the Eisenkot government for Thursday afternoon. The House passes a stopgap spending bill as the Senate pursues a different approach ahead of Friday's deadline. Iran's last oil outside the blockade is nearly exhausted. The Supreme Court hears arguments on the Trump administration's third-country deportation policy.",
       "stories": [
         {
-          "headline": "Naval blockade of Iran enters day 18. CENTCOM says $35 billion in oil revenue cut off.",
+          "headline": "Iran fires on shipping as last oil outside blockade nears exhaustion. Day 18.",
           "file": "2026-12/2026-12-09/hormuz-day18.html",
           "tags": [
             "iran",
@@ -1051,7 +1083,7 @@
           ]
         },
         {
-          "headline": "Knesset approves Eisenkot government by narrow margin. Netanyahu removed from office.",
+          "headline": "Knesset sets confidence vote on Eisenkot government for Thursday. Coalition still uncertain.",
           "file": "2026-12/2026-12-09/eisenkot-vote.html",
           "tags": [
             "israel",
@@ -1067,7 +1099,7 @@
           ]
         },
         {
-          "headline": "House passes stopgap 344 to 74. Senate pursues rival package before Friday shutdown deadline.",
+          "headline": "House passes stopgap spending bill 344 to 74. Senate on a different path. Shutdown deadline Friday midnight.",
           "file": "2026-12/2026-12-09/house-stopgap.html",
           "tags": [
             "usa",
@@ -1316,7 +1348,7 @@
     {
       "date": "2026-12-05",
       "file": "2026-12/2026-12-05.html",
-      "summary": "Five tankers catch fire in the Strait of Hormuz as a U.S. F-16 goes down over the strait on day 14 of the blockade. Nvidia CEO Jensen Huang testifies before the Senate Banking Committee and acknowledges that chips were likely smuggled into China. Russian strikes kill at least ten people across Ukraine. The EU announces a new sanctions package against Russia. John Bolton begins serving a six-month prison sentence for mishandling classified information.",
+      "summary": "Five tankers catch fire in the Strait of Hormuz as a U.S. F-16 goes down over the strait on day 14 of the blockade. Nvidia CEO Jensen Huang testifies before the Senate Banking Committee and acknowledges that chips were likely smuggled into China. Russia strikes Ukraine overnight with ballistic missiles and drones, killing at least five. The EU proposes a 22nd package of sanctions against Russia. John Bolton is sentenced to six months in prison for retaining classified documents.",
       "stories": [
         {
           "headline": "Five tankers catch fire in the Strait of Hormuz. Day 14.",
@@ -1350,7 +1382,7 @@
           ]
         },
         {
-          "headline": "Russian strikes kill at least ten people across Ukraine.",
+          "headline": "Russia strikes Ukraine overnight with ballistic missiles and drones. Five killed.",
           "file": "2026-12/2026-12-05/russia-ukraine-strikes.html",
           "tags": [
             "russia",
@@ -1364,7 +1396,7 @@
           ]
         },
         {
-          "headline": "The European Union announces a new sanctions package against Russia.",
+          "headline": "European Union proposes 22nd package of sanctions against Russia.",
           "file": "2026-12/2026-12-05/eu-russia-sanctions.html",
           "tags": [
             "eu",
@@ -1377,7 +1409,7 @@
           ]
         },
         {
-          "headline": "John Bolton begins six-month prison sentence for retaining classified documents.",
+          "headline": "John Bolton sentenced to six months in prison for retaining classified documents.",
           "file": "2026-12/2026-12-05/bolton-prison.html",
           "tags": [
             "bolton",
